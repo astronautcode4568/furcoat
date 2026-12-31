@@ -8,9 +8,110 @@
   const DEFAULTS = {
     enabled: true,
     theme: "system", // "system" | "light" | "dark"
+    blockTelemetry: false, // OFF by default; opt-in third-party analytics blocker
     profileSyncConsent: null, // null (unasked) | "allow" | "decline"
     programSyncConsent: null // null (unasked) | "allow" | "decline"
   };
+
+  // Opt-in, OFF-by-default third-party telemetry blocker.
+  // Strictly allowlists *.ualberta.ca, Duo MFA, reCAPTCHA, Google Fonts, and version.json.
+  const TELEMETRY_DOMAINS = [
+    "google-analytics.com",
+    "googletagmanager.com",
+    "doubleclick.net",
+    "googlesyndication.com",
+    "hotjar.com",
+    "hotjar.io",
+    "clarity.ms",
+    "newrelic.com",
+    "nr-data.net",
+    "sentry.io",
+    "siteimproveanalytics.com",
+    "crazyegg.com",
+    "mixpanel.com",
+    "segment.io",
+    "segment.com",
+    "amplitude.com",
+    "fullstory.com",
+    "mouseflow.com",
+    "heap.io"
+  ];
+  let telemetryBlockEnabled = false;
+  let telemetryBlockedCount = 0;
+  let telemetryHooksInstalled = false;
+
+  function isBlockedTelemetryUrl(rawUrl) {
+    if (!telemetryBlockEnabled || !rawUrl) return false;
+    try {
+      const u = new URL(String(rawUrl), location.href);
+      const host = u.hostname.toLowerCase();
+      // Hard allowlist: never block U of A, MFA, reCAPTCHA, fonts, or version.json
+      if (
+        host === "ualberta.ca" ||
+        host.endsWith(".ualberta.ca") ||
+        host.endsWith(".duosecurity.com") ||
+        host.endsWith(".microsoftonline.com") ||
+        host === "fonts.googleapis.com" ||
+        host === "fonts.gstatic.com" ||
+        host === "astronautcode4568.github.io" ||
+        /recaptcha/i.test(u.pathname)
+      ) {
+        return false;
+      }
+      return TELEMETRY_DOMAINS.some((d) => host === d || host.endsWith("." + d));
+    } catch {
+      return false;
+    }
+  }
+
+  function installTelemetryHooksOnce() {
+    if (telemetryHooksInstalled) return;
+    telemetryHooksInstalled = true;
+    try {
+      if (typeof navigator?.sendBeacon === "function") {
+        const origBeacon = navigator.sendBeacon.bind(navigator);
+        navigator.sendBeacon = function (url, data) {
+          if (isBlockedTelemetryUrl(url)) {
+            telemetryBlockedCount++;
+            return true;
+          }
+          return origBeacon(url, data);
+        };
+      }
+      if (typeof window.fetch === "function") {
+        const origFetch = window.fetch.bind(window);
+        window.fetch = function (input, init) {
+          const url = typeof input === "string" ? input : input?.url;
+          if (isBlockedTelemetryUrl(url)) {
+            telemetryBlockedCount++;
+            return Promise.resolve(new Response("", { status: 204, statusText: "No Content" }));
+          }
+          return origFetch(input, init);
+        };
+      }
+      if (typeof XMLHttpRequest !== "undefined" && XMLHttpRequest.prototype) {
+        const origOpen = XMLHttpRequest.prototype.open;
+        const origSend = XMLHttpRequest.prototype.send;
+        XMLHttpRequest.prototype.open = function (method, url) {
+          this.__fcBlockedTelemetry = isBlockedTelemetryUrl(url);
+          if (this.__fcBlockedTelemetry) {
+            telemetryBlockedCount++;
+            return;
+          }
+          return origOpen.apply(this, arguments);
+        };
+        XMLHttpRequest.prototype.send = function () {
+          if (this.__fcBlockedTelemetry) return;
+          return origSend.apply(this, arguments);
+        };
+      }
+    } catch {}
+  }
+
+  function syncTelemetryBlocker(enabled) {
+    telemetryBlockEnabled = Boolean(enabled);
+    if (telemetryBlockEnabled) installTelemetryHooksOnce();
+  }
 
   const VERSION_JSON_URL = "https://astronautcode4568.github.io/furcoat/downloads/version.json";
   const UPDATE_GUIDE_URL = "https://astronautcode4568.github.io/furcoat/update.html";
@@ -82,7 +183,9 @@
     privacyUrl: PRIVACY_URL,
     isNewerVersion,
     checkForUpdate,
-    getUpdateInfo: () => latestUpdateInfo
+    getUpdateInfo: () => latestUpdateInfo,
+    isTelemetryBlocked: () => telemetryBlockEnabled,
+    getTelemetryBlockedCount: () => telemetryBlockedCount
   };
 
   let profileConsent = null;
@@ -234,11 +337,15 @@
 
     const isDark = root.dataset.btTheme === "dark";
     if (existing) {
-      // Refresh theme state on existing popover
+      // Refresh theme & telemetry state on existing popover
       existing.dataset.theme = isDark ? "dark" : "light";
       existing.shadowRoot?.querySelectorAll("[data-theme-opt]").forEach((btn) => {
         btn.classList.toggle("active", btn.getAttribute("data-theme-opt") === lastThemePref);
       });
+      const telBtn = existing.shadowRoot?.querySelector("[data-telemetry-btn]");
+      if (telBtn) {
+        telBtn.textContent = `Block telemetry: ${telemetryBlockEnabled ? "ON" : "OFF"}`;
+      }
       return;
     }
 
@@ -416,6 +523,19 @@
     });
     panel.appendChild(themes);
 
+    const telBtn = document.createElement("button");
+    telBtn.type = "button";
+    telBtn.className = "stock-btn";
+    telBtn.setAttribute("data-telemetry-btn", "1");
+    telBtn.textContent = `Block telemetry: ${telemetryBlockEnabled ? "ON" : "OFF"}`;
+    telBtn.addEventListener("click", () => {
+      const next = !telemetryBlockEnabled;
+      syncTelemetryBlocker(next);
+      telBtn.textContent = `Block telemetry: ${next ? "ON" : "OFF"}`;
+      api?.storage?.local?.set({ blockTelemetry: next }).catch(() => {});
+    });
+    panel.appendChild(telBtn);
+
     const stockBtn = document.createElement("button");
     stockBtn.type = "button";
     stockBtn.className = "stock-btn";
@@ -543,6 +663,7 @@
     const enabled = state.enabled !== false;
     const themePref = state.theme ?? DEFAULTS.theme;
     lastThemePref = themePref;
+    syncTelemetryBlocker(state.blockTelemetry === true);
     profileConsent = state.profileSyncConsent ?? null;
     programConsent = state.programSyncConsent ?? null;
 

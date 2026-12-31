@@ -1,13 +1,14 @@
 (() => {
   const api = globalThis.browser ?? globalThis.chrome;
   const toggleEl = document.getElementById("toggle-enabled");
+  const telemetryEl = document.getElementById("toggle-telemetry");
   const statusEl = document.getElementById("status-text");
   const updateBanner = document.getElementById("update-banner");
   const updateLink = document.getElementById("update-link");
   const themeBtns = Array.from(document.querySelectorAll(".seg-btn"));
 
   const currentVersion = api?.runtime?.getManifest?.().version || "0.1.1";
-  const DEFAULTS = { enabled: true, theme: "system", updateInfo: null };
+  const DEFAULTS = { enabled: true, theme: "system", blockTelemetry: false, updateInfo: null };
 
   function parseTuple(ver) {
     const m = String(ver || "").trim().replace(/^v/i, "").match(/^(\d+)\.(\d+)\.(\d+)/);
@@ -39,6 +40,7 @@
     const theme = state.theme ?? DEFAULTS.theme;
 
     toggleEl.checked = enabled;
+    if (telemetryEl) telemetryEl.checked = state.blockTelemetry === true;
     statusEl.textContent = enabled
       ? `Active · v${currentVersion}`
       : `Off · v${currentVersion}`;
@@ -80,6 +82,15 @@
       api.storage.local.get(DEFAULTS).then((stored) => render({ ...DEFAULTS, ...stored }));
     });
   });
+
+  if (telemetryEl) {
+    telemetryEl.addEventListener("change", () => {
+      const blockTelemetry = telemetryEl.checked;
+      api.storage.local.set({ blockTelemetry }).then(() => {
+        api.storage.local.get(DEFAULTS).then((stored) => render({ ...DEFAULTS, ...stored }));
+      });
+    });
+  }
 
   themeBtns.forEach((btn) => {
     btn.addEventListener("click", () => {

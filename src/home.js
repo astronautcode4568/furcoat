@@ -1717,6 +1717,12 @@
       });
     }
 
+    const telOn = Boolean(meta?.isTelemetryBlocked?.());
+    addMenuItem(ICON_PATHS.help, `Block telemetry: ${telOn ? "ON" : "OFF"}`, () => {
+      api?.storage?.local?.set({ blockTelemetry: !telOn }).catch(() => {});
+      setTimeout(() => scheduleRender(), 80);
+    });
+
     addMenuItem(ICON_PATHS.restore, "Shuffle avatar", () => {
       if (!globalThis.FURCOAT_AVATARS) return;
       const nextId = globalThis.FURCOAT_AVATARS.randomId(cachedProfile.avatarId ?? 0);

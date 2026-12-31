@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Furcoat
 // @namespace    https://github.com/astronautcode4568/furcoat
-// @version      0.1.1-s3
+// @version      0.1.1-s4
 // @description  Clean, read-only Material 3 visual modernization for U of A Bear Tracks.
 // @match        https://beartracks.ualberta.ca/*
 // @match        https://*.beartracks.ualberta.ca/*
@@ -14,7 +14,7 @@
 // ==/UserScript==
 
 /*
- * Furcoat v0.1.1-s3 (Safari Userscript — iOS / iPadOS / macOS)
+ * Furcoat v0.1.1-s4 (Safari Userscript — iOS / iPadOS / macOS)
  * Generated from src/ by scripts/build-userscript.mjs — do not edit directly.
  * Excludes src/landing.js for iOS WebKit stability; 100% client-side, zero telemetry.
  */
@@ -27,7 +27,7 @@
   // Never injects Bear Tracks CSS, storage shim, or UI on GitHub Pages.
   if (location.hostname === "astronautcode4568.github.io") {
     globalThis.__FURCOAT_SKIP_MODULES__ = true;
-    const VERSION = "0.1.1-s3";
+    const VERSION = "0.1.1-s4";
     const markInstalled = () => {
       document.documentElement?.setAttribute("data-furcoat-userscript", VERSION);
       window.dispatchEvent(new CustomEvent("furcoat-userscript-ready", { detail: { version: VERSION } }));
@@ -40,7 +40,7 @@
   }
 
   globalThis.__FURCOAT_USERSCRIPT__ = true;
-  globalThis.__FURCOAT_USERSCRIPT_VERSION__ = "0.1.1-s3";
+  globalThis.__FURCOAT_USERSCRIPT_VERSION__ = "0.1.1-s4";
   globalThis.__FURCOAT_IS_PEOPLESOFT__ = /\/(psc|psp)\//i.test(location.pathname || "");
 
   // Lightweight browser.storage.local shim backed by localStorage (origin-scoped)
@@ -218,9 +218,110 @@ try {
   const DEFAULTS = {
     enabled: true,
     theme: "system", // "system" | "light" | "dark"
+    blockTelemetry: false, // OFF by default; opt-in third-party analytics blocker
     profileSyncConsent: null, // null (unasked) | "allow" | "decline"
     programSyncConsent: null // null (unasked) | "allow" | "decline"
   };
+
+  // Opt-in, OFF-by-default third-party telemetry blocker.
+  // Strictly allowlists *.ualberta.ca, Duo MFA, reCAPTCHA, Google Fonts, and version.json.
+  const TELEMETRY_DOMAINS = [
+    "google-analytics.com",
+    "googletagmanager.com",
+    "doubleclick.net",
+    "googlesyndication.com",
+    "hotjar.com",
+    "hotjar.io",
+    "clarity.ms",
+    "newrelic.com",
+    "nr-data.net",
+    "sentry.io",
+    "siteimproveanalytics.com",
+    "crazyegg.com",
+    "mixpanel.com",
+    "segment.io",
+    "segment.com",
+    "amplitude.com",
+    "fullstory.com",
+    "mouseflow.com",
+    "heap.io"
+  ];
+  let telemetryBlockEnabled = false;
+  let telemetryBlockedCount = 0;
+  let telemetryHooksInstalled = false;
+
+  function isBlockedTelemetryUrl(rawUrl) {
+    if (!telemetryBlockEnabled || !rawUrl) return false;
+    try {
+      const u = new URL(String(rawUrl), location.href);
+      const host = u.hostname.toLowerCase();
+      // Hard allowlist: never block U of A, MFA, reCAPTCHA, fonts, or version.json
+      if (
+        host === "ualberta.ca" ||
+        host.endsWith(".ualberta.ca") ||
+        host.endsWith(".duosecurity.com") ||
+        host.endsWith(".microsoftonline.com") ||
+        host === "fonts.googleapis.com" ||
+        host === "fonts.gstatic.com" ||
+        host === "astronautcode4568.github.io" ||
+        /recaptcha/i.test(u.pathname)
+      ) {
+        return false;
+      }
+      return TELEMETRY_DOMAINS.some((d) => host === d || host.endsWith("." + d));
+    } catch {
+      return false;
+    }
+  }
+
+  function installTelemetryHooksOnce() {
+    if (telemetryHooksInstalled) return;
+    telemetryHooksInstalled = true;
+    try {
+      if (typeof navigator?.sendBeacon === "function") {
+        const origBeacon = navigator.sendBeacon.bind(navigator);
+        navigator.sendBeacon = function (url, data) {
+          if (isBlockedTelemetryUrl(url)) {
+            telemetryBlockedCount++;
+            return true;
+          }
+          return origBeacon(url, data);
+        };
+      }
+      if (typeof window.fetch === "function") {
+        const origFetch = window.fetch.bind(window);
+        window.fetch = function (input, init) {
+          const url = typeof input === "string" ? input : input?.url;
+          if (isBlockedTelemetryUrl(url)) {
+            telemetryBlockedCount++;
+            return Promise.resolve(new Response("", { status: 204, statusText: "No Content" }));
+          }
+          return origFetch(input, init);
+        };
+      }
+      if (typeof XMLHttpRequest !== "undefined" && XMLHttpRequest.prototype) {
+        const origOpen = XMLHttpRequest.prototype.open;
+        const origSend = XMLHttpRequest.prototype.send;
+        XMLHttpRequest.prototype.open = function (method, url) {
+          this.__fcBlockedTelemetry = isBlockedTelemetryUrl(url);
+          if (this.__fcBlockedTelemetry) {
+            telemetryBlockedCount++;
+            return;
+          }
+          return origOpen.apply(this, arguments);
+        };
+        XMLHttpRequest.prototype.send = function () {
+          if (this.__fcBlockedTelemetry) return;
+          return origSend.apply(this, arguments);
+        };
+      }
+    } catch {}
+  }
+
+  function syncTelemetryBlocker(enabled) {
+    telemetryBlockEnabled = Boolean(enabled);
+    if (telemetryBlockEnabled) installTelemetryHooksOnce();
+  }
 
   const VERSION_JSON_URL = "https://astronautcode4568.github.io/furcoat/downloads/version.json";
   const UPDATE_GUIDE_URL = "https://astronautcode4568.github.io/furcoat/update.html";
@@ -292,7 +393,9 @@ try {
     privacyUrl: PRIVACY_URL,
     isNewerVersion,
     checkForUpdate,
-    getUpdateInfo: () => latestUpdateInfo
+    getUpdateInfo: () => latestUpdateInfo,
+    isTelemetryBlocked: () => telemetryBlockEnabled,
+    getTelemetryBlockedCount: () => telemetryBlockedCount
   };
 
   let profileConsent = null;
@@ -444,11 +547,15 @@ try {
 
     const isDark = root.dataset.btTheme === "dark";
     if (existing) {
-      // Refresh theme state on existing popover
+      // Refresh theme & telemetry state on existing popover
       existing.dataset.theme = isDark ? "dark" : "light";
       existing.shadowRoot?.querySelectorAll("[data-theme-opt]").forEach((btn) => {
         btn.classList.toggle("active", btn.getAttribute("data-theme-opt") === lastThemePref);
       });
+      const telBtn = existing.shadowRoot?.querySelector("[data-telemetry-btn]");
+      if (telBtn) {
+        telBtn.textContent = `Block telemetry: ${telemetryBlockEnabled ? "ON" : "OFF"}`;
+      }
       return;
     }
 
@@ -626,6 +733,19 @@ try {
     });
     panel.appendChild(themes);
 
+    const telBtn = document.createElement("button");
+    telBtn.type = "button";
+    telBtn.className = "stock-btn";
+    telBtn.setAttribute("data-telemetry-btn", "1");
+    telBtn.textContent = `Block telemetry: ${telemetryBlockEnabled ? "ON" : "OFF"}`;
+    telBtn.addEventListener("click", () => {
+      const next = !telemetryBlockEnabled;
+      syncTelemetryBlocker(next);
+      telBtn.textContent = `Block telemetry: ${next ? "ON" : "OFF"}`;
+      api?.storage?.local?.set({ blockTelemetry: next }).catch(() => {});
+    });
+    panel.appendChild(telBtn);
+
     const stockBtn = document.createElement("button");
     stockBtn.type = "button";
     stockBtn.className = "stock-btn";
@@ -753,6 +873,7 @@ try {
     const enabled = state.enabled !== false;
     const themePref = state.theme ?? DEFAULTS.theme;
     lastThemePref = themePref;
+    syncTelemetryBlocker(state.blockTelemetry === true);
     profileConsent = state.profileSyncConsent ?? null;
     programConsent = state.programSyncConsent ?? null;
 
@@ -2875,6 +2996,12 @@ try {
         window.open(updateUrl, "_blank", "noopener,noreferrer");
       });
     }
+
+    const telOn = Boolean(meta?.isTelemetryBlocked?.());
+    addMenuItem(ICON_PATHS.help, `Block telemetry: ${telOn ? "ON" : "OFF"}`, () => {
+      api?.storage?.local?.set({ blockTelemetry: !telOn }).catch(() => {});
+      setTimeout(() => scheduleRender(), 80);
+    });
 
     addMenuItem(ICON_PATHS.restore, "Shuffle avatar", () => {
       if (!globalThis.FURCOAT_AVATARS) return;
@@ -5375,6 +5502,12 @@ try {
       });
     }
 
+    const telOn = Boolean(meta?.isTelemetryBlocked?.());
+    addMenuItem(ICONS.help, `Block telemetry: ${telOn ? "ON" : "OFF"}`, () => {
+      api?.storage?.local?.set({ blockTelemetry: !telOn }).catch(() => {});
+      setTimeout(() => scheduleRender(), 80);
+    });
+
     addMenuItem(ICONS.home, "Bear Tracks Home", () => {
       showNavLoading();
       navigateHome();
@@ -5804,25 +5937,73 @@ try {
     return hasSectionOrClass && hasDaysOrTime && hasLocOrInst;
   }
 
-  function isSchedulePage() {
-    if (root.dataset.btModern !== "on" || root.dataset.btEngine !== "peoplesoft") return false;
-    if (/register\.beartracks\.ualberta\.ca/i.test(location.hostname || "")) return false;
-    if (document.getElementById("furcoat-home-host")) return false;
-    if (document.getElementById("zssclasssched")) return true;
-    const tables = Array.from(document.querySelectorAll("table"));
+  let activeDoc = document;
+  const boundIframes = new WeakSet();
+
+  function hasScheduleGridInDoc(doc) {
+    if (!doc?.body) return false;
+    if (doc.getElementById("zssclasssched")) return true;
+    const tables = Array.from(doc.querySelectorAll("table"));
     return tables.some(isWeeklyGridTable);
   }
 
-  function findScheduleElements() {
-    const allTables = Array.from(document.querySelectorAll("table"));
+  function getTargetDoc() {
+    if (hasScheduleGridInDoc(document)) return document;
+    // In Safari Userscript (@noframes) or top-frame fallback, inspect same-origin
+    // Bear Tracks Activity Guide iframe (iframe#main_target_win0) directly.
+    if (window === window.top && (globalThis.__FURCOAT_USERSCRIPT__ || !document.getElementById("furcoat-home-host"))) {
+      const candidates = [];
+      const mainFrame = document.getElementById("main_target_win0");
+      if (mainFrame) candidates.push(mainFrame);
+      document.querySelectorAll("iframe").forEach((fr) => {
+        if (fr !== mainFrame) candidates.push(fr);
+      });
+      for (const fr of candidates) {
+        try {
+          const fdoc = fr.contentDocument;
+          if (!fdoc || !fdoc.body) continue;
+          // If MV3 already mounted #furcoat-schedule-host inside the iframe, don't duplicate from top
+          if (!globalThis.__FURCOAT_USERSCRIPT__ && fdoc.getElementById(HOST_ID)) return null;
+          if (hasScheduleGridInDoc(fdoc)) return fdoc;
+        } catch {
+          // Ignore cross-origin iframes (e.g. reCAPTCHA)
+        }
+      }
+    }
+    return null;
+  }
+
+  function ensureIframeHideStyle(doc) {
+    if (!doc || doc === document) return;
+    if (doc.getElementById("furcoat-iframe-sched-hide")) return;
+    const target = doc.head || doc.body;
+    if (!target) return;
+    const st = doc.createElement("style");
+    st.id = "furcoat-iframe-sched-hide";
+    st.textContent = `[data-bt-schedule-hidden="true"] { display: none !important; }`;
+    target.appendChild(st);
+  }
+
+  function isSchedulePage() {
+    if (root.dataset.btModern !== "on") return false;
+    if (/register\.beartracks\.ualberta\.ca/i.test(location.hostname || "")) return false;
+    if (document.getElementById("furcoat-home-host")) return false;
+    const doc = getTargetDoc();
+    if (!doc) return false;
+    activeDoc = doc;
+    return true;
+  }
+
+  function findScheduleElements(doc = activeDoc || document) {
+    const allTables = Array.from(doc.querySelectorAll("table"));
     const gridTable =
-      document.getElementById("zssclasssched") ||
+      doc.getElementById("zssclasssched") ||
       allTables.find(isWeeklyGridTable);
 
     // Match leaf course detail tables across both Manage Classes & My Schedule pages
     const detailTables = allTables.filter((t) => isDetailCourseTable(t, gridTable));
 
-    const icsLink = Array.from(document.querySelectorAll("a")).find((a) =>
+    const icsLink = Array.from(doc.querySelectorAll("a")).find((a) =>
       (a.textContent || "").toLowerCase().includes("download your class schedule")
     );
     const icsBox = icsLink?.closest("div, fieldset") || icsLink?.parentElement;
@@ -5830,13 +6011,14 @@ try {
     return { gridTable, detailTables, icsBox };
   }
 
-  function getScheduleSignature() {
-    const { gridTable, detailTables } = findScheduleElements();
+  function getScheduleSignature(doc = activeDoc || document) {
+    const { gridTable, detailTables } = findScheduleElements(doc);
     if (!gridTable) return "";
     const gridLen = (gridTable.innerText || "").length;
     const classCellCount = gridTable.querySelectorAll("td.ZSSCLSSCHEDSTDCLS, td.zssclsschedstdcls").length;
     const detLen = detailTables.reduce((acc, t) => acc + (t.innerText || "").length, 0);
-    return `${location.pathname}|${gridLen}|${classCellCount}|${detailTables.length}|${detLen}`;
+    const path = doc.location?.pathname || location.pathname;
+    return `${path}|${gridLen}|${classCellCount}|${detailTables.length}|${detLen}`;
   }
 
   function cacheScheduleUrlIfValid() {
@@ -6716,19 +6898,20 @@ try {
   const RESTORE_ID = "furcoat-schedule-restore";
   let userChoseClassic = false;
 
-  function removeRestoreBtn() {
-    const btn = document.getElementById(RESTORE_ID);
+  function removeRestoreBtn(doc = activeDoc || document) {
+    const btn = doc.getElementById(RESTORE_ID);
     if (btn) btn.remove();
   }
 
   function showRestoreBtn(gridTable) {
-    removeRestoreBtn();
+    const doc = gridTable?.ownerDocument || activeDoc || document;
+    removeRestoreBtn(doc);
     if (!gridTable?.parentElement) return;
-    const host = document.createElement("div");
+    const host = doc.createElement("div");
     host.id = RESTORE_ID;
     const shadow = host.attachShadow({ mode: "open" });
     const isDark = root.dataset.btTheme === "dark";
-    const style = document.createElement("style");
+    const style = doc.createElement("style");
     style.textContent = `
         :host { all: initial; display: block; margin: 10px 0; font-family: "Roboto", system-ui, sans-serif; }
         button {
@@ -6745,12 +6928,12 @@ try {
         }
         button:hover { background: ${isDark ? "#282a2c" : "#e8eeea"}; }
     `;
-    const btn = document.createElement("button");
+    const btn = doc.createElement("button");
     btn.type = "button";
     btn.textContent = "Show modern schedule";
     btn.addEventListener("click", () => {
       userChoseClassic = false;
-      removeRestoreBtn();
+      removeRestoreBtn(doc);
       renderSchedule();
     });
     shadow.appendChild(style);
@@ -6759,13 +6942,18 @@ try {
   }
 
   function removeScheduleHost(keepRestore = false) {
-    const existing = document.getElementById(HOST_ID);
-    if (existing) existing.remove();
+    const docs = activeDoc && activeDoc !== document ? [document, activeDoc] : [document];
+    for (const d of docs) {
+      try {
+        const existing = d.getElementById(HOST_ID);
+        if (existing) existing.remove();
+        d.querySelectorAll("[data-bt-schedule-hidden]").forEach((el) => {
+          el.removeAttribute("data-bt-schedule-hidden");
+        });
+        if (!keepRestore) removeRestoreBtn(d);
+      } catch {}
+    }
     delete root.dataset.btScheduleView;
-    document.querySelectorAll("[data-bt-schedule-hidden]").forEach((el) => {
-      el.removeAttribute("data-bt-schedule-hidden");
-    });
-    if (!keepRestore) removeRestoreBtn();
   }
 
   function syncTheme(host) {
@@ -6791,12 +6979,14 @@ try {
       return;
     }
 
-    const { gridTable, detailTables, icsBox } = findScheduleElements();
+    const doc = activeDoc || document;
+    const { gridTable, detailTables, icsBox } = findScheduleElements(doc);
     if (!gridTable) return;
+    ensureIframeHideStyle(doc);
 
-    let host = document.getElementById(HOST_ID);
+    let host = doc.getElementById(HOST_ID);
     if (!host) {
-      host = document.createElement("div");
+      host = doc.createElement("div");
       host.id = HOST_ID;
       host.attachShadow({ mode: "open" });
       gridTable.parentElement.insertBefore(host, gridTable);
@@ -7205,13 +7395,35 @@ try {
   }
 
   let timer = null;
-  function scheduleCheck() {
+  let retryTimers = [];
+  function clearRetries() {
+    retryTimers.forEach((id) => clearTimeout(id));
+    retryTimers = [];
+  }
+
+  function watchScheduleIframes() {
+    if (window !== window.top) return;
+    document.querySelectorAll("iframe").forEach((fr) => {
+      if (boundIframes.has(fr)) return;
+      boundIframes.add(fr);
+      fr.addEventListener("load", () => {
+        userChoseClassic = false;
+        lastScheduleSignature = "";
+        scheduleCheck(true);
+      });
+    });
+  }
+
+  function scheduleCheck(withRetries = false) {
     clearTimeout(timer);
-    timer = setTimeout(() => {
+    if (withRetries) clearRetries();
+    const runOnce = () => {
+      watchScheduleIframes();
       if (document.body && isSchedulePage()) {
         cacheScheduleUrlIfValid();
-        const sig = getScheduleSignature();
-        if (!userChoseClassic && (!document.getElementById(HOST_ID) || sig !== lastScheduleSignature)) {
+        const doc = activeDoc || document;
+        const sig = getScheduleSignature(doc);
+        if (!userChoseClassic && (!doc.getElementById(HOST_ID) || sig !== lastScheduleSignature)) {
           lastScheduleSignature = sig;
           renderSchedule();
         }
@@ -7220,11 +7432,16 @@ try {
         lastScheduleSignature = "";
         removeScheduleHost();
       }
-    }, 180);
+    };
+    timer = setTimeout(runOnce, 180);
+    if (withRetries) {
+      retryTimers = [650, 1500, 3000].map((ms) => setTimeout(runOnce, ms));
+    }
   }
 
   new MutationObserver(() => {
-    const host = document.getElementById(HOST_ID);
+    const doc = activeDoc || document;
+    const host = doc.getElementById(HOST_ID);
     if (root.dataset.btModern !== "on") {
       removeScheduleHost();
     } else if (host) {
@@ -7236,19 +7453,21 @@ try {
   }).observe(root, { attributes: true, attributeFilter: ["data-bt-modern", "data-bt-theme", "data-bt-engine", "data-bt-device"] });
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", scheduleCheck, { once: true });
+    document.addEventListener("DOMContentLoaded", () => scheduleCheck(true), { once: true });
   } else {
-    scheduleCheck();
+    scheduleCheck(true);
   }
 
   const bodyObserver = new MutationObserver(() => {
+    watchScheduleIframes();
     if (root.dataset.btModern !== "on" || userChoseClassic) return;
     if (isSchedulePage()) {
-      const sig = getScheduleSignature();
-      if (!document.getElementById(HOST_ID) || (sig && sig !== lastScheduleSignature)) {
+      const doc = activeDoc || document;
+      const sig = getScheduleSignature(doc);
+      if (!doc.getElementById(HOST_ID) || (sig && sig !== lastScheduleSignature)) {
         scheduleCheck();
       }
-    } else if (document.getElementById(HOST_ID)) {
+    } else if ((activeDoc || document).getElementById(HOST_ID)) {
       scheduleCheck();
     }
   });

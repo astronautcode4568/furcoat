@@ -1777,6 +1777,12 @@
       });
     }
 
+    const telOn = Boolean(meta?.isTelemetryBlocked?.());
+    addMenuItem(ICONS.help, `Block telemetry: ${telOn ? "ON" : "OFF"}`, () => {
+      api?.storage?.local?.set({ blockTelemetry: !telOn }).catch(() => {});
+      setTimeout(() => scheduleRender(), 80);
+    });
+
     addMenuItem(ICONS.home, "Bear Tracks Home", () => {
       showNavLoading();
       navigateHome();

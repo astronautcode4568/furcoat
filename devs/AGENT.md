@@ -32,10 +32,19 @@ Cross-browser Manifest V3 extension (Chrome + Firefox / Zen Browser) that visual
 2. **Cross-platform / multi-version parity:**
    - Every feature change or bug fix MUST be applied consistently across **all** supported targets: Chrome, Edge, Firefox/Zen (MV3 extension) **and** Safari iOS/iPadOS/macOS (`docs/downloads/furcoat.user.js`).
    - Always keep the Safari userscript base version synced with `manifest.json` (`<manifest.version>-s<n>`, e.g. `0.1.1-s2`).
+   - Always repackage `furcoat.zip` after any change to `manifest.json` or `src/` so desktop/Zen testing stays in sync (using `python3` `zipfile` — `zip` CLI may not be installed).
 3. **Mobile-friendly & responsive:**
    - Every UI change MUST be mobile-friendly and responsive across phone (`≤ 680px`), tablet (`681–1024px`), and desktop viewports with touch-friendly controls (`≥ 44px` tap targets where practical).
 4. **Zero regressions:**
    - Changes MUST NOT break any previous functionality, authentication/SSO/MFA, PeopleSoft form controls, or the instant stock-view fallback.
+
+## Strict Browser Access & Read-Only Policy (Bear Tracks Sessions)
+Whenever granted temporary access to a user's Bear Tracks browser session:
+1. **Manual Login Gate:** Open `https://www.beartracks.ualberta.ca/` and immediately pause for manual CCID/MFA login. Never type credentials, interact with SSO/MFA fields, or read/store cookies, tokens, or session storage.
+2. **Allowlist-Only Navigation:** Only visit the exact Bear Tracks pages/URLs explicitly named or navigated to by the user. Never follow links to other portals, tabs, sub-menus, or tiles outside the approved list.
+3. **Zero State-Changing or Private Interactions:** Never click or alter any settings (including language/locale, notification, display, accessibility, or profile settings), never interact with classes/courses/enrollment/carts/swaps/drops/waitlists or finances/payments, and never modify form inputs or submit write/postback actions.
+4. **Zero Personal Data Storage/Logging:** Never view, copy, log, screenshot, or store private/personal info (grades, transcripts, student ID, CCID, email, phone, address, SIN, banking/payment info, holds, or advising notes). Record only sanitized structural DOM/CSS/frame/network-domain metadata.
+5. **Immediate Hard Stop:** If any click or navigation triggers a confirmation dialog, warns about unsaved changes, opens an unexpected/private page, or appears to alter state in any way, STOP immediately and report what happened.
 
 ## Directory Layout & Responsibilities
 ```text

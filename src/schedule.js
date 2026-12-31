@@ -112,25 +112,73 @@
     return hasSectionOrClass && hasDaysOrTime && hasLocOrInst;
   }
 
-  function isSchedulePage() {
-    if (root.dataset.btModern !== "on" || root.dataset.btEngine !== "peoplesoft") return false;
-    if (/register\.beartracks\.ualberta\.ca/i.test(location.hostname || "")) return false;
-    if (document.getElementById("furcoat-home-host")) return false;
-    if (document.getElementById("zssclasssched")) return true;
-    const tables = Array.from(document.querySelectorAll("table"));
+  let activeDoc = document;
+  const boundIframes = new WeakSet();
+
+  function hasScheduleGridInDoc(doc) {
+    if (!doc?.body) return false;
+    if (doc.getElementById("zssclasssched")) return true;
+    const tables = Array.from(doc.querySelectorAll("table"));
     return tables.some(isWeeklyGridTable);
   }
 
-  function findScheduleElements() {
-    const allTables = Array.from(document.querySelectorAll("table"));
+  function getTargetDoc() {
+    if (hasScheduleGridInDoc(document)) return document;
+    // In Safari Userscript (@noframes) or top-frame fallback, inspect same-origin
+    // Bear Tracks Activity Guide iframe (iframe#main_target_win0) directly.
+    if (window === window.top && (globalThis.__FURCOAT_USERSCRIPT__ || !document.getElementById("furcoat-home-host"))) {
+      const candidates = [];
+      const mainFrame = document.getElementById("main_target_win0");
+      if (mainFrame) candidates.push(mainFrame);
+      document.querySelectorAll("iframe").forEach((fr) => {
+        if (fr !== mainFrame) candidates.push(fr);
+      });
+      for (const fr of candidates) {
+        try {
+          const fdoc = fr.contentDocument;
+          if (!fdoc || !fdoc.body) continue;
+          // If MV3 already mounted #furcoat-schedule-host inside the iframe, don't duplicate from top
+          if (!globalThis.__FURCOAT_USERSCRIPT__ && fdoc.getElementById(HOST_ID)) return null;
+          if (hasScheduleGridInDoc(fdoc)) return fdoc;
+        } catch {
+          // Ignore cross-origin iframes (e.g. reCAPTCHA)
+        }
+      }
+    }
+    return null;
+  }
+
+  function ensureIframeHideStyle(doc) {
+    if (!doc || doc === document) return;
+    if (doc.getElementById("furcoat-iframe-sched-hide")) return;
+    const target = doc.head || doc.body;
+    if (!target) return;
+    const st = doc.createElement("style");
+    st.id = "furcoat-iframe-sched-hide";
+    st.textContent = `[data-bt-schedule-hidden="true"] { display: none !important; }`;
+    target.appendChild(st);
+  }
+
+  function isSchedulePage() {
+    if (root.dataset.btModern !== "on") return false;
+    if (/register\.beartracks\.ualberta\.ca/i.test(location.hostname || "")) return false;
+    if (document.getElementById("furcoat-home-host")) return false;
+    const doc = getTargetDoc();
+    if (!doc) return false;
+    activeDoc = doc;
+    return true;
+  }
+
+  function findScheduleElements(doc = activeDoc || document) {
+    const allTables = Array.from(doc.querySelectorAll("table"));
     const gridTable =
-      document.getElementById("zssclasssched") ||
+      doc.getElementById("zssclasssched") ||
       allTables.find(isWeeklyGridTable);
 
     // Match leaf course detail tables across both Manage Classes & My Schedule pages
     const detailTables = allTables.filter((t) => isDetailCourseTable(t, gridTable));
 
-    const icsLink = Array.from(document.querySelectorAll("a")).find((a) =>
+    const icsLink = Array.from(doc.querySelectorAll("a")).find((a) =>
       (a.textContent || "").toLowerCase().includes("download your class schedule")
     );
     const icsBox = icsLink?.closest("div, fieldset") || icsLink?.parentElement;
@@ -138,13 +186,14 @@
     return { gridTable, detailTables, icsBox };
   }
 
-  function getScheduleSignature() {
-    const { gridTable, detailTables } = findScheduleElements();
+  function getScheduleSignature(doc = activeDoc || document) {
+    const { gridTable, detailTables } = findScheduleElements(doc);
     if (!gridTable) return "";
     const gridLen = (gridTable.innerText || "").length;
     const classCellCount = gridTable.querySelectorAll("td.ZSSCLSSCHEDSTDCLS, td.zssclsschedstdcls").length;
     const detLen = detailTables.reduce((acc, t) => acc + (t.innerText || "").length, 0);
-    return `${location.pathname}|${gridLen}|${classCellCount}|${detailTables.length}|${detLen}`;
+    const path = doc.location?.pathname || location.pathname;
+    return `${path}|${gridLen}|${classCellCount}|${detailTables.length}|${detLen}`;
   }
 
   function cacheScheduleUrlIfValid() {
@@ -1024,19 +1073,20 @@
   const RESTORE_ID = "furcoat-schedule-restore";
   let userChoseClassic = false;
 
-  function removeRestoreBtn() {
-    const btn = document.getElementById(RESTORE_ID);
+  function removeRestoreBtn(doc = activeDoc || document) {
+    const btn = doc.getElementById(RESTORE_ID);
     if (btn) btn.remove();
   }
 
   function showRestoreBtn(gridTable) {
-    removeRestoreBtn();
+    const doc = gridTable?.ownerDocument || activeDoc || document;
+    removeRestoreBtn(doc);
     if (!gridTable?.parentElement) return;
-    const host = document.createElement("div");
+    const host = doc.createElement("div");
     host.id = RESTORE_ID;
     const shadow = host.attachShadow({ mode: "open" });
     const isDark = root.dataset.btTheme === "dark";
-    const style = document.createElement("style");
+    const style = doc.createElement("style");
     style.textContent = `
         :host { all: initial; display: block; margin: 10px 0; font-family: "Roboto", system-ui, sans-serif; }
         button {
@@ -1053,12 +1103,12 @@
         }
         button:hover { background: ${isDark ? "#282a2c" : "#e8eeea"}; }
     `;
-    const btn = document.createElement("button");
+    const btn = doc.createElement("button");
     btn.type = "button";
     btn.textContent = "Show modern schedule";
     btn.addEventListener("click", () => {
       userChoseClassic = false;
-      removeRestoreBtn();
+      removeRestoreBtn(doc);
       renderSchedule();
     });
     shadow.appendChild(style);
@@ -1067,13 +1117,18 @@
   }
 
   function removeScheduleHost(keepRestore = false) {
-    const existing = document.getElementById(HOST_ID);
-    if (existing) existing.remove();
+    const docs = activeDoc && activeDoc !== document ? [document, activeDoc] : [document];
+    for (const d of docs) {
+      try {
+        const existing = d.getElementById(HOST_ID);
+        if (existing) existing.remove();
+        d.querySelectorAll("[data-bt-schedule-hidden]").forEach((el) => {
+          el.removeAttribute("data-bt-schedule-hidden");
+        });
+        if (!keepRestore) removeRestoreBtn(d);
+      } catch {}
+    }
     delete root.dataset.btScheduleView;
-    document.querySelectorAll("[data-bt-schedule-hidden]").forEach((el) => {
-      el.removeAttribute("data-bt-schedule-hidden");
-    });
-    if (!keepRestore) removeRestoreBtn();
   }
 
   function syncTheme(host) {
@@ -1099,12 +1154,14 @@
       return;
     }
 
-    const { gridTable, detailTables, icsBox } = findScheduleElements();
+    const doc = activeDoc || document;
+    const { gridTable, detailTables, icsBox } = findScheduleElements(doc);
     if (!gridTable) return;
+    ensureIframeHideStyle(doc);
 
-    let host = document.getElementById(HOST_ID);
+    let host = doc.getElementById(HOST_ID);
     if (!host) {
-      host = document.createElement("div");
+      host = doc.createElement("div");
       host.id = HOST_ID;
       host.attachShadow({ mode: "open" });
       gridTable.parentElement.insertBefore(host, gridTable);
@@ -1513,13 +1570,35 @@
   }
 
   let timer = null;
-  function scheduleCheck() {
+  let retryTimers = [];
+  function clearRetries() {
+    retryTimers.forEach((id) => clearTimeout(id));
+    retryTimers = [];
+  }
+
+  function watchScheduleIframes() {
+    if (window !== window.top) return;
+    document.querySelectorAll("iframe").forEach((fr) => {
+      if (boundIframes.has(fr)) return;
+      boundIframes.add(fr);
+      fr.addEventListener("load", () => {
+        userChoseClassic = false;
+        lastScheduleSignature = "";
+        scheduleCheck(true);
+      });
+    });
+  }
+
+  function scheduleCheck(withRetries = false) {
     clearTimeout(timer);
-    timer = setTimeout(() => {
+    if (withRetries) clearRetries();
+    const runOnce = () => {
+      watchScheduleIframes();
       if (document.body && isSchedulePage()) {
         cacheScheduleUrlIfValid();
-        const sig = getScheduleSignature();
-        if (!userChoseClassic && (!document.getElementById(HOST_ID) || sig !== lastScheduleSignature)) {
+        const doc = activeDoc || document;
+        const sig = getScheduleSignature(doc);
+        if (!userChoseClassic && (!doc.getElementById(HOST_ID) || sig !== lastScheduleSignature)) {
           lastScheduleSignature = sig;
           renderSchedule();
         }
@@ -1528,11 +1607,16 @@
         lastScheduleSignature = "";
         removeScheduleHost();
       }
-    }, 180);
+    };
+    timer = setTimeout(runOnce, 180);
+    if (withRetries) {
+      retryTimers = [650, 1500, 3000].map((ms) => setTimeout(runOnce, ms));
+    }
   }
 
   new MutationObserver(() => {
-    const host = document.getElementById(HOST_ID);
+    const doc = activeDoc || document;
+    const host = doc.getElementById(HOST_ID);
     if (root.dataset.btModern !== "on") {
       removeScheduleHost();
     } else if (host) {
@@ -1544,19 +1628,21 @@
   }).observe(root, { attributes: true, attributeFilter: ["data-bt-modern", "data-bt-theme", "data-bt-engine", "data-bt-device"] });
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", scheduleCheck, { once: true });
+    document.addEventListener("DOMContentLoaded", () => scheduleCheck(true), { once: true });
   } else {
-    scheduleCheck();
+    scheduleCheck(true);
   }
 
   const bodyObserver = new MutationObserver(() => {
+    watchScheduleIframes();
     if (root.dataset.btModern !== "on" || userChoseClassic) return;
     if (isSchedulePage()) {
-      const sig = getScheduleSignature();
-      if (!document.getElementById(HOST_ID) || (sig && sig !== lastScheduleSignature)) {
+      const doc = activeDoc || document;
+      const sig = getScheduleSignature(doc);
+      if (!doc.getElementById(HOST_ID) || (sig && sig !== lastScheduleSignature)) {
         scheduleCheck();
       }
-    } else if (document.getElementById(HOST_ID)) {
+    } else if ((activeDoc || document).getElementById(HOST_ID)) {
       scheduleCheck();
     }
   });

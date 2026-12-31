@@ -56,6 +56,7 @@
           <tr><td><strong>Auth &amp; forms untouched</strong></td><td>Never modifies CCID SSO, MFA, cookies, reCAPTCHA, or hidden PeopleSoft fields (<code>ICAction</code>, <code>ICSID</code>, <code>ICStateNum</code>).</td></tr>
           <tr><td><strong>Read-only DOM styling</strong></td><td>Never wraps, detaches, or alters form controls. All CSS is scoped under <code>:root[data-bt-modern="on"]</code>.</td></tr>
           <tr><td><strong>Instant opt-out</strong></td><td>Turning Furcoat off restores the original Bear Tracks view immediately without reloading.</td></tr>
+          <tr><td><strong>Optional telemetry blocker</strong></td><td>OFF by default. When toggled ON, blocks known third-party analytics/tracking hosts while strictly allowlisting <code>*.ualberta.ca</code>, Duo MFA, reCAPTCHA, and <code>version.json</code> so zero Bear Tracks functionality is affected.</td></tr>
         </tbody>
       </table>
 
