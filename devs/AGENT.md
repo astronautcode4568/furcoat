@@ -23,6 +23,7 @@ Cross-browser Manifest V3 extension (Chrome + Firefox / Zen Browser) that visual
 2. **Never create or push a new release/version tag (e.g., `v0.1.1`) without explicit instruction.** Do not push `v*` tags on your own.
 3. **Pushing to `main` ≠ cutting a release.** Features and fixes are added incrementally on `main`; only tag a new release when the user explicitly says so.
 4. **Release automation:** Pushing a `v*` tag triggers `.github/workflows/firefox-release.yml` to lint, package `furcoat.zip`, and submit the update to Firefox Add-ons (AMO). In the future, Chrome Web Store and Edge Add-ons submission workflows should follow the same tag-triggered release pattern so every store updates together from one release tag.
+5. **AMO `0.1.2` note:** The plain version number `0.1.2` was previously uploaded and deleted on Mozilla AMO, and AMO does not allow reusing deleted version numbers. When releasing `0.1.2`, use **`0.1.2-beta`** for that release.
 
 ## Issue Tracking, Cross-Platform & Quality Rules (Mandatory)
 1. **GitHub Issue for every bug, issue, or feature:**

@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Furcoat
 // @namespace    https://github.com/astronautcode4568/furcoat
-// @version      0.1.2-s1
+// @version      0.1.1-s7
 // @description  Clean, read-only Material 3 visual modernization for U of A Bear Tracks.
 // @icon         https://astronautcode4568.github.io/furcoat/assets/furcoat-logo.svg
 // @match        https://beartracks.ualberta.ca/*
@@ -15,7 +15,7 @@
 // ==/UserScript==
 
 /*
- * Furcoat v0.1.2-s1 (Safari Userscript — iOS / iPadOS / macOS)
+ * Furcoat v0.1.1-s7 (Safari Userscript — iOS / iPadOS / macOS)
  * Generated from src/ by scripts/build-userscript.mjs — do not edit directly.
  * Excludes src/landing.js for iOS WebKit stability; 100% client-side, zero telemetry.
  */
@@ -28,7 +28,7 @@
   // Never injects Bear Tracks CSS, storage shim, or UI on GitHub Pages.
   if (location.hostname === "astronautcode4568.github.io") {
     globalThis.__FURCOAT_SKIP_MODULES__ = true;
-    const VERSION = "0.1.2-s1";
+    const VERSION = "0.1.1-s7";
     const markInstalled = () => {
       document.documentElement?.setAttribute("data-furcoat-userscript", VERSION);
       window.dispatchEvent(new CustomEvent("furcoat-userscript-ready", { detail: { version: VERSION } }));
@@ -41,7 +41,7 @@
   }
 
   globalThis.__FURCOAT_USERSCRIPT__ = true;
-  globalThis.__FURCOAT_USERSCRIPT_VERSION__ = "0.1.2-s1";
+  globalThis.__FURCOAT_USERSCRIPT_VERSION__ = "0.1.1-s7";
   globalThis.__FURCOAT_IS_PEOPLESOFT__ = /\/(psc|psp)\//i.test(location.pathname || "");
 
   // Lightweight browser.storage.local shim backed by localStorage (origin-scoped)
