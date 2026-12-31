@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Navigation &amp; Mobile — Furcoat</title>
+  <meta name="description" content="Explore Furcoat's Material 3 dashboard, unified sidebar pills, and mobile navigation flow." />
+  <link rel="stylesheet" href="../assets/site.css" />
+</head>
+<body>
+  <div class="nav-wrap">
+    <header class="nav">
+      <a class="brand" href="../index.html">
+        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+          <defs><linearGradient id="fc-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#6fdba0"/><stop offset="100%" stop-color="#ffdb05"/></linearGradient></defs>
+          <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" fill="url(#fc-g)"/>
+        </svg>
+        <span>Bear Tracks</span><span class="brand-tag">Furcoat</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a class="nav-link" href="../index.html#features">Features</a>
+        <a class="nav-link" href="../install/index.html">Install</a>
+        <a class="nav-link active" href="index.html">Tutorials</a>
+        <a class="nav-link" href="../privacy.html">Privacy</a>
+        <a class="nav-link" href="https://github.com/astronautcode4568/furcoat" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-cta" href="../download.html">Download</a>
+        <button type="button" class="nav-menu-btn" data-nav-toggle aria-label="Toggle menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+      </div>
+    </header>
+    <nav class="mobile-drawer" data-mobile-drawer aria-label="Mobile navigation">
+      <a href="../index.html">Home</a><a href="../download.html">Download</a><a href="../install/index.html">Install Guides</a><a class="active" href="index.html">Tutorials</a><a href="../privacy.html">Privacy &amp; FAQ</a>
+    </nav>
+  </div>
+
+  <section class="sub-hero">
+    <div class="sub-hero-inner">
+      <div class="breadcrumbs"><a href="../index.html">Home</a> <span>/</span> <a href="index.html">Tutorials</a> <span>/</span> <span>Navigation &amp; Mobile</span></div>
+      <h1 class="sub-title">Modern navigation on desktop &amp; mobile</h1>
+      <p class="sub-lead">Consistent Back, Home, section title, live sidebar tab search, and Sign Out controls across every Bear Tracks section.</p>
+    </div>
+  </section>
+
+  <main class="content-band">
+    <div class="content-inner">
+      <h2 class="section-title">Desktop Home Dashboard</h2>
+      <p class="step-body">Inspired by Google Account (<code>myaccount.google.com</code>) and isolated inside Shadow DOM so it never interferes with PeopleSoft forms or postbacks.</p>
+      <figure class="shot-frame" style="margin-bottom:36px">
+        <img src="../assets/images/02-furcoat-home.png" alt="Furcoat Material 3 desktop home dashboard in light mode" />
+        <figcaption class="shot-caption">Actual Furcoat Home capture in light mode with quick search and unified navigation pills.</figcaption>
+      </figure>
+
+      <h2 class="section-title">Mobile Flow (≤ 680px)</h2>
+      <p class="step-body">On narrow windows and phone browsers, Furcoat automatically switches to a clean <strong>Home → Section Menu → Page</strong> flow with safe-area spacing and horizontal table scrolling.</p>
+      <figure class="shot-frame mobile-shot">
+        <img src="../assets/images/05-furcoat-mobile.png" alt="Furcoat mobile layout in light mode (390x844)" />
+        <figcaption class="shot-caption">Actual Furcoat mobile layout (390×844) in light mode.</figcaption>
+      </figure>
+
+      <div class="pager-row">
+        <a class="btn-outline-dark" href="quick-search.html">← Quick Search</a>
+        <a class="btn-outline-dark" href="themes-avatars.html">Next: Themes &amp; Avatars →</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-bottom" style="padding-top:0">
+        <span><a class="footer-link" href="../index.html">← Back to Furcoat Home</a></span>
+        <span>Furcoat runs 100% locally. No data leaves your browser.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="../assets/site.js"></script>
+</body>
+</html>

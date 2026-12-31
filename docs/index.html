@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Furcoat — Bear Tracks, reimagined.</title>
+  <meta name="description" content="A lightweight, read-only Material 3 modernization for University of Alberta Bear Tracks. 100% local, privacy-first, and open source." />
+  <link rel="stylesheet" href="assets/site.css" />
+</head>
+<body class="page-dark-top">
+  <!-- Sticky Pure Black Header (adapted from src/landing.js, Stock UI removed, SSO -> Download) -->
+  <div class="nav-wrap">
+    <header class="nav">
+      <a class="brand" href="index.html">
+        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+          <defs>
+            <linearGradient id="fc-g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#6fdba0"/>
+              <stop offset="100%" stop-color="#ffdb05"/>
+            </linearGradient>
+          </defs>
+          <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" fill="url(#fc-g)"/>
+        </svg>
+        <span>Bear Tracks</span>
+        <span class="brand-tag">Furcoat</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a class="nav-link" href="#features">Features</a>
+        <a class="nav-link" href="install/index.html">Install</a>
+        <a class="nav-link" href="tutorials/index.html">Tutorials</a>
+        <a class="nav-link" href="privacy.html">Privacy</a>
+        <a class="nav-link" href="https://github.com/astronautcode4568/furcoat" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-cta" href="download.html">Download</a>
+        <button type="button" class="nav-menu-btn" data-nav-toggle aria-label="Toggle menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+      </div>
+    </header>
+    <nav class="mobile-drawer" data-mobile-drawer aria-label="Mobile navigation">
+      <a href="#features">Features</a>
+      <a href="download.html">Download</a>
+      <a href="install/index.html">Install Guides</a>
+      <a href="tutorials/index.html">Tutorials</a>
+      <a href="privacy.html">Privacy &amp; FAQ</a>
+      <a href="https://github.com/astronautcode4568/furcoat" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+
+  <!-- Pure Black Hero -->
+  <main class="hero">
+    <svg class="hero-emblem" viewBox="0 0 120 120" aria-hidden="true">
+      <defs>
+        <linearGradient id="fc-hero-g" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#00a859"/>
+          <stop offset="52%" stop-color="#3b82f6"/>
+          <stop offset="100%" stop-color="#ffdb05"/>
+        </linearGradient>
+      </defs>
+      <path d="M60 8 L108 92 Q112 102 100 102 L20 102 Q8 102 12 92 Z" fill="url(#fc-hero-g)"/>
+      <path d="M60 44 L78 78 L42 78 Z" fill="#000000" opacity="0.55"/>
+    </svg>
+    <h1 class="hero-title">Bear Tracks, reimagined.</h1>
+    <p class="hero-sub">
+      University sites are terrible. Here's a skin to make it bearable (no pun intended).
+    </p>
+    <div class="hero-cta-row">
+      <a class="hero-cta" href="download.html">Download v0.1.0</a>
+      <a class="hero-cta-secondary" href="install/index.html">Install Guides →</a>
+    </div>
+  </main>
+
+  <div class="fade-band" aria-hidden="true"></div>
+
+  <!-- White Editorial Showcase Section (from src/landing.js) -->
+  <section class="showcase" id="features" aria-label="Furcoat Features">
+    <div class="showcase-inner">
+      <!-- Row 1: Home & Instant Search -->
+      <div class="feature-row">
+        <div class="feature-copy">
+          <h2 class="feature-heading">A calm home base with instant search</h2>
+          <p class="feature-body">
+            Get where you need to quickly. Search classes, fees, exams, transcripts, or holds right from a Google-style Home screen.
+          </p>
+          <a class="feature-link" href="tutorials/quick-search.html">Learn quick search →</a>
+        </div>
+        <div class="feature-visual">
+          <div class="mock-card glow-green">
+            <div class="m-home">
+              <div class="m-av"><div class="m-av-in" data-fc-avatar="0"></div></div>
+              <p class="m-name">Tung Tung Sahur</p>
+              <p class="m-email">tungtungsahur@ualberta.ca</p>
+              <div class="m-search-box">
+                <div class="m-search-top">🔍 &nbsp;Search Bear Tracks</div>
+                <div class="m-search-grp">Suggested pages</div>
+                <div class="m-search-row active">
+                  <span class="m-search-t">Manage Classes</span>
+                  <span class="m-search-s">Add, drop, swap &amp; waitlist</span>
+                </div>
+                <div class="m-search-row">
+                  <span class="m-search-t">My Schedule &amp; Exams</span>
+                  <span class="m-search-s">Weekly calendar &amp; final dates</span>
+                </div>
+                <div class="m-search-row">
+                  <span class="m-search-t">Grades &amp; GPA</span>
+                  <span class="m-search-s">Academic Records</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 2: Modern Weekly Schedule & .ics -->
+      <div class="feature-row reverse">
+        <div class="feature-copy">
+          <h2 class="feature-heading">A schedule you can actually read</h2>
+          <p class="feature-body">
+            Be able to ACTUALLY add your courses to your iOS/Android Calendar app, and make it nicely displayed on your browser too.
+          </p>
+          <a class="feature-link" href="tutorials/schedule-export.html">Export schedule tutorial →</a>
+        </div>
+        <div class="feature-visual">
+          <div class="mock-card glow-blue">
+            <div class="m-cal-top">
+              <span class="m-cal-title">Winter 2027</span>
+              <span class="m-cal-pill">Add to Calendar (.ics)</span>
+            </div>
+            <div class="m-cal-grid">
+              <div class="m-day-hd">Mon</div>
+              <div class="m-day-hd">Tue</div>
+              <div class="m-day-hd">Wed</div>
+              <div class="m-day-hd">Thu</div>
+              <div class="m-day-hd">Fri</div>
+              <div class="m-day-col">
+                <div class="m-ev red"><b>CMPUT 175</b>9:00 AM</div>
+                <div class="m-ev blue"><b>MATH 144</b>11:00 AM</div>
+                <div class="m-ev yellow"><b>ECON 101</b>12:00 PM</div>
+              </div>
+              <div class="m-day-col">
+                <div style="height:26px"></div>
+                <div class="m-ev green" style="height:56px"><b>HIST 115</b>11:00 AM</div>
+              </div>
+              <div class="m-day-col">
+                <div class="m-ev red"><b>CMPUT 175</b>9:00 AM</div>
+                <div class="m-ev blue"><b>MATH 144</b>11:00 AM</div>
+                <div class="m-ev yellow"><b>ECON 101</b>12:00 PM</div>
+                <div class="m-ev red" style="height:56px"><b>LAB H11</b>2:00 PM</div>
+              </div>
+              <div class="m-day-col">
+                <div style="height:26px"></div>
+                <div class="m-ev green" style="height:56px"><b>HIST 115</b>11:00 AM</div>
+              </div>
+              <div class="m-day-col">
+                <div class="m-ev red"><b>CMPUT 175</b>9:00 AM</div>
+                <div class="m-ev blue"><b>MATH 144</b>11:00 AM</div>
+                <div class="m-ev yellow"><b>ECON 101</b>12:00 PM</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 3: Manage Classes M3 Sidebar -->
+      <div class="feature-row">
+        <div class="feature-copy">
+          <h2 class="feature-heading">BOOM. Actually useable Bear Tracks.</h2>
+          <p class="feature-body">
+            Manage Classes, Profile, Academic Records, and Financial Account all share clean rounded Material Design 3 sidebars and a single consistent header.
+          </p>
+          <a class="feature-link" href="tutorials/navigation.html">Explore navigation &amp; mobile →</a>
+        </div>
+        <div class="feature-visual">
+          <div class="mock-card glow-gold">
+            <div class="m-side">
+              <div class="m-side-item active"><span class="m-side-dot"></span>Class Search and Enroll</div>
+              <div class="m-side-item"><span class="m-side-dot"></span>Shopping Cart and Watch List</div>
+              <div class="m-side-item"><span class="m-side-dot"></span>Browse Course Catalog</div>
+              <div class="m-side-item"><span class="m-side-dot"></span>My Enrollment Dates</div>
+              <div class="m-side-item"><span class="m-side-dot"></span>Planner</div>
+              <div class="m-side-item"><span class="m-side-dot"></span>Academic Requirements</div>
+              <div class="m-side-item"><span class="m-side-dot"></span>Drop Classes and Withdrawals</div>
+              <div class="m-side-item"><span class="m-side-dot"></span>Swap Classes</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 4: Avatars & Theme -->
+      <div class="feature-row reverse">
+        <div class="feature-copy">
+          <h2 class="feature-heading">Animated U of A avatars &amp; true dark mode</h2>
+          <p class="feature-body">
+            Pick from nine custom animated U of A SVG avatars stored locally on your device, and switch seamlessly between System, Light, and Dark themes from any page.
+          </p>
+          <a class="feature-link" href="tutorials/themes-avatars.html">See themes &amp; avatars →</a>
+        </div>
+        <div class="feature-visual">
+          <div class="mock-card glow-green">
+            <div class="m-acct">
+              <div class="m-av"><div class="m-av-in" data-fc-avatar="4"></div></div>
+              <p class="m-name" style="font-size:16px">Tung Tung Sahur</p>
+              <p class="m-email" style="margin:-8px 0 2px">tungtungsahur@ualberta.ca</p>
+              <div class="m-theme-row">
+                <span class="m-theme-opt">System</span>
+                <span class="m-theme-opt">Light</span>
+                <span class="m-theme-opt active">Dark</span>
+              </div>
+              <div class="m-av-strip">
+                <div class="m-av-mini" data-fc-avatar="0"></div>
+                <div class="m-av-mini" data-fc-avatar="1"></div>
+                <div class="m-av-mini" data-fc-avatar="2"></div>
+                <div class="m-av-mini" data-fc-avatar="3"></div>
+                <div class="m-av-mini" data-fc-avatar="4"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 5: Privacy & Safe Fallback (Stock button replaced with Privacy link) -->
+      <div class="feature-row">
+        <div class="feature-copy">
+          <h2 class="feature-heading">100% local, private &amp; reversible</h2>
+          <p class="feature-body">
+            No personal data is uploaded, scraped, or stored on any server — and it's open source so you can inspect every line yourself.
+          </p>
+          <a class="feature-link" href="privacy.html">Read privacy &amp; safety →</a>
+        </div>
+        <div class="feature-visual">
+          <div class="mock-card">
+            <div class="m-privacy">
+              <div class="m-priv-row">
+                <span class="m-priv-check">✓</span>
+                <div>
+                  <div class="m-priv-t">Zero external network calls</div>
+                  <div class="m-priv-s">All styling &amp; avatars bundled locally</div>
+                </div>
+              </div>
+              <div class="m-priv-row">
+                <span class="m-priv-check">✓</span>
+                <div>
+                  <div class="m-priv-t">Never touches SSO or MFA</div>
+                  <div class="m-priv-s">Safe read-only DOM enhancement</div>
+                </div>
+              </div>
+              <div class="m-priv-row">
+                <span class="m-priv-check">✓</span>
+                <div>
+                  <div class="m-priv-t">Instant fallback in extension</div>
+                  <div class="m-priv-s">Toggle off anytime without reloading</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEW: Tutorial Hero linking to every individual page -->
+  <section class="tutorial-hero" id="tutorials" aria-label="Tutorials">
+    <div class="tutorial-hero-inner">
+      <div class="tutorial-hero-head">
+        <span class="eyebrow">Step-by-step guides</span>
+        <h2 class="tutorial-hero-title">Learn every feature in minutes.</h2>
+        <p class="tutorial-hero-sub">
+          From installing Furcoat on Windows or Debian 11 to exporting your class schedule, mastering quick search, and customizing themes — pick any guide below.
+        </p>
+        <div class="hero-cta-row">
+          <a class="hero-cta" href="tutorials/index.html">Open All Tutorials</a>
+          <a class="hero-cta-secondary" href="download.html">Download Furcoat</a>
+        </div>
+      </div>
+
+      <div class="tutorial-grid">
+        <a class="tut-card" href="install/index.html">
+          <span class="tut-card-badge">1</span>
+          <h3>Desktop Install Guides</h3>
+          <p>Visual step-by-step walkthroughs for Chrome, Firefox, Edge, Brave, and Zen on Windows &amp; Debian 11.</p>
+          <span class="tut-card-cta">Choose browser →</span>
+        </a>
+        <a class="tut-card" href="tutorials/schedule-export.html">
+          <span class="tut-card-badge">2</span>
+          <h3>Export Schedule (.ics)</h3>
+          <p>Turn your weekly Bear Tracks schedule into a real Google Calendar, Apple Calendar, or Outlook import.</p>
+          <span class="tut-card-cta">Read tutorial →</span>
+        </a>
+        <a class="tut-card" href="tutorials/quick-search.html">
+          <span class="tut-card-badge">3</span>
+          <h3>Quick Search (Ctrl+K)</h3>
+          <p>Jump straight to add/drop/swap, transcripts, T2202, holds, and live sidebar tabs offline.</p>
+          <span class="tut-card-cta">Read tutorial →</span>
+        </a>
+        <a class="tut-card" href="tutorials/navigation.html">
+          <span class="tut-card-badge">4</span>
+          <h3>Navigation &amp; Mobile</h3>
+          <p>Explore the unified Material 3 app bar, active sidebar pills, and phone-friendly layout.</p>
+          <span class="tut-card-cta">Read tutorial →</span>
+        </a>
+        <a class="tut-card" href="tutorials/themes-avatars.html">
+          <span class="tut-card-badge">5</span>
+          <h3>Themes &amp; Avatars</h3>
+          <p>Switch System, Light, and Dark themes live and browse all 9 local animated U of A SVG avatars.</p>
+          <span class="tut-card-cta">Read tutorial →</span>
+        </a>
+        <a class="tut-card" href="tutorials/local-greeting.html">
+          <span class="tut-card-badge">6</span>
+          <h3>Local Greeting Opt-In</h3>
+          <p>Optionally display your name and @ualberta.ca email from browser-only local storage.</p>
+          <span class="tut-card-cta">Read tutorial →</span>
+        </a>
+        <a class="tut-card" href="tutorials/revert-to-stock.html">
+          <span class="tut-card-badge">7</span>
+          <h3>Toggle Off Anytime</h3>
+          <p>Pause Furcoat from the toolbar popup with zero reload and restore it whenever you want.</p>
+          <span class="tut-card-cta">Read tutorial →</span>
+        </a>
+        <a class="tut-card" href="privacy.html">
+          <span class="tut-card-badge">8</span>
+          <h3>Privacy, Safety &amp; FAQ</h3>
+          <p>Minimal permissions, zero telemetry, PeopleSoft guardrails, and answers to common questions.</p>
+          <span class="tut-card-cta">Read guide →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Clean Footer (Stock landing button removed) -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-cols">
+        <div>
+          <h3 class="footer-heading">Furcoat</h3>
+          <div class="footer-links">
+            <a class="footer-link" href="index.html">Home</a>
+            <a class="footer-link" href="download.html">Download v0.1.0</a>
+            <a class="footer-link" href="privacy.html">Privacy &amp; Safety</a>
+            <a class="footer-link" href="https://github.com/astronautcode4568/furcoat" target="_blank" rel="noopener">GitHub Repository</a>
+          </div>
+        </div>
+        <div>
+          <h3 class="footer-heading">Desktop Install</h3>
+          <div class="footer-links">
+            <a class="footer-link" href="install/chrome.html">Google Chrome</a>
+            <a class="footer-link" href="install/edge.html">Microsoft Edge</a>
+            <a class="footer-link" href="install/firefox.html">Firefox</a>
+            <a class="footer-link" href="install/other-browsers.html">Brave, Zen &amp; Source</a>
+          </div>
+        </div>
+        <div>
+          <h3 class="footer-heading">Tutorials</h3>
+          <div class="footer-links">
+            <a class="footer-link" href="tutorials/schedule-export.html">Export Schedule (.ics)</a>
+            <a class="footer-link" href="tutorials/quick-search.html">Quick Search (Ctrl+K)</a>
+            <a class="footer-link" href="tutorials/themes-avatars.html">Themes &amp; Avatars</a>
+            <a class="footer-link" href="tutorials/index.html">All Tutorials</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Unofficial student project — not affiliated with the University of Alberta.</span>
+        <span>Furcoat runs 100% locally. No data leaves your browser.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/avatars.js"></script>
+  <script src="assets/site.js"></script>
+</body>
+</html>

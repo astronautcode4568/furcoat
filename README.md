@@ -17,7 +17,7 @@ Fast, privacy-first, mobile-friendly, and 100% client-side.
   <img src="https://img.shields.io/badge/Telemetry-Zero-0f9d58?style=for-the-badge" alt="Zero Telemetry" />
 </p>
 
-[Download v0.1.0](https://github.com/astronautcode4568/furcoat/releases/latest) · [Features](#whats-inside) · [Install](#install-furcoat) · [Tutorials](#tutorials) · [Privacy](#privacy--safety) · [FAQ](#faq)
+[Website](https://astronautcode4568.github.io/furcoat/) · [Download v0.1.0](https://github.com/astronautcode4568/furcoat/releases/latest) · [Features](#whats-inside) · [Install](#install-furcoat) · [Tutorials](#tutorials) · [Privacy](#privacy--safety) · [FAQ](#faq)
 
 </div>
 

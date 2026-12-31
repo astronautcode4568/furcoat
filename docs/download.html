@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Download Furcoat v0.1.0</title>
+  <meta name="description" content="Download Furcoat for U of A Bear Tracks with automatic OS, device, and browser detection for Windows and Debian 11." />
+  <link rel="stylesheet" href="assets/site.css" />
+</head>
+<body>
+  <div class="nav-wrap">
+    <header class="nav">
+      <a class="brand" href="index.html">
+        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+          <defs><linearGradient id="fc-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#6fdba0"/><stop offset="100%" stop-color="#ffdb05"/></linearGradient></defs>
+          <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" fill="url(#fc-g)"/>
+        </svg>
+        <span>Bear Tracks</span>
+        <span class="brand-tag">Furcoat</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a class="nav-link" href="index.html#features">Features</a>
+        <a class="nav-link" href="install/index.html">Install</a>
+        <a class="nav-link" href="tutorials/index.html">Tutorials</a>
+        <a class="nav-link" href="privacy.html">Privacy</a>
+        <a class="nav-link" href="https://github.com/astronautcode4568/furcoat" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-cta" href="https://github.com/astronautcode4568/furcoat/releases/latest" target="_blank" rel="noopener">Get furcoat.zip</a>
+        <button type="button" class="nav-menu-btn" data-nav-toggle aria-label="Toggle menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+      </div>
+    </header>
+    <nav class="mobile-drawer" data-mobile-drawer aria-label="Mobile navigation">
+      <a href="index.html">Home</a>
+      <a class="active" href="download.html">Download</a>
+      <a href="install/index.html">Install Guides</a>
+      <a href="tutorials/index.html">Tutorials</a>
+      <a href="privacy.html">Privacy &amp; FAQ</a>
+    </nav>
+  </div>
+
+  <section class="sub-hero">
+    <div class="sub-hero-inner">
+      <div class="breadcrumbs"><a href="index.html">Home</a> <span>/</span> <span>Download</span></div>
+      <h1 class="sub-title">Download Furcoat v0.1.0</h1>
+      <p class="sub-lead">
+        One tiny Manifest V3 package works across Chrome, Microsoft Edge, Firefox, Brave, Opera, Vivaldi, and Zen Browser on Windows and Debian 11.
+      </p>
+    </div>
+  </section>
+
+  <main class="content-band">
+    <div class="content-inner">
+      <!-- Auto-detected Device / OS / Browser Card -->
+      <div class="detect-card" data-detect-banner>
+        <div>
+          <div class="detect-chips">
+            <span class="detect-chip good" data-detect-device>Detecting device…</span>
+            <span class="detect-chip" data-detect-os>Detecting OS…</span>
+            <span class="detect-chip" data-detect-browser>Detecting browser…</span>
+          </div>
+          <h2 data-detect-heading>Download furcoat.zip</h2>
+          <p data-detect-copy>
+            Grab the latest release package below, then follow the step-by-step desktop install guide for your browser.
+          </p>
+        </div>
+        <div class="detect-actions">
+          <a class="btn-primary" href="https://github.com/astronautcode4568/furcoat/releases/latest" target="_blank" rel="noopener">
+            ↓ Download furcoat.zip (v0.1.0)
+          </a>
+          <a class="btn-outline-light" href="install/index.html" data-detect-guide>
+            Open Install Guide →
+          </a>
+        </div>
+      </div>
+
+      <div class="callout info">
+        <strong>Privacy check:</strong> Device, OS, and browser detection runs 100% inside your browser using <code>navigator.userAgent</code>. Nothing is sent anywhere or logged.
+      </div>
+
+      <h2 class="section-title">Choose your browser manually</h2>
+      <div class="card-grid">
+        <a class="light-card" data-browser-card="chrome" data-base-href="install/chrome.html" href="install/chrome.html">
+          <h3>Google Chrome</h3>
+          <p>Step-by-step Windows &amp; Debian 11 screenshots for <code>chrome://extensions</code>.</p>
+          <span class="card-foot">Chrome guide →</span>
+        </a>
+        <a class="light-card" data-browser-card="edge" data-base-href="install/edge.html" href="install/edge.html">
+          <h3>Microsoft Edge</h3>
+          <p>Step-by-step Windows &amp; Debian 11 screenshots for <code>edge://extensions</code>.</p>
+          <span class="card-foot">Edge guide →</span>
+        </a>
+        <a class="light-card" data-browser-card="firefox" data-base-href="install/firefox.html" href="install/firefox.html">
+          <h3>Firefox</h3>
+          <p>Load <code>furcoat.zip</code> via <code>about:debugging</code> on Windows &amp; Debian 11 ESR.</p>
+          <span class="card-foot">Firefox guide →</span>
+        </a>
+        <a class="light-card" data-browser-card="other" data-base-href="install/other-browsers.html" href="install/other-browsers.html">
+          <h3>Brave, Zen, Arc &amp; Source</h3>
+          <p>Chromium MV3 browsers, Zen Browser (Flatpak/Snap tip), and <code>git clone</code>.</p>
+          <span class="card-foot">Other browsers →</span>
+        </a>
+      </div>
+
+      <h2 class="section-title">Release details</h2>
+      <table class="data-table">
+        <thead>
+          <tr><th>Field</th><th>Value</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Latest version</td><td><strong>v0.1.0</strong> (Manifest V3)</td></tr>
+          <tr><td>Permissions requested</td><td><code>storage</code> and <code>https://*.beartracks.ualberta.ca/*</code> only</td></tr>
+          <tr><td>Network / telemetry</td><td>Zero — 100% client-side</td></tr>
+          <tr><td>Source repository</td><td><a href="https://github.com/astronautcode4568/furcoat" target="_blank" rel="noopener">github.com/astronautcode4568/furcoat</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-bottom" style="padding-top:0">
+        <span><a class="footer-link" href="index.html">← Back to Furcoat Home</a></span>
+        <span>Furcoat runs 100% locally. No data leaves your browser.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/site.js"></script>
+</body>
+</html>

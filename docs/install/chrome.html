@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Install on Google Chrome — Furcoat</title>
+  <meta name="description" content="Step-by-step screenshots to install Furcoat in Google Chrome on Windows and Debian 11." />
+  <link rel="stylesheet" href="../assets/site.css" />
+</head>
+<body>
+  <div class="nav-wrap">
+    <header class="nav">
+      <a class="brand" href="../index.html">
+        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+          <defs><linearGradient id="fc-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#6fdba0"/><stop offset="100%" stop-color="#ffdb05"/></linearGradient></defs>
+          <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" fill="url(#fc-g)"/>
+        </svg>
+        <span>Bear Tracks</span><span class="brand-tag">Furcoat</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a class="nav-link" href="../index.html#features">Features</a>
+        <a class="nav-link active" href="index.html">Install</a>
+        <a class="nav-link" href="../tutorials/index.html">Tutorials</a>
+        <a class="nav-link" href="../privacy.html">Privacy</a>
+        <a class="nav-link" href="https://github.com/astronautcode4568/furcoat" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-cta" href="../download.html">Download</a>
+        <button type="button" class="nav-menu-btn" data-nav-toggle aria-label="Toggle menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+      </div>
+    </header>
+    <nav class="mobile-drawer" data-mobile-drawer aria-label="Mobile navigation">
+      <a href="../index.html">Home</a>
+      <a href="../download.html">Download</a>
+      <a class="active" href="index.html">Install Guides</a>
+      <a href="../tutorials/index.html">Tutorials</a>
+      <a href="../privacy.html">Privacy &amp; FAQ</a>
+    </nav>
+  </div>
+
+  <section class="sub-hero">
+    <div class="sub-hero-inner">
+      <div class="breadcrumbs"><a href="../index.html">Home</a> <span>/</span> <a href="index.html">Install</a> <span>/</span> <span>Google Chrome</span></div>
+      <h1 class="sub-title">Install on Google Chrome</h1>
+      <p class="sub-lead">Load Furcoat as an unpacked Manifest V3 extension in under 60 seconds. Select your OS below for matching screenshots.</p>
+    </div>
+  </section>
+
+  <main class="content-band">
+    <div class="content-inner">
+      <div class="os-tabs" role="tablist" aria-label="Operating system">
+        <button class="os-tab" type="button" role="tab" aria-selected="true" data-os-tab="windows">Windows</button>
+        <button class="os-tab" type="button" role="tab" aria-selected="false" data-os-tab="debian">Debian 11</button>
+      </div>
+
+      <!-- WINDOWS -->
+      <div class="os-panel" data-os-panel="windows">
+        <div class="step-list">
+          <article class="step-card">
+            <div class="step-head"><span class="step-num">1</span><h2 class="step-title">Download &amp; extract furcoat.zip</h2></div>
+            <p class="step-body">Download <strong>furcoat.zip</strong> from the <a href="../download.html">Download page</a>. Open File Explorer, right-click <code>furcoat.zip</code>, click <strong>Extract All…</strong>, and choose a folder you will keep — for example <code>C:\Users\You\Extensions\furcoat</code>.</p>
+            <figure class="shot-frame">
+              <img src="../assets/install/step-unzip-windows.svg" alt="Windows 11 File Explorer extracting furcoat.zip" loading="lazy" />
+              <figcaption class="shot-caption">Windows 11 File Explorer: Right-click <code>furcoat.zip</code> → <strong>Extract All…</strong> → pick a permanent folder.</figcaption>
+            </figure>
+          </article>
+
+          <article class="step-card">
+            <div class="step-head"><span class="step-num">2</span><h2 class="step-title">Open chrome://extensions &amp; turn on Developer mode</h2></div>
+            <p class="step-body">Paste the URL below into Chrome's address bar, press Enter, toggle <strong>Developer mode</strong> ON (top-right corner), then click <strong>Load unpacked</strong>.</p>
+            <div class="copy-pill"><span>chrome://extensions</span><button type="button" class="copy-btn" data-copy="chrome://extensions">Copy</button></div>
+            <figure class="shot-frame">
+              <img src="../assets/install/chrome-win.svg" alt="Google Chrome on Windows showing chrome://extensions with Developer mode ON and Load unpacked highlighted" loading="lazy" />
+              <figcaption class="shot-caption">Windows 11 Chrome: Enable <strong>Developer mode</strong> (2), then click <strong>Load unpacked</strong> (3).</figcaption>
+            </figure>
+          </article>
+
+          <article class="step-card">
+            <div class="step-head"><span class="step-num">3</span><h2 class="step-title">Select the unzipped furcoat folder</h2></div>
+            <p class="step-body">In the folder picker, select the folder that directly contains <code>manifest.json</code> (and the <code>src/</code> folder), then click <strong>Select Folder</strong>.</p>
+            <figure class="shot-frame">
+              <img src="../assets/install/chrome-picker-win.svg" alt="Windows 11 folder picker selecting the furcoat folder containing manifest.json" loading="lazy" />
+              <figcaption class="shot-caption">Make sure <code>manifest.json</code> is directly inside the selected folder.</figcaption>
+            </figure>
+          </article>
+
+          <article class="step-card">
+            <div class="step-head"><span class="step-num">4</span><h2 class="step-title">Open Bear Tracks &amp; pin Furcoat</h2></div>
+            <p class="step-body">Visit <a href="https://beartracks.ualberta.ca" target="_blank" rel="noopener">beartracks.ualberta.ca</a>. Click the puzzle icon in Chrome's toolbar to pin Furcoat so you can switch themes or toggle it off anytime.</p>
+            <figure class="shot-frame">
+              <img src="../assets/install/step-verify-beartracks.svg" alt="Furcoat active on beartracks.ualberta.ca with the toolbar popup open" loading="lazy" />
+              <figcaption class="shot-caption">Furcoat loads instantly on Bear Tracks with a live popup toggle and theme picker.</figcaption>
+            </figure>
+          </article>
+        </div>
+      </div>
+
+      <!-- DEBIAN 11 -->
+      <div class="os-panel" data-os-panel="debian" hidden>
+        <div class="step-list">
+          <article class="step-card">
+            <div class="step-head"><span class="step-num">1</span><h2 class="step-title">Download &amp; unzip furcoat.zip</h2></div>
+            <p class="step-body">Download <strong>furcoat.zip</strong> to <code>~/Downloads</code>, then extract it in Files (right-click → <strong>Extract Here</strong>) or via Terminal:</p>
+            <div class="copy-pill"><span>mkdir -p ~/Extensions/furcoat &amp;&amp; unzip ~/Downloads/furcoat.zip -d ~/Extensions/furcoat</span><button type="button" class="copy-btn" data-copy="mkdir -p ~/Extensions/furcoat && unzip ~/Downloads/furcoat.zip -d ~/Extensions/furcoat">Copy</button></div>
+            <figure class="shot-frame">
+              <img src="../assets/install/step-unzip-debian.svg" alt="Debian 11 GNOME Files and Terminal extracting furcoat.zip" loading="lazy" />
+              <figcaption class="shot-caption">Debian 11 GNOME: Extract via Files (1) or run the <code>unzip</code> command in Terminal (2).</figcaption>
+            </figure>
+          </article>
+
+          <article class="step-card">
+            <div class="step-head"><span class="step-num">2</span><h2 class="step-title">Open chrome://extensions &amp; turn on Developer mode</h2></div>
+            <p class="step-body">In Google Chrome (or Debian's Chromium package), navigate to <code>chrome://extensions</code>, flip <strong>Developer mode</strong> ON (top-right), and click <strong>Load unpacked</strong>.</p>
+            <div class="copy-pill"><span>chrome://extensions</span><button type="button" class="copy-btn" data-copy="chrome://extensions">Copy</button></div>
+            <figure class="shot-frame">
+              <img src="../assets/install/chrome-debian.svg" alt="Google Chrome on Debian 11 GNOME showing chrome://extensions" loading="lazy" />
+              <figcaption class="shot-caption">Debian 11 Chrome/Chromium: Enable <strong>Developer mode</strong> (2), then click <strong>Load unpacked</strong> (3).</figcaption>
+            </figure>
+          </article>
+
+          <article class="step-card">
+            <div class="step-head"><span class="step-num">3</span><h2 class="step-title">Select ~/Extensions/furcoat</h2></div>
+            <p class="step-body">In the GTK folder chooser, navigate to <code>Home / Extensions / furcoat</code> (confirm <code>manifest.json</code> is inside), then click <strong>Open</strong>.</p>
+            <figure class="shot-frame">
+              <img src="../assets/install/chrome-picker-debian.svg" alt="Debian 11 GTK folder chooser selecting furcoat" loading="lazy" />
+              <figcaption class="shot-caption">Select the <code>furcoat</code> folder containing <code>manifest.json</code> and click <strong>Open</strong>.</figcaption>
+            </figure>
+          </article>
+
+          <article class="step-card">
+            <div class="step-head"><span class="step-num">4</span><h2 class="step-title">Verify on Bear Tracks</h2></div>
+            <p class="step-body">Go to <a href="https://beartracks.ualberta.ca" target="_blank" rel="noopener">beartracks.ualberta.ca</a>. Pin Furcoat from the extensions icon to switch between System, Light, and Dark themes anytime.</p>
+            <figure class="shot-frame">
+              <img src="../assets/install/step-verify-beartracks.svg" alt="Furcoat active on beartracks.ualberta.ca" loading="lazy" />
+              <figcaption class="shot-caption">Furcoat runs 100% locally with zero network calls.</figcaption>
+            </figure>
+          </article>
+        </div>
+      </div>
+
+      <div class="callout warn">
+        <strong>Do not delete the unzipped folder:</strong> Chrome reads unpacked extensions directly from that folder. If you move or delete it, Chrome will disable Furcoat.
+      </div>
+
+      <div class="pager-row">
+        <a class="btn-outline-dark" href="index.html">← All Install Guides</a>
+        <a class="btn-outline-dark" href="edge.html">Next: Microsoft Edge →</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-bottom" style="padding-top:0">
+        <span><a class="footer-link" href="../index.html">← Back to Furcoat Home</a></span>
+        <span>Furcoat runs 100% locally. No data leaves your browser.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="../assets/site.js"></script>
+</body>
+</html>

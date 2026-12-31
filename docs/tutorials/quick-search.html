@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Quick Search (Ctrl+K) — Furcoat</title>
+  <meta name="description" content="Use Furcoat's instant offline Ctrl+K search bar to jump to any Bear Tracks page or sidebar tab." />
+  <link rel="stylesheet" href="../assets/site.css" />
+</head>
+<body>
+  <div class="nav-wrap">
+    <header class="nav">
+      <a class="brand" href="../index.html">
+        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+          <defs><linearGradient id="fc-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#6fdba0"/><stop offset="100%" stop-color="#ffdb05"/></linearGradient></defs>
+          <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" fill="url(#fc-g)"/>
+        </svg>
+        <span>Bear Tracks</span><span class="brand-tag">Furcoat</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a class="nav-link" href="../index.html#features">Features</a>
+        <a class="nav-link" href="../install/index.html">Install</a>
+        <a class="nav-link active" href="index.html">Tutorials</a>
+        <a class="nav-link" href="../privacy.html">Privacy</a>
+        <a class="nav-link" href="https://github.com/astronautcode4568/furcoat" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-cta" href="../download.html">Download</a>
+        <button type="button" class="nav-menu-btn" data-nav-toggle aria-label="Toggle menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+      </div>
+    </header>
+    <nav class="mobile-drawer" data-mobile-drawer aria-label="Mobile navigation">
+      <a href="../index.html">Home</a><a href="../download.html">Download</a><a href="../install/index.html">Install Guides</a><a class="active" href="index.html">Tutorials</a><a href="../privacy.html">Privacy &amp; FAQ</a>
+    </nav>
+  </div>
+
+  <section class="sub-hero">
+    <div class="sub-hero-inner">
+      <div class="breadcrumbs"><a href="../index.html">Home</a> <span>/</span> <a href="index.html">Tutorials</a> <span>/</span> <span>Quick Search</span></div>
+      <h1 class="sub-title">Use Quick Search like a power user</h1>
+      <p class="sub-lead">Jump straight to classes, swap, grades, transcripts, tuition, T2202, awards, holds, or live sidebar tabs using a 100% offline index.</p>
+    </div>
+  </section>
+
+  <main class="content-band">
+    <div class="content-inner">
+      <figure class="shot-frame" style="margin-bottom:28px">
+        <img src="../assets/images/04-furcoat-search.png" alt="Furcoat instant quick search dropdown" />
+        <figcaption class="shot-caption">Actual Furcoat quick search dropdown showing instant keyboard-navigable results.</figcaption>
+      </figure>
+
+      <div class="step-list">
+        <article class="step-card">
+          <div class="step-head"><span class="step-num">1</span><h2 class="step-title">Focus the search bar</h2></div>
+          <p class="step-body">Click the search pill on the Furcoat Home screen or press <code>Ctrl+K</code> from anywhere inside Bear Tracks.</p>
+        </article>
+        <article class="step-card">
+          <div class="step-head"><span class="step-num">2</span><h2 class="step-title">Type a keyword</h2></div>
+          <p class="step-body">Try <code>swap</code>, <code>transcript</code>, <code>t2202</code>, <code>waitlist</code>, <code>holds</code>, or the name of any tab in your current section.</p>
+        </article>
+        <article class="step-card">
+          <div class="step-head"><span class="step-num">3</span><h2 class="step-title">Navigate with the keyboard</h2></div>
+          <p class="step-body">Use <code>↑</code> and <code>↓</code> to highlight a match, press <code>Enter</code> to open it, or press <code>Esc</code> to dismiss.</p>
+        </article>
+      </div>
+
+      <div class="callout info">
+        <strong>Zero network calls:</strong> Search runs locally against <code>src/search-index.js</code> and your currently rendered sidebar links.
+      </div>
+
+      <div class="pager-row">
+        <a class="btn-outline-dark" href="schedule-export.html">← Export Schedule</a>
+        <a class="btn-outline-dark" href="navigation.html">Next: Navigation &amp; Mobile →</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-bottom" style="padding-top:0">
+        <span><a class="footer-link" href="../index.html">← Back to Furcoat Home</a></span>
+        <span>Furcoat runs 100% locally. No data leaves your browser.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="../assets/site.js"></script>
+</body>
+</html>

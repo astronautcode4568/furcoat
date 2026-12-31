@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Install on Firefox — Furcoat</title>
+  <meta name="description" content="Step-by-step screenshots to install Furcoat in Firefox on Windows and Debian 11 (including Firefox ESR)." />
+  <link rel="stylesheet" href="../assets/site.css" />
+</head>
+<body>
+  <div class="nav-wrap">
+    <header class="nav">
+      <a class="brand" href="../index.html">
+        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+          <defs><linearGradient id="fc-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#6fdba0"/><stop offset="100%" stop-color="#ffdb05"/></linearGradient></defs>
+          <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" fill="url(#fc-g)"/>
+        </svg>
+        <span>Bear Tracks</span><span class="brand-tag">Furcoat</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a class="nav-link" href="../index.html#features">Features</a>
+        <a class="nav-link active" href="index.html">Install</a>
+        <a class="nav-link" href="../tutorials/index.html">Tutorials</a>
+        <a class="nav-link" href="../privacy.html">Privacy</a>
+        <a class="nav-link" href="https://github.com/astronautcode4568/furcoat" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-cta" href="../download.html">Download</a>
+        <button type="button" class="nav-menu-btn" data-nav-toggle aria-label="Toggle menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+      </div>
+    </header>
+    <nav class="mobile-drawer" data-mobile-drawer aria-label="Mobile navigation">
+      <a href="../index.html">Home</a>
+      <a href="../download.html">Download</a>
+      <a class="active" href="index.html">Install Guides</a>
+      <a href="../tutorials/index.html">Tutorials</a>
+      <a href="../privacy.html">Privacy &amp; FAQ</a>
+    </nav>
+  </div>
+
+  <section class="sub-hero">
+    <div class="sub-hero-inner">
+      <div class="breadcrumbs"><a href="../index.html">Home</a> <span>/</span> <a href="index.html">Install</a> <span>/</span> <span>Firefox</span></div>
+      <h1 class="sub-title">Install on Firefox</h1>
+      <p class="sub-lead">No unzipping required — Firefox can load <code>furcoat.zip</code> directly via <code>about:debugging</code> on both Windows and Debian 11.</p>
+    </div>
+  </section>
+
+  <main class="content-band">
+    <div class="content-inner">
+      <div class="os-tabs" role="tablist" aria-label="Operating system">
+        <button class="os-tab" type="button" role="tab" aria-selected="true" data-os-tab="windows">Windows</button>
+        <button class="os-tab" type="button" role="tab" aria-selected="false" data-os-tab="debian">Debian 11</button>
+      </div>
+
+      <!-- WINDOWS -->
+      <div class="os-panel" data-os-panel="windows">
+        <div class="step-list">
+          <article class="step-card">
+            <div class="step-head"><span class="step-num">1</span><h2 class="step-title">Download furcoat.zip</h2></div>
+            <p class="step-body">Grab <strong>furcoat.zip</strong> from the <a href="../download.html">Download page</a>. You can leave it zipped or extract it — Firefox accepts either <code>furcoat.zip</code> or <code>manifest.json</code>.</p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-head"><span class="step-num">2</span><h2 class="step-title">Open about:debugging &amp; load the add-on</h2></div>
+            <p class="step-body">Paste the URL below into Firefox, select <strong>This Firefox</strong> on the left, click <strong>Load Temporary Add-on…</strong>, and pick <code>furcoat.zip</code> (or <code>manifest.json</code>).</p>
+            <div class="copy-pill"><span>about:debugging#/runtime/this-firefox</span><button type="button" class="copy-btn" data-copy="about:debugging#/runtime/this-firefox">Copy</button></div>
+            <figure class="shot-frame">
+              <img src="../assets/install/firefox-win.svg" alt="Firefox on Windows showing about:debugging with Load Temporary Add-on highlighted" loading="lazy" />
+              <figcaption class="shot-caption">Windows 11 Firefox: Open <code>about:debugging#/runtime/this-firefox</code> (1), click <strong>This Firefox</strong> (2), then <strong>Load Temporary Add-on…</strong> (3).</figcaption>
+            </figure>
+          </article>
+
+          <article class="step-card">
+            <div class="step-head"><span class="step-num">3</span><h2 class="step-title">Open Bear Tracks</h2></div>
+            <p class="step-body">Visit <a href="https://beartracks.ualberta.ca" target="_blank" rel="noopener">beartracks.ualberta.ca</a> to see Furcoat active immediately.</p>
+            <figure class="shot-frame">
+              <img src="../assets/install/step-verify-beartracks.svg" alt="Furcoat active on beartracks.ualberta.ca" loading="lazy" />
+              <figcaption class="shot-caption">Click the Furcoat toolbar icon anytime to toggle off or switch Light / Dark / System theme.</figcaption>
+            </figure>
+          </article>
+        </div>
+      </div>
+
+      <!-- DEBIAN 11 -->
+      <div class="os-panel" data-os-panel="debian" hidden>
+        <div class="step-list">
+          <article class="step-card">
+            <div class="step-head"><span class="step-num">1</span><h2 class="step-title">Download furcoat.zip (works with Flatpak, Snap, or Firefox ESR)</h2></div>
+            <p class="step-body">On Debian 11, Furcoat requires Firefox <strong>109.0+</strong> (Manifest V3 support). Loading the single <code>furcoat.zip</code> file works smoothly even on sandboxed Flatpak or Snap builds.</p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-head"><span class="step-num">2</span><h2 class="step-title">Open about:debugging#/runtime/this-firefox</h2></div>
+            <p class="step-body">Paste the URL below, click <strong>This Firefox</strong>, click <strong>Load Temporary Add-on…</strong>, and select <code>~/Downloads/furcoat.zip</code>.</p>
+            <div class="copy-pill"><span>about:debugging#/runtime/this-firefox</span><button type="button" class="copy-btn" data-copy="about:debugging#/runtime/this-firefox">Copy</button></div>
+            <figure class="shot-frame">
+              <img src="../assets/install/firefox-debian.svg" alt="Firefox ESR on Debian 11 GNOME showing about:debugging" loading="lazy" />
+              <figcaption class="shot-caption">Debian 11 Firefox: Open <code>about:debugging#/runtime/this-firefox</code> (1), select <strong>This Firefox</strong> (2), click <strong>Load Temporary Add-on…</strong> (3).</figcaption>
+            </figure>
+          </article>
+
+          <article class="step-card">
+            <div class="step-head"><span class="step-num">3</span><h2 class="step-title">Open Bear Tracks</h2></div>
+            <p class="step-body">Navigate to <a href="https://beartracks.ualberta.ca" target="_blank" rel="noopener">beartracks.ualberta.ca</a>. Use the toolbar icon to switch themes or pause Furcoat.</p>
+            <figure class="shot-frame">
+              <img src="../assets/install/step-verify-beartracks.svg" alt="Furcoat active on beartracks.ualberta.ca" loading="lazy" />
+              <figcaption class="shot-caption">Everything runs locally inside your browser.</figcaption>
+            </figure>
+          </article>
+        </div>
+      </div>
+
+      <div class="callout warn">
+        <strong>About temporary add-ons in Firefox:</strong> Unsigned extensions loaded via <code>about:debugging</code> stay active until you close Firefox. After restarting Firefox, just load <code>furcoat.zip</code> again.
+      </div>
+
+      <div class="pager-row">
+        <a class="btn-outline-dark" href="edge.html">← Microsoft Edge</a>
+        <a class="btn-outline-dark" href="other-browsers.html">Next: Other Browsers →</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-bottom" style="padding-top:0">
+        <span><a class="footer-link" href="../index.html">← Back to Furcoat Home</a></span>
+        <span>Furcoat runs 100% locally. No data leaves your browser.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="../assets/site.js"></script>
+</body>
+</html>

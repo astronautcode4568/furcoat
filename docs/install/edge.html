@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Install on Microsoft Edge — Furcoat</title>
+  <meta name="description" content="Step-by-step screenshots to install Furcoat in Microsoft Edge on Windows and Debian 11." />
+  <link rel="stylesheet" href="../assets/site.css" />
+</head>
+<body>
+  <div class="nav-wrap">
+    <header class="nav">
+      <a class="brand" href="../index.html">
+        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+          <defs><linearGradient id="fc-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#6fdba0"/><stop offset="100%" stop-color="#ffdb05"/></linearGradient></defs>
+          <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" fill="url(#fc-g)"/>
+        </svg>
+        <span>Bear Tracks</span><span class="brand-tag">Furcoat</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a class="nav-link" href="../index.html#features">Features</a>
+        <a class="nav-link active" href="index.html">Install</a>
+        <a class="nav-link" href="../tutorials/index.html">Tutorials</a>
+        <a class="nav-link" href="../privacy.html">Privacy</a>
+        <a class="nav-link" href="https://github.com/astronautcode4568/furcoat" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-cta" href="../download.html">Download</a>
+        <button type="button" class="nav-menu-btn" data-nav-toggle aria-label="Toggle menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+      </div>
+    </header>
+    <nav class="mobile-drawer" data-mobile-drawer aria-label="Mobile navigation">
+      <a href="../index.html">Home</a>
+      <a href="../download.html">Download</a>
+      <a class="active" href="index.html">Install Guides</a>
+      <a href="../tutorials/index.html">Tutorials</a>
+      <a href="../privacy.html">Privacy &amp; FAQ</a>
+    </nav>
+  </div>
+
+  <section class="sub-hero">
+    <div class="sub-hero-inner">
+      <div class="breadcrumbs"><a href="../index.html">Home</a> <span>/</span> <a href="index.html">Install</a> <span>/</span> <span>Microsoft Edge</span></div>
+      <h1 class="sub-title">Install on Microsoft Edge</h1>
+      <p class="sub-lead">Edge uses the same Manifest V3 format as Chrome — Developer mode simply sits at the bottom-left of Edge's Extensions sidebar.</p>
+    </div>
+  </section>
+
+  <main class="content-band">
+    <div class="content-inner">
+      <div class="os-tabs" role="tablist" aria-label="Operating system">
+        <button class="os-tab" type="button" role="tab" aria-selected="true" data-os-tab="windows">Windows</button>
+        <button class="os-tab" type="button" role="tab" aria-selected="false" data-os-tab="debian">Debian 11</button>
+      </div>
+
+      <!-- WINDOWS -->
+      <div class="os-panel" data-os-panel="windows">
+        <div class="step-list">
+          <article class="step-card">
+            <div class="step-head"><span class="step-num">1</span><h2 class="step-title">Download &amp; extract furcoat.zip</h2></div>
+            <p class="step-body">Download <strong>furcoat.zip</strong>, right-click it in File Explorer, choose <strong>Extract All…</strong>, and save it to <code>C:\Users\You\Extensions\furcoat</code>.</p>
+            <figure class="shot-frame">
+              <img src="../assets/install/step-unzip-windows.svg" alt="Windows 11 File Explorer extracting furcoat.zip" loading="lazy" />
+              <figcaption class="shot-caption">Extract the archive to a permanent folder before opening Edge.</figcaption>
+            </figure>
+          </article>
+
+          <article class="step-card">
+            <div class="step-head"><span class="step-num">2</span><h2 class="step-title">Open edge://extensions &amp; turn on Developer mode</h2></div>
+            <p class="step-body">Go to <code>edge://extensions</code>, flip <strong>Developer mode</strong> ON at the <strong>bottom-left</strong> sidebar, then click <strong>Load unpacked</strong>.</p>
+            <div class="copy-pill"><span>edge://extensions</span><button type="button" class="copy-btn" data-copy="edge://extensions">Copy</button></div>
+            <figure class="shot-frame">
+              <img src="../assets/install/edge-win.svg" alt="Microsoft Edge on Windows showing edge://extensions with Developer mode ON in the left sidebar" loading="lazy" />
+              <figcaption class="shot-caption">Windows 11 Edge: Toggle <strong>Developer mode</strong> (2) in the left sidebar, then click <strong>Load unpacked</strong> (3).</figcaption>
+            </figure>
+          </article>
+
+          <article class="step-card">
+            <div class="step-head"><span class="step-num">3</span><h2 class="step-title">Select the unzipped furcoat folder &amp; open Bear Tracks</h2></div>
+            <p class="step-body">Choose the folder containing <code>manifest.json</code> and click <strong>Select Folder</strong>, then visit <a href="https://beartracks.ualberta.ca" target="_blank" rel="noopener">beartracks.ualberta.ca</a>.</p>
+            <figure class="shot-frame">
+              <img src="../assets/install/step-verify-beartracks.svg" alt="Furcoat active on beartracks.ualberta.ca" loading="lazy" />
+              <figcaption class="shot-caption">Done! Use the Edge toolbar icon to switch themes or pause Furcoat anytime.</figcaption>
+            </figure>
+          </article>
+        </div>
+      </div>
+
+      <!-- DEBIAN 11 -->
+      <div class="os-panel" data-os-panel="debian" hidden>
+        <div class="step-list">
+          <article class="step-card">
+            <div class="step-head"><span class="step-num">1</span><h2 class="step-title">Download &amp; unzip furcoat.zip</h2></div>
+            <p class="step-body">Extract <code>furcoat.zip</code> into <code>~/Extensions/furcoat</code> via Files or Terminal:</p>
+            <div class="copy-pill"><span>mkdir -p ~/Extensions/furcoat &amp;&amp; unzip ~/Downloads/furcoat.zip -d ~/Extensions/furcoat</span><button type="button" class="copy-btn" data-copy="mkdir -p ~/Extensions/furcoat && unzip ~/Downloads/furcoat.zip -d ~/Extensions/furcoat">Copy</button></div>
+            <figure class="shot-frame">
+              <img src="../assets/install/step-unzip-debian.svg" alt="Debian 11 GNOME Files and Terminal extracting furcoat.zip" loading="lazy" />
+              <figcaption class="shot-caption">Keep <code>~/Extensions/furcoat</code> intact so Edge can load it across restarts.</figcaption>
+            </figure>
+          </article>
+
+          <article class="step-card">
+            <div class="step-head"><span class="step-num">2</span><h2 class="step-title">Open edge://extensions &amp; turn on Developer mode</h2></div>
+            <p class="step-body">In Microsoft Edge for Linux (<code>.deb</code> or Flatpak), open <code>edge://extensions</code>, turn <strong>Developer mode</strong> ON at bottom-left, and click <strong>Load unpacked</strong>.</p>
+            <div class="copy-pill"><span>edge://extensions</span><button type="button" class="copy-btn" data-copy="edge://extensions">Copy</button></div>
+            <figure class="shot-frame">
+              <img src="../assets/install/edge-debian.svg" alt="Microsoft Edge on Debian 11 GNOME showing edge://extensions" loading="lazy" />
+              <figcaption class="shot-caption">Debian 11 Edge: Toggle <strong>Developer mode</strong> (2), then click <strong>Load unpacked</strong> (3).</figcaption>
+            </figure>
+          </article>
+
+          <article class="step-card">
+            <div class="step-head"><span class="step-num">3</span><h2 class="step-title">Pick ~/Extensions/furcoat &amp; verify</h2></div>
+            <p class="step-body">Choose <code>Home / Extensions / furcoat</code> containing <code>manifest.json</code>, click <strong>Open</strong>, and visit <a href="https://beartracks.ualberta.ca" target="_blank" rel="noopener">beartracks.ualberta.ca</a>.</p>
+            <figure class="shot-frame">
+              <img src="../assets/install/chrome-picker-debian.svg" alt="Debian 11 GTK folder chooser selecting furcoat" loading="lazy" />
+              <figcaption class="shot-caption">If using Flatpak Edge, make sure the browser has permission to read your <code>~/Extensions</code> folder.</figcaption>
+            </figure>
+          </article>
+        </div>
+      </div>
+
+      <div class="pager-row">
+        <a class="btn-outline-dark" href="chrome.html">← Google Chrome</a>
+        <a class="btn-outline-dark" href="firefox.html">Next: Firefox →</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-bottom" style="padding-top:0">
+        <span><a class="footer-link" href="../index.html">← Back to Furcoat Home</a></span>
+        <span>Furcoat runs 100% locally. No data leaves your browser.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="../assets/site.js"></script>
+</body>
+</html>

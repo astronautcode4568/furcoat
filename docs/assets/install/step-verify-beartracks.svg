@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img">
+
+  <defs>
+    <filter id="sh" x="-8%" y="-8%" width="116%" height="120%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#000" flood-opacity="0.22"/>
+    </filter>
+    <filter id="sh-sm" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000" flood-opacity="0.18"/>
+    </filter>
+    <linearGradient id="win-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#c9e4ff"/>
+      <stop offset="50%" stop-color="#e3f0ff"/>
+      <stop offset="100%" stop-color="#b8d5f7"/>
+    </linearGradient>
+    <linearGradient id="deb-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1b2640"/>
+      <stop offset="50%" stop-color="#283a5e"/>
+      <stop offset="100%" stop-color="#1c3b4f"/>
+    </linearGradient>
+    <linearGradient id="fc-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#007c41"/>
+      <stop offset="55%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#ffdb05"/>
+    </linearGradient>
+  </defs>
+
+
+  <rect width="960" height="560" fill="#0b0d0c"/>
+  <!-- Browser frame -->
+  <rect x="34" y="28" width="892" height="504" rx="12" fill="#000000" stroke="#3c4043"/>
+  <rect x="34" y="28" width="892" height="42" rx="12" fill="#1e1f20"/>
+  <rect x="34" y="54" width="892" height="16" fill="#1e1f20"/>
+  <rect x="110" y="36" width="600" height="26" rx="13" fill="#2d2f31"/>
+  <text x="132" y="54" fill="#e8eaed" font-size="12" font-family="Cascadia Mono, Consolas, DejaVu Sans Mono, monospace">https://www.beartracks.ualberta.ca/</text>
+  <!-- Toolbar Furcoat icon -->
+  <rect x="748" y="34" width="30" height="30" rx="7" fill="#005229" stroke="#6fdba0" stroke-width="2"/>
+  <polygon points="763,40 772,58 754,58" fill="#6fdba0"/>
+  
+  <g filter="url(#sh-sm)">
+    <circle cx="736" cy="49" r="14" fill="#007c41" stroke="#ffffff" stroke-width="2.5"/>
+    <text x="736" y="54" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700" font-family="Segoe UI, Ubuntu, Cantarell, Roboto, system-ui, sans-serif">1</text>
+  </g>
+
+  <!-- Transformed Bear Tracks hero preview -->
+  <polygon points="400,154 452,244 348,244" fill="url(#fc-grad)"/>
+  <polygon points="400,192 422,228 378,228" fill="#000000" opacity="0.5"/>
+  <text x="400" y="302" text-anchor="middle" fill="#ffffff" font-size="38" font-weight="500" font-family="Segoe UI, Ubuntu, Cantarell, Roboto, system-ui, sans-serif">Bear Tracks, reimagined.</text>
+  <text x="400" y="338" text-anchor="middle" fill="#9aa0a6" font-size="15" font-family="Segoe UI, Ubuntu, Cantarell, Roboto, system-ui, sans-serif">Furcoat is active on beartracks.ualberta.ca</text>
+  <rect x="320" y="364" width="160" height="42" rx="21" fill="url(#fc-grad)"/>
+  <text x="400" y="390" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="600" font-family="Segoe UI, Ubuntu, Cantarell, Roboto, system-ui, sans-serif">Single Sign-on</text>
+
+  <!-- Extension Popup open -->
+  <g filter="url(#sh)">
+    <rect x="614" y="76" width="276" height="218" rx="16" fill="#1e1f20" stroke="#3c4043"/>
+  </g>
+  <text x="638" y="110" fill="#ffffff" font-size="16" font-weight="600" font-family="Segoe UI, Ubuntu, Cantarell, Roboto, system-ui, sans-serif">Furcoat</text>
+  <text x="638" y="130" fill="#9aa0a6" font-size="11.5" font-family="Segoe UI, Ubuntu, Cantarell, Roboto, system-ui, sans-serif">U of A Bear Tracks wrapper</text>
+  <rect x="822" y="96" width="44" height="24" rx="12" fill="#007c41"/>
+  <circle cx="854" cy="108" r="9" fill="#ffffff"/>
+  <line x1="638" y1="152" x2="866" y2="152" stroke="#333537"/>
+  <text x="638" y="180" fill="#9aa0a6" font-size="11.5" font-weight="600" font-family="Segoe UI, Ubuntu, Cantarell, Roboto, system-ui, sans-serif">THEME</text>
+  <rect x="638" y="192" width="228" height="34" rx="17" fill="#131314" stroke="#3c4043"/>
+  <rect x="641" y="195" width="74" height="28" rx="14" fill="#2d2f31"/>
+  <text x="678" y="213" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="500" font-family="Segoe UI, Ubuntu, Cantarell, Roboto, system-ui, sans-serif">System</text>
+  <text x="752" y="213" text-anchor="middle" fill="#9aa0a6" font-size="12" font-family="Segoe UI, Ubuntu, Cantarell, Roboto, system-ui, sans-serif">Light</text>
+  <text x="828" y="213" text-anchor="middle" fill="#9aa0a6" font-size="12" font-family="Segoe UI, Ubuntu, Cantarell, Roboto, system-ui, sans-serif">Dark</text>
+  <text x="638" y="262" fill="#6fdba0" font-size="12" font-weight="500" font-family="Segoe UI, Ubuntu, Cantarell, Roboto, system-ui, sans-serif">✓ Instant toggle — no reload needed</text>
+  
+  <g filter="url(#sh-sm)">
+    <circle cx="602" cy="108" r="14" fill="#007c41" stroke="#ffffff" stroke-width="2.5"/>
+    <text x="602" y="113" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700" font-family="Segoe UI, Ubuntu, Cantarell, Roboto, system-ui, sans-serif">2</text>
+  </g>
+
+</svg>

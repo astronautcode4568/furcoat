@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Themes &amp; Avatars — Furcoat</title>
+  <meta name="description" content="Switch between System, Light, and Dark themes and browse all 9 local animated U of A SVG avatars." />
+  <link rel="stylesheet" href="../assets/site.css" />
+</head>
+<body>
+  <div class="nav-wrap">
+    <header class="nav">
+      <a class="brand" href="../index.html">
+        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+          <defs><linearGradient id="fc-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#6fdba0"/><stop offset="100%" stop-color="#ffdb05"/></linearGradient></defs>
+          <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" fill="url(#fc-g)"/>
+        </svg>
+        <span>Bear Tracks</span><span class="brand-tag">Furcoat</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a class="nav-link" href="../index.html#features">Features</a>
+        <a class="nav-link" href="../install/index.html">Install</a>
+        <a class="nav-link active" href="index.html">Tutorials</a>
+        <a class="nav-link" href="../privacy.html">Privacy</a>
+        <a class="nav-link" href="https://github.com/astronautcode4568/furcoat" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-cta" href="../download.html">Download</a>
+        <button type="button" class="nav-menu-btn" data-nav-toggle aria-label="Toggle menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+      </div>
+    </header>
+    <nav class="mobile-drawer" data-mobile-drawer aria-label="Mobile navigation">
+      <a href="../index.html">Home</a><a href="../download.html">Download</a><a href="../install/index.html">Install Guides</a><a class="active" href="index.html">Tutorials</a><a href="../privacy.html">Privacy &amp; FAQ</a>
+    </nav>
+  </div>
+
+  <section class="sub-hero">
+    <div class="sub-hero-inner">
+      <div class="breadcrumbs"><a href="../index.html">Home</a> <span>/</span> <a href="index.html">Tutorials</a> <span>/</span> <span>Themes &amp; Avatars</span></div>
+      <h1 class="sub-title">Themes &amp; animated U of A avatars</h1>
+      <p class="sub-lead">Switch seamlessly between System, Light, and Dark modes with zero page reload, and pick from 9 locally bundled animated SVG avatars.</p>
+    </div>
+  </section>
+
+  <main class="content-band">
+    <div class="content-inner">
+      <h2 class="section-title">How to switch themes</h2>
+      <div class="step-list">
+        <article class="step-card">
+          <div class="step-head"><span class="step-num">1</span><h2 class="step-title">Click the Furcoat icon in your browser toolbar</h2></div>
+          <p class="step-body">You'll see the compact popup with the master on/off switch and the <strong>Theme</strong> selector.</p>
+        </article>
+        <article class="step-card">
+          <div class="step-head"><span class="step-num">2</span><h2 class="step-title">Choose System, Light, or Dark</h2></div>
+          <p class="step-body">The change applies immediately across all open Bear Tracks tabs and frames — no reload required.</p>
+        </article>
+      </div>
+
+      <h2 class="section-title">All 9 local animated SVG avatars</h2>
+      <p class="step-body">Every avatar is inline SVG bundled right inside the extension — zero external requests. Click <strong>Shuffle avatar</strong> in the Furcoat account menu to cycle through them.</p>
+      <div class="avatar-gallery" data-fc-avatar-grid></div>
+
+      <div class="pager-row">
+        <a class="btn-outline-dark" href="navigation.html">← Navigation &amp; Mobile</a>
+        <a class="btn-outline-dark" href="local-greeting.html">Next: Local Greeting →</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-bottom" style="padding-top:0">
+        <span><a class="footer-link" href="../index.html">← Back to Furcoat Home</a></span>
+        <span>Furcoat runs 100% locally. No data leaves your browser.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="../assets/avatars.js"></script>
+  <script src="../assets/site.js"></script>
+</body>
+</html>

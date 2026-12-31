@@ -1,0 +1,263 @@
+/*
+ * Furcoat Website JS — Lightweight vanilla JS (zero dependencies, zero network calls)
+ */
+(() => {
+  const RELEASE_URL = "https://github.com/astronautcode4568/furcoat/releases/latest";
+
+  function detectEnvironment() {
+    const ua = navigator.userAgent || "";
+    const platform = (navigator.userAgentData?.platform || navigator.platform || "").toLowerCase();
+    const isTouchMobile =
+      /android|iphone|ipad|ipod|mobile/i.test(ua) ||
+      (navigator.userAgentData && navigator.userAgentData.mobile === true);
+
+    let os = "other";
+    let osLabel = "Desktop OS";
+    if (/android/i.test(ua)) {
+      os = "android";
+      osLabel = "Android";
+    } else if (/iphone|ipad|ipod/i.test(ua)) {
+      os = "ios";
+      osLabel = "iOS / iPadOS";
+    } else if (/win/i.test(platform) || /windows/i.test(ua)) {
+      os = "windows";
+      osLabel = "Windows";
+    } else if (/mac/i.test(platform) || /macintosh|mac os x/i.test(ua)) {
+      os = "macos";
+      osLabel = "macOS";
+    } else if (/linux|x11/i.test(platform) || /linux/i.test(ua)) {
+      os = "debian";
+      osLabel = "Linux / Debian 11";
+    }
+
+    let browser = "other";
+    let browserLabel = "Other browser";
+    if (/edg\//i.test(ua)) {
+      browser = "edge";
+      browserLabel = "Microsoft Edge";
+    } else if (/opr\//i.test(ua) || /opera/i.test(ua)) {
+      browser = "opera";
+      browserLabel = "Opera";
+    } else if (/zen\//i.test(ua)) {
+      browser = "zen";
+      browserLabel = "Zen Browser";
+    } else if (/firefox|fxios/i.test(ua)) {
+      browser = "firefox";
+      browserLabel = "Firefox";
+    } else if (navigator.brave && typeof navigator.brave.isBrave === "function") {
+      browser = "brave";
+      browserLabel = "Brave";
+    } else if (/vivaldi/i.test(ua)) {
+      browser = "vivaldi";
+      browserLabel = "Vivaldi";
+    } else if (/chrome|crios/i.test(ua)) {
+      browser = "chrome";
+      browserLabel = "Google Chrome";
+    } else if (/safari/i.test(ua)) {
+      browser = "safari";
+      browserLabel = "Safari";
+    }
+
+    const osParam = os === "debian" ? "debian" : "windows";
+    let recommendedGuide = `install/other-browsers.html?os=${osParam}`;
+    let cardKey = "other";
+
+    if (browser === "chrome") {
+      recommendedGuide = `install/chrome.html?os=${osParam}`;
+      cardKey = "chrome";
+    } else if (browser === "edge") {
+      recommendedGuide = `install/edge.html?os=${osParam}`;
+      cardKey = "edge";
+    } else if (browser === "firefox" || browser === "zen") {
+      recommendedGuide = `install/firefox.html?os=${osParam}`;
+      cardKey = browser === "zen" ? "other" : "firefox";
+    }
+
+    return {
+      isMobile: isTouchMobile,
+      os,
+      osLabel,
+      browser,
+      browserLabel,
+      osParam,
+      cardKey,
+      recommendedGuide,
+      releaseUrl: RELEASE_URL
+    };
+  }
+
+  // Mobile nav drawer
+  function initMobileNav() {
+    const btn = document.querySelector("[data-nav-toggle]");
+    const drawer = document.querySelector("[data-mobile-drawer]");
+    if (!btn || !drawer) return;
+    btn.addEventListener("click", () => {
+      const open = drawer.classList.toggle("open");
+      btn.setAttribute("aria-expanded", String(open));
+    });
+  }
+
+  // Copy buttons
+  function initCopyButtons() {
+    document.querySelectorAll("[data-copy]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const text = btn.getAttribute("data-copy") || "";
+        const orig = btn.textContent;
+        try {
+          await navigator.clipboard.writeText(text);
+          btn.textContent = "Copied!";
+        } catch {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          ta.remove();
+          btn.textContent = "Copied!";
+        }
+        setTimeout(() => {
+          btn.textContent = orig;
+        }, 1400);
+      });
+    });
+  }
+
+  // OS Switcher Tabs (Windows / Debian 11)
+  function initOsTabs() {
+    const tabBtns = Array.from(document.querySelectorAll("[data-os-tab]"));
+    const panels = Array.from(document.querySelectorAll("[data-os-panel]"));
+    if (!tabBtns.length || !panels.length) return;
+
+    function selectOs(os) {
+      const target = os === "debian" ? "debian" : "windows";
+      tabBtns.forEach((b) => {
+        const active = b.getAttribute("data-os-tab") === target;
+        b.setAttribute("aria-selected", String(active));
+      });
+      panels.forEach((p) => {
+        p.hidden = p.getAttribute("data-os-panel") !== target;
+      });
+      try {
+        localStorage.setItem("fc_install_os", target);
+      } catch {}
+    }
+
+    const urlOs = new URLSearchParams(location.search).get("os");
+    let initial = urlOs;
+    if (!initial) {
+      try {
+        initial = localStorage.getItem("fc_install_os");
+      } catch {}
+    }
+    if (!initial) {
+      initial = detectEnvironment().osParam;
+    }
+    selectOs(initial);
+
+    tabBtns.forEach((b) => {
+      b.addEventListener("click", () => selectOs(b.getAttribute("data-os-tab")));
+    });
+  }
+
+  // Download page auto-detection UI
+  function initDownloadDetection() {
+    const banner = document.querySelector("[data-detect-banner]");
+    if (!banner) return;
+
+    const env = detectEnvironment();
+    const osChip = banner.querySelector("[data-detect-os]");
+    const brChip = banner.querySelector("[data-detect-browser]");
+    const devChip = banner.querySelector("[data-detect-device]");
+    const heading = banner.querySelector("[data-detect-heading]");
+    const copy = banner.querySelector("[data-detect-copy]");
+    const guideBtn = banner.querySelector("[data-detect-guide]");
+
+    if (devChip) devChip.textContent = env.isMobile ? "Mobile" : "Desktop";
+    if (osChip) osChip.textContent = env.osLabel;
+    if (brChip) brChip.textContent = env.browserLabel;
+
+    if (env.isMobile) {
+      if (heading) heading.textContent = "Mobile browser detected";
+      if (copy) {
+        copy.textContent =
+          "Furcoat is a browser extension built for desktop Chrome, Firefox, Edge, Brave, and Zen Browser. You can still download furcoat.zip now or open the desktop install guide below.";
+      }
+      if (guideBtn) {
+        guideBtn.href = "install/index.html";
+        guideBtn.textContent = "Browse Desktop Guides →";
+      }
+    } else {
+      if (heading) heading.textContent = `Recommended for ${env.browserLabel} on ${env.osLabel}`;
+      if (copy) {
+        copy.textContent =
+          env.browser === "safari"
+            ? "Safari does not run Manifest V3 Chrome/Firefox extensions directly. We recommend Firefox, Chrome, Edge, or Brave on desktop to install Furcoat."
+            : "Download furcoat.zip below, then follow the step-by-step screenshots tailored for your OS and browser.";
+      }
+      if (guideBtn) {
+        guideBtn.href = env.recommendedGuide;
+        guideBtn.textContent = `Open ${env.browserLabel} (${env.osParam === "debian" ? "Debian 11" : "Windows"}) Guide →`;
+      }
+    }
+
+    // Highlight matching browser card
+    document.querySelectorAll("[data-browser-card]").forEach((card) => {
+      const key = card.getAttribute("data-browser-card");
+      if (!env.isMobile && key === env.cardKey) {
+        card.classList.add("recommended");
+        if (!card.querySelector(".rec-badge")) {
+          const badge = document.createElement("span");
+          badge.className = "rec-badge";
+          badge.textContent = "Detected for you";
+          card.prepend(badge);
+        }
+      }
+      const baseHref = card.getAttribute("data-base-href");
+      if (baseHref) {
+        card.href = `${baseHref}?os=${env.osParam}`;
+      }
+    });
+  }
+
+  // Hydrate local SVG avatars from assets/avatars.js
+  function initAvatars() {
+    const lib = globalThis.FURCOAT_AVATARS;
+    if (!lib) return;
+
+    document.querySelectorAll("[data-fc-avatar]").forEach((el) => {
+      const id = Number(el.getAttribute("data-fc-avatar") || 0);
+      el.innerHTML = lib.getSvg(id);
+    });
+
+    const gallery = document.querySelector("[data-fc-avatar-grid]");
+    if (gallery && Array.isArray(lib.list)) {
+      gallery.innerHTML = lib.list
+        .map(
+          (item, i) => `
+          <div class="avatar-tile">
+            <div class="avatar-tile-ring">${lib.getSvg(i)}</div>
+            <div class="avatar-tile-name">${item.name}</div>
+          </div>`
+        )
+        .join("");
+    }
+  }
+
+  // Update footer year dynamically
+  function initYear() {
+    document.querySelectorAll("[data-year]").forEach((el) => {
+      el.textContent = String(new Date().getFullYear());
+    });
+  }
+
+  globalThis.FURCOAT_SITE = { detectEnvironment };
+
+  document.addEventListener("DOMContentLoaded", () => {
+    initMobileNav();
+    initCopyButtons();
+    initOsTabs();
+    initDownloadDetection();
+    initAvatars();
+    initYear();
+  });
+})();
