@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" width="720" height="440" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', Roboto, sans-serif">
+  <rect width="720" height="440" rx="20" fill="#f3f6f4"/>
+
+  <!-- Left Phone: Safari Address Bar -> Page Menu -->
+  <g transform="translate(56, 28)">
+    <rect x="0" y="0" width="268" height="384" rx="34" fill="#181c1a"/>
+    <rect x="8" y="8" width="252" height="368" rx="28" fill="#ffffff"/>
+    <!-- Dynamic Island -->
+    <rect x="96" y="16" width="76" height="20" rx="10" fill="#111412"/>
+
+    <!-- Dimmed page background -->
+    <rect x="20" y="54" width="228" height="20" rx="6" fill="#e8ecea"/>
+    <rect x="20" y="84" width="160" height="12" rx="5" fill="#eef1ef"/>
+    <rect x="20" y="106" width="210" height="12" rx="5" fill="#eef1ef"/>
+
+    <!-- iOS Page Menu Sheet -->
+    <rect x="20" y="142" width="228" height="162" rx="16" fill="#f7f8f8" stroke="#dfe4e1" stroke-width="1"/>
+    <rect x="30" y="154" width="208" height="36" rx="10" fill="#ffffff"/>
+    <text x="44" y="177" font-size="13" fill="#202522" font-weight="500">Userscripts</text>
+    <circle cx="220" cy="172" r="9" fill="#007c41" opacity="0.14"/>
+    <text x="216" y="176" font-size="11" fill="#007c41" font-weight="700">JS</text>
+
+    <rect x="30" y="198" width="208" height="38" rx="10" fill="#e7f5ee" stroke="#007c41" stroke-width="2"/>
+    <text x="44" y="222" font-size="13" fill="#005229" font-weight="700">Manage Extensions</text>
+    <!-- Step 2 badge -->
+    <circle cx="226" cy="217" r="12" fill="#007c41"/>
+    <text x="222" y="221" font-size="12" fill="#fff" font-weight="700">2</text>
+
+    <rect x="30" y="244" width="208" height="32" rx="10" fill="#ffffff"/>
+    <text x="44" y="264" font-size="12" fill="#6b736f">Request Desktop Website</text>
+
+    <!-- Bottom Safari Address Bar -->
+    <rect x="18" y="318" width="232" height="42" rx="21" fill="#f1f3f2" stroke="#dce1de" stroke-width="1"/>
+    <!-- Page menu icon highlighted -->
+    <rect x="26" y="325" width="32" height="28" rx="14" fill="#e7f5ee" stroke="#007c41" stroke-width="2"/>
+    <rect x="35" y="333" width="14" height="3" rx="1.5" fill="#005229"/>
+    <rect x="35" y="338" width="14" height="2" rx="1" fill="#005229"/>
+    <rect x="35" y="342" width="10" height="2" rx="1" fill="#005229"/>
+    <text x="68" y="344" font-size="12" fill="#2c332f" font-weight="500">beartracks.ualberta.ca</text>
+    <!-- Step 1 badge -->
+    <circle cx="22" cy="322" r="12" fill="#007c41"/>
+    <text x="18" y="326" font-size="12" fill="#fff" font-weight="700">1</text>
+  </g>
+
+  <!-- Arrow -->
+  <g transform="translate(338, 212)">
+    <path d="M0 8 L36 8 M28 0 L38 8 L28 16" fill="none" stroke="#007c41" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Right Phone: Manage Extensions Toggle ON -->
+  <g transform="translate(396, 28)">
+    <rect x="0" y="0" width="268" height="384" rx="34" fill="#181c1a"/>
+    <rect x="8" y="8" width="252" height="368" rx="28" fill="#f2f3f5"/>
+    <!-- Dynamic Island -->
+    <rect x="96" y="16" width="76" height="20" rx="10" fill="#111412"/>
+
+    <!-- Sheet header -->
+    <rect x="8" y="44" width="252" height="44" fill="#ffffff"/>
+    <text x="134" y="72" text-anchor="middle" font-size="15" fill="#111412" font-weight="700">Manage Extensions</text>
+    <text x="234" y="72" text-anchor="middle" font-size="13" fill="#007c41" font-weight="600">Done</text>
+    <line x1="8" y1="88" x2="260" y2="88" stroke="#e2e5e3"/>
+
+    <!-- Extension Row -->
+    <rect x="22" y="114" width="224" height="62" rx="14" fill="#ffffff" stroke="#007c41" stroke-width="2"/>
+    <rect x="34" y="129" width="32" height="32" rx="8" fill="#1f2937"/>
+    <text x="50" y="150" text-anchor="middle" font-size="12" fill="#6fdba0" font-weight="700">&lt;/&gt;</text>
+    <text x="76" y="143" font-size="14" fill="#111412" font-weight="600">Userscripts</text>
+    <text x="76" y="159" font-size="11" fill="#5e6661">Turn ON</text>
+    <!-- Green toggle ON -->
+    <rect x="188" y="131" width="46" height="28" rx="14" fill="#34c759"/>
+    <circle cx="220" cy="145" r="11" fill="#ffffff"/>
+    <!-- Step 3 badge -->
+    <circle cx="240" cy="112" r="12" fill="#007c41"/>
+    <text x="236" y="116" font-size="12" fill="#fff" font-weight="700">3</text>
+
+    <!-- Reminder box -->
+    <rect x="22" y="196" width="224" height="72" rx="12" fill="#e7f5ee"/>
+    <text x="36" y="218" font-size="12" fill="#005229" font-weight="700">Also open the Userscripts app</text>
+    <text x="36" y="236" font-size="11" fill="#184a31">Tap "Set Userscripts Directory"</text>
+    <text x="36" y="252" font-size="11" fill="#184a31">once so it has a folder ready.</text>
+
+    <!-- Home indicator -->
+    <rect x="92" y="362" width="84" height="5" rx="2.5" fill="#c7ccc9"/>
+  </g>
+</svg>
