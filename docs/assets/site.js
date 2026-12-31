@@ -579,27 +579,49 @@
       banner.hidden = false;
     }
 
-    fetch("https://api.github.com/repos/astronautcode4568/furcoat/releases/latest", {
-      headers: { Accept: "application/vnd.github+json" }
-    })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((rel) => {
-        if (rel && rel.tag_name) {
-          render(rel.tag_name, summarizeNotes(rel.body), rel.html_url || RELEASE_URL);
-          return;
-        }
-        throw new Error("no release");
+    function parseVersionParts(v) {
+      return String(v || "")
+        .replace(/^v/i, "")
+        .split(/[-_]/)[0]
+        .split(".")
+        .map((n) => parseInt(n, 10) || 0);
+    }
+
+    function isNewerOrEqual(a, b) {
+      const pa = parseVersionParts(a);
+      const pb = parseVersionParts(b);
+      const len = Math.max(pa.length, pb.length);
+      for (let i = 0; i < len; i++) {
+        const na = pa[i] || 0;
+        const nb = pb[i] || 0;
+        if (na > nb) return true;
+        if (na < nb) return false;
+      }
+      return true;
+    }
+
+    Promise.all([
+      fetch("https://api.github.com/repos/astronautcode4568/furcoat/releases/latest", {
+        headers: { Accept: "application/vnd.github+json" }
       })
-      .catch(() => {
-        fetch("downloads/version.json", { cache: "no-store" })
-          .then((r) => (r.ok ? r.json() : null))
-          .then((v) => {
-            if (v && v.extension) {
-              render(`v${v.extension}`, "Latest Furcoat update is ready.", RELEASE_URL);
-            }
-          })
-          .catch(() => {});
-      });
+        .then((res) => (res.ok ? res.json() : null))
+        .catch(() => null),
+      fetch("downloads/version.json", { cache: "no-store" })
+        .then((r) => (r.ok ? r.json() : null))
+        .catch(() => null)
+    ]).then(([rel, ver]) => {
+      const relTag = rel?.tag_name || "";
+      const verTag = ver?.extension ? `v${ver.extension}` : "";
+
+      if (relTag && (!verTag || isNewerOrEqual(relTag, verTag))) {
+        render(relTag, summarizeNotes(rel.body), rel.html_url || RELEASE_URL);
+      } else if (verTag) {
+        const notes = ver?.notes || "Latest Furcoat update is ready (Safari userscript & checksums updated).";
+        render(verTag, notes, "https://github.com/astronautcode4568/furcoat/releases");
+      } else if (relTag) {
+        render(relTag, summarizeNotes(rel.body), rel.html_url || RELEASE_URL);
+      }
+    });
   }
 
   globalThis.FURCOAT_SITE = { detectEnvironment };
