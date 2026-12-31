@@ -1790,13 +1790,22 @@
 
     const acctFoot = document.createElement("div");
     acctFoot.className = "acct-foot";
-    acctFoot.innerHTML = `
-      <span class="acct-local">Furcoat v${currentVer} · 100% local (only checks version.json).</span>
-      <div class="acct-links">
-        <a class="acct-link" href="${privacyUrl}" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
-        <a class="acct-link" href="${updateUrl}" target="_blank" rel="noopener noreferrer">How to Update</a>
-      </div>
-    `;
+    const acctLocal = document.createElement("span");
+    acctLocal.className = "acct-local";
+    acctLocal.textContent = `Furcoat v${currentVer} · 100% local (only checks version.json).`;
+    const acctLinks = document.createElement("div");
+    acctLinks.className = "acct-links";
+    for (const [label, href] of [["Privacy Policy", privacyUrl], ["How to Update", updateUrl]]) {
+      const a = document.createElement("a");
+      a.className = "acct-link";
+      a.href = href;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.textContent = label;
+      acctLinks.appendChild(a);
+    }
+    acctFoot.appendChild(acctLocal);
+    acctFoot.appendChild(acctLinks);
     acctMenu.appendChild(acctFoot);
 
     acctBtn.addEventListener("click", (e) => {

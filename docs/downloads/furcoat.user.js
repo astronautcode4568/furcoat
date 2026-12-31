@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Furcoat
 // @namespace    https://github.com/astronautcode4568/furcoat
-// @version      0.1.1-s7
+// @version      0.1.1.1-s1
 // @description  Clean, read-only Material 3 visual modernization for U of A Bear Tracks.
 // @icon         https://astronautcode4568.github.io/furcoat/assets/furcoat-logo.svg
 // @match        https://beartracks.ualberta.ca/*
@@ -15,7 +15,7 @@
 // ==/UserScript==
 
 /*
- * Furcoat v0.1.1-s7 (Safari Userscript — iOS / iPadOS / macOS)
+ * Furcoat v0.1.1.1-s1 (Safari Userscript — iOS / iPadOS / macOS)
  * Generated from src/ by scripts/build-userscript.mjs — do not edit directly.
  * Excludes src/landing.js for iOS WebKit stability; 100% client-side, zero telemetry.
  */
@@ -28,7 +28,7 @@
   // Never injects Bear Tracks CSS, storage shim, or UI on GitHub Pages.
   if (location.hostname === "astronautcode4568.github.io") {
     globalThis.__FURCOAT_SKIP_MODULES__ = true;
-    const VERSION = "0.1.1-s7";
+    const VERSION = "0.1.1.1-s1";
     const markInstalled = () => {
       document.documentElement?.setAttribute("data-furcoat-userscript", VERSION);
       window.dispatchEvent(new CustomEvent("furcoat-userscript-ready", { detail: { version: VERSION } }));
@@ -41,7 +41,7 @@
   }
 
   globalThis.__FURCOAT_USERSCRIPT__ = true;
-  globalThis.__FURCOAT_USERSCRIPT_VERSION__ = "0.1.1-s7";
+  globalThis.__FURCOAT_USERSCRIPT_VERSION__ = "0.1.1.1-s1";
   globalThis.__FURCOAT_IS_PEOPLESOFT__ = /\/(psc|psp)\//i.test(location.pathname || "");
 
   // Lightweight browser.storage.local shim backed by localStorage (origin-scoped)
@@ -1522,6 +1522,15 @@ try {
       <path d="M48 45 C52 46 52 52 48 52 Z" fill="#d93829"/>
     </svg>`;
 
+  function appendSvg(parent, svgMarkup) {
+    const doc = new DOMParser().parseFromString(svgMarkup, "image/svg+xml");
+    const svg = doc.documentElement;
+    if (svg && svg.nodeName.toLowerCase() === "svg") {
+      parent.appendChild(document.importNode(svg, true));
+    }
+    return parent;
+  }
+
   function appendParticles(container, count, factory) {
     for (let i = 0; i < count; i++) {
       const el = factory(i);
@@ -1565,7 +1574,7 @@ try {
       appendParticles(layerEl, isMobile ? 10 : 18, (i) => {
         const el = document.createElement("span");
         el.className = "fc-pt fc-drift";
-        el.innerHTML = SVG_HEART(colors[i % colors.length]);
+        appendSvg(el, SVG_HEART(colors[i % colors.length]));
         el.style.opacity = "0.62";
         return el;
       });
@@ -1574,18 +1583,18 @@ try {
       appendParticles(layerEl, isMobile ? 10 : 18, (i) => {
         const el = document.createElement("span");
         el.className = "fc-pt fc-drift";
-        el.innerHTML = SVG_CLOVER(colors[i % colors.length]);
+        appendSvg(el, SVG_CLOVER(colors[i % colors.length]));
         return el;
       });
       const pot = document.createElement("div");
       pot.className = "fc-corner fc-corner-right";
-      pot.innerHTML = SVG_POT_OF_GOLD(isMobile ? 58 : 82);
+      appendSvg(pot, SVG_POT_OF_GOLD(isMobile ? 58 : 82));
       layerEl.appendChild(pot);
     } else if (v === "winter-convocation" || v === "spring-convocation") {
       appendParticles(layerEl, isMobile ? 8 : 14, (i) => {
         const el = document.createElement("span");
         el.className = "fc-pt fc-drift";
-        el.innerHTML = SVG_GRAD_CAP(i % 2 === 0 ? "#007c41" : "#1f2937", "#ffdb05");
+        appendSvg(el, SVG_GRAD_CAP(i % 2 === 0 ? "#007c41" : "#1f2937", "#ffdb05"));
         return el;
       });
     } else if (v === "charter-day" || v === "week-of-welcome" || v === "uofa-anniversary") {
@@ -1593,7 +1602,7 @@ try {
       appendParticles(layerEl, isMobile ? 10 : 20, (i) => {
         const el = document.createElement("span");
         el.className = "fc-pt fc-drift";
-        el.innerHTML = SVG_CONFETTI(colors[i % colors.length]);
+        appendSvg(el, SVG_CONFETTI(colors[i % colors.length]));
         return el;
       });
     } else if (v === "canada-day") {
@@ -1601,7 +1610,7 @@ try {
       appendParticles(layerEl, isMobile ? 10 : 18, (i) => {
         const el = document.createElement("span");
         el.className = "fc-pt fc-drift";
-        el.innerHTML = SVG_MAPLE(colors[i % colors.length]);
+        appendSvg(el, SVG_MAPLE(colors[i % colors.length]));
         return el;
       });
     } else if (v === "truth-reconciliation") {
@@ -1610,36 +1619,36 @@ try {
       left.className = "fc-corner fc-corner-left";
       left.style.bottom = "12px";
       left.style.opacity = "0.78";
-      left.innerHTML = SVG_HEART("#ea580c").replace('width="16" height="16"', 'width="28" height="28"');
+      appendSvg(left, SVG_HEART("#ea580c").replace('width="16" height="16"', 'width="28" height="28"'));
       layerEl.appendChild(left);
     } else if (v === "easter") {
       const row = document.createElement("div");
       row.className = "fc-edge-row";
-      row.innerHTML = `
-        <div class="fc-edge-group">
-          ${SVG_EGG("#f9a8d4", "#fef08a", "#ffffff", isMobile ? 40 : 52)}
-          ${SVG_EGG("#93c5fd", "#c4b5fd", "#ffffff", isMobile ? 34 : 44)}
-        </div>
-        <div class="fc-edge-group">
-          ${SVG_EGG("#86efac", "#fde047", "#ffffff", isMobile ? 34 : 44)}
-          ${SVG_EGG("#c4b5fd", "#f9a8d4", "#ffffff", isMobile ? 40 : 52)}
-        </div>
-      `;
+      const leftGrp = document.createElement("div");
+      leftGrp.className = "fc-edge-group";
+      appendSvg(leftGrp, SVG_EGG("#f9a8d4", "#fef08a", "#ffffff", isMobile ? 40 : 52));
+      appendSvg(leftGrp, SVG_EGG("#93c5fd", "#c4b5fd", "#ffffff", isMobile ? 34 : 44));
+      const rightGrp = document.createElement("div");
+      rightGrp.className = "fc-edge-group";
+      appendSvg(rightGrp, SVG_EGG("#86efac", "#fde047", "#ffffff", isMobile ? 34 : 44));
+      appendSvg(rightGrp, SVG_EGG("#c4b5fd", "#f9a8d4", "#ffffff", isMobile ? 40 : 52));
+      row.appendChild(leftGrp);
+      row.appendChild(rightGrp);
       layerEl.appendChild(row);
     } else if (v === "thanksgiving") {
       const colors = ["#ea580c", "#d97706", "#dc2626"];
       appendParticles(layerEl, isMobile ? 7 : 12, (i) => {
         const el = document.createElement("span");
         el.className = "fc-pt fc-drift";
-        el.innerHTML = SVG_MAPLE(colors[i % colors.length]);
+        appendSvg(el, SVG_MAPLE(colors[i % colors.length]));
         return el;
       });
       const left = document.createElement("div");
       left.className = "fc-corner fc-corner-left";
-      left.innerHTML = SVG_TURKEY(isMobile ? 54 : 74);
+      appendSvg(left, SVG_TURKEY(isMobile ? 54 : 74));
       const right = document.createElement("div");
       right.className = "fc-corner fc-corner-right";
-      right.innerHTML = SVG_TURKEY(isMobile ? 54 : 74);
+      appendSvg(right, SVG_TURKEY(isMobile ? 54 : 74));
       layerEl.appendChild(left);
       layerEl.appendChild(right);
     } else if (v === "halloween") {
@@ -1647,7 +1656,7 @@ try {
       for (let i = 0; i < batCount; i++) {
         const bat = document.createElement("span");
         bat.className = "fc-bat";
-        bat.innerHTML = SVG_BAT;
+        appendSvg(bat, SVG_BAT);
         bat.style.top = `${10 + i * 11}%`;
         bat.style.animationDuration = `${13 + i * 4}s`;
         bat.style.animationDelay = `${-i * 4.5}s`;
@@ -1655,10 +1664,10 @@ try {
       }
       const left = document.createElement("div");
       left.className = "fc-corner fc-corner-left";
-      left.innerHTML = SVG_PUMPKIN(isMobile ? 56 : 78);
+      appendSvg(left, SVG_PUMPKIN(isMobile ? 56 : 78));
       const right = document.createElement("div");
       right.className = "fc-corner fc-corner-right";
-      right.innerHTML = SVG_PUMPKIN(isMobile ? 56 : 78);
+      appendSvg(right, SVG_PUMPKIN(isMobile ? 56 : 78));
       layerEl.appendChild(left);
       layerEl.appendChild(right);
     }
@@ -1670,7 +1679,7 @@ try {
       msgEl.dataset.tone = active.tone || "uofa";
       msgEl.setAttribute("aria-hidden", "true");
       if (active.tone === "orange") {
-        msgEl.innerHTML = `${SVG_HEART("#ea580c")}`;
+        appendSvg(msgEl, SVG_HEART("#ea580c"));
       }
       msgEl.appendChild(document.createTextNode(active.message));
     }
@@ -3619,13 +3628,22 @@ try {
 
     const acctFoot = document.createElement("div");
     acctFoot.className = "acct-foot";
-    acctFoot.innerHTML = `
-      <span class="acct-local">Furcoat v${currentVer} · 100% local (only checks version.json).</span>
-      <div class="acct-links">
-        <a class="acct-link" href="${privacyUrl}" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
-        <a class="acct-link" href="${updateUrl}" target="_blank" rel="noopener noreferrer">How to Update</a>
-      </div>
-    `;
+    const acctLocal = document.createElement("span");
+    acctLocal.className = "acct-local";
+    acctLocal.textContent = `Furcoat v${currentVer} · 100% local (only checks version.json).`;
+    const acctLinks = document.createElement("div");
+    acctLinks.className = "acct-links";
+    for (const [label, href] of [["Privacy Policy", privacyUrl], ["How to Update", updateUrl]]) {
+      const a = document.createElement("a");
+      a.className = "acct-link";
+      a.href = href;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.textContent = label;
+      acctLinks.appendChild(a);
+    }
+    acctFoot.appendChild(acctLocal);
+    acctFoot.appendChild(acctLinks);
     acctMenu.appendChild(acctFoot);
 
     acctBtn.addEventListener("click", (e) => {
@@ -6114,13 +6132,22 @@ try {
 
     const acctFoot = document.createElement("div");
     acctFoot.className = "acct-foot";
-    acctFoot.innerHTML = `
-      <span class="acct-local">Furcoat v${currentVer} · 100% local (only checks version.json).</span>
-      <div class="acct-links">
-        <a class="acct-link" href="${privacyUrl}" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
-        <a class="acct-link" href="${updateUrl}" target="_blank" rel="noopener noreferrer">How to Update</a>
-      </div>
-    `;
+    const acctLocal = document.createElement("span");
+    acctLocal.className = "acct-local";
+    acctLocal.textContent = `Furcoat v${currentVer} · 100% local (only checks version.json).`;
+    const acctLinks = document.createElement("div");
+    acctLinks.className = "acct-links";
+    for (const [label, href] of [["Privacy Policy", privacyUrl], ["How to Update", updateUrl]]) {
+      const a = document.createElement("a");
+      a.className = "acct-link";
+      a.href = href;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.textContent = label;
+      acctLinks.appendChild(a);
+    }
+    acctFoot.appendChild(acctLocal);
+    acctFoot.appendChild(acctLinks);
     acctMenu.appendChild(acctFoot);
 
     acctBtn.addEventListener("click", (e) => {

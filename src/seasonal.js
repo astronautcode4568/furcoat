@@ -380,6 +380,15 @@
       <path d="M48 45 C52 46 52 52 48 52 Z" fill="#d93829"/>
     </svg>`;
 
+  function appendSvg(parent, svgMarkup) {
+    const doc = new DOMParser().parseFromString(svgMarkup, "image/svg+xml");
+    const svg = doc.documentElement;
+    if (svg && svg.nodeName.toLowerCase() === "svg") {
+      parent.appendChild(document.importNode(svg, true));
+    }
+    return parent;
+  }
+
   function appendParticles(container, count, factory) {
     for (let i = 0; i < count; i++) {
       const el = factory(i);
@@ -423,7 +432,7 @@
       appendParticles(layerEl, isMobile ? 10 : 18, (i) => {
         const el = document.createElement("span");
         el.className = "fc-pt fc-drift";
-        el.innerHTML = SVG_HEART(colors[i % colors.length]);
+        appendSvg(el, SVG_HEART(colors[i % colors.length]));
         el.style.opacity = "0.62";
         return el;
       });
@@ -432,18 +441,18 @@
       appendParticles(layerEl, isMobile ? 10 : 18, (i) => {
         const el = document.createElement("span");
         el.className = "fc-pt fc-drift";
-        el.innerHTML = SVG_CLOVER(colors[i % colors.length]);
+        appendSvg(el, SVG_CLOVER(colors[i % colors.length]));
         return el;
       });
       const pot = document.createElement("div");
       pot.className = "fc-corner fc-corner-right";
-      pot.innerHTML = SVG_POT_OF_GOLD(isMobile ? 58 : 82);
+      appendSvg(pot, SVG_POT_OF_GOLD(isMobile ? 58 : 82));
       layerEl.appendChild(pot);
     } else if (v === "winter-convocation" || v === "spring-convocation") {
       appendParticles(layerEl, isMobile ? 8 : 14, (i) => {
         const el = document.createElement("span");
         el.className = "fc-pt fc-drift";
-        el.innerHTML = SVG_GRAD_CAP(i % 2 === 0 ? "#007c41" : "#1f2937", "#ffdb05");
+        appendSvg(el, SVG_GRAD_CAP(i % 2 === 0 ? "#007c41" : "#1f2937", "#ffdb05"));
         return el;
       });
     } else if (v === "charter-day" || v === "week-of-welcome" || v === "uofa-anniversary") {
@@ -451,7 +460,7 @@
       appendParticles(layerEl, isMobile ? 10 : 20, (i) => {
         const el = document.createElement("span");
         el.className = "fc-pt fc-drift";
-        el.innerHTML = SVG_CONFETTI(colors[i % colors.length]);
+        appendSvg(el, SVG_CONFETTI(colors[i % colors.length]));
         return el;
       });
     } else if (v === "canada-day") {
@@ -459,7 +468,7 @@
       appendParticles(layerEl, isMobile ? 10 : 18, (i) => {
         const el = document.createElement("span");
         el.className = "fc-pt fc-drift";
-        el.innerHTML = SVG_MAPLE(colors[i % colors.length]);
+        appendSvg(el, SVG_MAPLE(colors[i % colors.length]));
         return el;
       });
     } else if (v === "truth-reconciliation") {
@@ -468,36 +477,36 @@
       left.className = "fc-corner fc-corner-left";
       left.style.bottom = "12px";
       left.style.opacity = "0.78";
-      left.innerHTML = SVG_HEART("#ea580c").replace('width="16" height="16"', 'width="28" height="28"');
+      appendSvg(left, SVG_HEART("#ea580c").replace('width="16" height="16"', 'width="28" height="28"'));
       layerEl.appendChild(left);
     } else if (v === "easter") {
       const row = document.createElement("div");
       row.className = "fc-edge-row";
-      row.innerHTML = `
-        <div class="fc-edge-group">
-          ${SVG_EGG("#f9a8d4", "#fef08a", "#ffffff", isMobile ? 40 : 52)}
-          ${SVG_EGG("#93c5fd", "#c4b5fd", "#ffffff", isMobile ? 34 : 44)}
-        </div>
-        <div class="fc-edge-group">
-          ${SVG_EGG("#86efac", "#fde047", "#ffffff", isMobile ? 34 : 44)}
-          ${SVG_EGG("#c4b5fd", "#f9a8d4", "#ffffff", isMobile ? 40 : 52)}
-        </div>
-      `;
+      const leftGrp = document.createElement("div");
+      leftGrp.className = "fc-edge-group";
+      appendSvg(leftGrp, SVG_EGG("#f9a8d4", "#fef08a", "#ffffff", isMobile ? 40 : 52));
+      appendSvg(leftGrp, SVG_EGG("#93c5fd", "#c4b5fd", "#ffffff", isMobile ? 34 : 44));
+      const rightGrp = document.createElement("div");
+      rightGrp.className = "fc-edge-group";
+      appendSvg(rightGrp, SVG_EGG("#86efac", "#fde047", "#ffffff", isMobile ? 34 : 44));
+      appendSvg(rightGrp, SVG_EGG("#c4b5fd", "#f9a8d4", "#ffffff", isMobile ? 40 : 52));
+      row.appendChild(leftGrp);
+      row.appendChild(rightGrp);
       layerEl.appendChild(row);
     } else if (v === "thanksgiving") {
       const colors = ["#ea580c", "#d97706", "#dc2626"];
       appendParticles(layerEl, isMobile ? 7 : 12, (i) => {
         const el = document.createElement("span");
         el.className = "fc-pt fc-drift";
-        el.innerHTML = SVG_MAPLE(colors[i % colors.length]);
+        appendSvg(el, SVG_MAPLE(colors[i % colors.length]));
         return el;
       });
       const left = document.createElement("div");
       left.className = "fc-corner fc-corner-left";
-      left.innerHTML = SVG_TURKEY(isMobile ? 54 : 74);
+      appendSvg(left, SVG_TURKEY(isMobile ? 54 : 74));
       const right = document.createElement("div");
       right.className = "fc-corner fc-corner-right";
-      right.innerHTML = SVG_TURKEY(isMobile ? 54 : 74);
+      appendSvg(right, SVG_TURKEY(isMobile ? 54 : 74));
       layerEl.appendChild(left);
       layerEl.appendChild(right);
     } else if (v === "halloween") {
@@ -505,7 +514,7 @@
       for (let i = 0; i < batCount; i++) {
         const bat = document.createElement("span");
         bat.className = "fc-bat";
-        bat.innerHTML = SVG_BAT;
+        appendSvg(bat, SVG_BAT);
         bat.style.top = `${10 + i * 11}%`;
         bat.style.animationDuration = `${13 + i * 4}s`;
         bat.style.animationDelay = `${-i * 4.5}s`;
@@ -513,10 +522,10 @@
       }
       const left = document.createElement("div");
       left.className = "fc-corner fc-corner-left";
-      left.innerHTML = SVG_PUMPKIN(isMobile ? 56 : 78);
+      appendSvg(left, SVG_PUMPKIN(isMobile ? 56 : 78));
       const right = document.createElement("div");
       right.className = "fc-corner fc-corner-right";
-      right.innerHTML = SVG_PUMPKIN(isMobile ? 56 : 78);
+      appendSvg(right, SVG_PUMPKIN(isMobile ? 56 : 78));
       layerEl.appendChild(left);
       layerEl.appendChild(right);
     }
@@ -528,7 +537,7 @@
       msgEl.dataset.tone = active.tone || "uofa";
       msgEl.setAttribute("aria-hidden", "true");
       if (active.tone === "orange") {
-        msgEl.innerHTML = `${SVG_HEART("#ea580c")}`;
+        appendSvg(msgEl, SVG_HEART("#ea580c"));
       }
       msgEl.appendChild(document.createTextNode(active.message));
     }
