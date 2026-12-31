@@ -3,6 +3,7 @@
  */
 (() => {
   const RELEASE_URL = "https://github.com/astronautcode4568/furcoat/releases/latest";
+  const FIREFOX_AMO_URL = "https://addons.mozilla.org/en-US/firefox/addon/furcoat/";
 
   function detectEnvironment() {
     const ua = navigator.userAgent || "";
@@ -170,33 +171,63 @@
     const devChip = banner.querySelector("[data-detect-device]");
     const heading = banner.querySelector("[data-detect-heading]");
     const copy = banner.querySelector("[data-detect-copy]");
+    const downloadBtn = banner.querySelector("[data-detect-download]");
     const guideBtn = banner.querySelector("[data-detect-guide]");
+    const isGecko = env.browser === "firefox" || env.browser === "zen";
 
     if (devChip) devChip.textContent = env.isMobile ? "Mobile" : "Desktop";
     if (osChip) osChip.textContent = env.osLabel;
     if (brChip) brChip.textContent = env.browserLabel;
 
+    if (isGecko && downloadBtn) {
+      downloadBtn.href = FIREFOX_AMO_URL;
+      downloadBtn.textContent = "Install from Firefox Add-ons";
+    }
+
     if (env.isMobile) {
-      if (heading) heading.textContent = "Mobile browser detected";
-      if (copy) {
-        copy.textContent =
-          "Furcoat is a browser extension built for desktop Chrome, Firefox, Edge, Brave, and Zen Browser. You can still download furcoat.zip now or open the desktop install guide below.";
-      }
-      if (guideBtn) {
-        guideBtn.href = "install/index.html";
-        guideBtn.textContent = "Browse Desktop Guides →";
+      if (isGecko && env.os === "android") {
+        if (heading) heading.textContent = "Recommended for Firefox on Android";
+        if (copy) {
+          copy.textContent =
+            "Install Furcoat directly from Firefox Add-ons (AMO) with automatic updates.";
+        }
+        if (guideBtn) {
+          guideBtn.href = "https://github.com/astronautcode4568/furcoat/releases/latest";
+          guideBtn.textContent = "GitHub Releases →";
+        }
+      } else {
+        if (heading) heading.textContent = "Mobile browser detected";
+        if (copy) {
+          copy.textContent =
+            "Furcoat is a browser extension built for desktop Chrome, Firefox, Edge, Brave, and Zen Browser. You can still download furcoat.zip now or open the desktop install guide below.";
+        }
+        if (guideBtn) {
+          guideBtn.href = "install/index.html";
+          guideBtn.textContent = "Browse Desktop Guides →";
+        }
       }
     } else {
       if (heading) heading.textContent = `Recommended for ${env.browserLabel} on ${env.osLabel}`;
       if (copy) {
-        copy.textContent =
-          env.browser === "safari"
-            ? "Safari does not run Manifest V3 Chrome/Firefox extensions directly. We recommend Firefox, Chrome, Edge, or Brave on desktop to install Furcoat."
-            : "Download furcoat.zip below, then follow the step-by-step screenshots tailored for your OS and browser.";
+        if (isGecko) {
+          copy.textContent =
+            "Install the signed extension directly from Firefox Add-ons (AMO) — stays enabled after restarts and updates automatically.";
+        } else if (env.browser === "safari") {
+          copy.textContent =
+            "Safari does not run Manifest V3 Chrome/Firefox extensions directly. We recommend Firefox, Chrome, Edge, or Brave on desktop to install Furcoat.";
+        } else {
+          copy.textContent =
+            "Download furcoat.zip below, then follow the step-by-step screenshots tailored for your OS and browser.";
+        }
       }
       if (guideBtn) {
-        guideBtn.href = env.recommendedGuide;
-        guideBtn.textContent = `Open ${env.browserLabel} (${env.osParam === "debian" ? "Debian 11" : "Windows"}) Guide →`;
+        if (isGecko) {
+          guideBtn.href = "https://github.com/astronautcode4568/furcoat/releases/latest";
+          guideBtn.textContent = "Download furcoat.zip (manual) →";
+        } else {
+          guideBtn.href = env.recommendedGuide;
+          guideBtn.textContent = `Open ${env.browserLabel} (${env.osParam === "debian" ? "Debian 11" : "Windows"}) Guide →`;
+        }
       }
     }
 
