@@ -6,8 +6,8 @@ Furcoat is designed to be a **strictly client-side, privacy-first, read-only** v
 
 | Target | Version | Supported |
 | :--- | :--- | :---: |
-| MV3 Browser Extension (Chrome, Edge, Firefox, Zen, Brave, Arc) | `0.1.1.1` | Yes |
-| Safari Userscript (iOS, iPadOS, macOS) | `0.1.1.1-s1` | Yes |
+| MV3 Browser Extension (Chrome, Edge, Firefox, Zen, Brave, Arc) | `0.1.1.2` | Yes |
+| Safari Userscript (iOS, iPadOS, macOS) | `0.1.1.2-s2` | Yes |
 | Older versions | `< 0.1.1` | No |
 
 ## Privacy & Security Guarantees
