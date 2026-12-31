@@ -16,7 +16,13 @@ Cross-browser Manifest V3 extension (Chrome + Firefox / Zen Browser) that visual
 3. **Never touch auth, forms, or postbacks.** Do not alter CCID SSO, MFA pages, cookies, tokens, or hidden PeopleSoft fields (`ICAction`, `ICSID`, `ICStateNum`).
 4. **Never mutate form structure.** Do not reorder, wrap, detach, or replace `<input>`, `<select>`, `<form>`, or PeopleSoft buttons—style via scoped CSS only.
 5. **Frame-aware & instant fallback.** Use `"all_frames": true` and `"run_at": "document_start"`. Scope all CSS under `:root[data-bt-modern="on"]` so toggling off restores stock Bear Tracks instantly without reload.
-6. **Cross-browser MV3.** Include `browser_specific_settings.gecko`. Wrap any injected UI in Shadow DOM.
+6. **Cross-browser MV3.** Include `browser_specific_settings.gecko` (with `data_collection_permissions.required: ["none"]`). Wrap any injected UI in Shadow DOM.
+
+## Git, Versioning & Release Rules
+1. **Never push to GitHub without explicit instruction.** Keep changes local until the user explicitly asks to push.
+2. **Never create or push a new release/version tag (e.g., `v0.1.1`) without explicit instruction.** Do not bump `version` in `manifest.json` or push `v*` tags on your own.
+3. **Pushing to `main` ≠ cutting a release.** Features and fixes are added incrementally on `main`; only tag a new release when the user explicitly says so.
+4. **Release automation:** Pushing a `v*` tag triggers `.github/workflows/firefox-release.yml` to lint, package `furcoat.zip`, and submit the update to Firefox Add-ons (AMO). In the future, Chrome Web Store and Edge Add-ons submission workflows should follow the same tag-triggered release pattern so every store updates together from one release tag.
 
 ## Directory Layout & Responsibilities
 ```text
