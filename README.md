@@ -30,7 +30,7 @@ Fast, privacy-first, mobile-friendly, and 100% client-side.
 
 | Stock Bear Tracks | Furcoat (Material 3) |
 | :---: | :---: |
-| ![Stock Bear Tracks dashboard](demo/flow-frames/01-stock-dashboard.png) | ![Furcoat Material 3 dashboard](demo/flow-frames/02-furcoat-dashboard.png) |
+| ![Stock Bear Tracks dashboard](demo/flow-frames/01-stock-dashboard.png) | ![Furcoat Material 3 dashboard](demo/screenshots/02-furcoat-home.png) |
 | Classic PeopleSoft tiles & headers | Clean Material 3 shell with instant search & one-click fallback |
 
 ---
@@ -46,7 +46,7 @@ Fast, privacy-first, mobile-friendly, and 100% client-side.
 
 ### Visual Weekly Schedule & Calendar Export
 <p align="center">
-  <img src="demo/flow-frames/03-calendar.png" alt="Furcoat weekly schedule view with Export .ics button" width="90%" />
+  <img src="demo/screenshots/03-furcoat-schedule.png" alt="Furcoat weekly schedule view with Add to Calendar (.ics) button" width="95%" />
 </p>
 
 - **Proportional Google Calendar-style week view** rendered strictly read-only from your existing Bear Tracks schedule table.
@@ -56,7 +56,7 @@ Fast, privacy-first, mobile-friendly, and 100% client-side.
 
 ### Instant Keyboard-First Search
 <p align="center">
-  <img src="demo/flow-frames/04-search.png" alt="Furcoat instant quick search overlay" width="90%" />
+  <img src="demo/screenshots/04-furcoat-search.png" alt="Furcoat instant quick search dropdown" width="95%" />
 </p>
 
 - Press `Ctrl+K` (or click the search bar) to search Bear Tracks tasks, classes, add/drop/swap, grades, transcripts, tuition, T2202, awards, holds, and live sidebar tabs.
@@ -65,7 +65,7 @@ Fast, privacy-first, mobile-friendly, and 100% client-side.
 
 ### Designed for Mobile Too
 <p align="center">
-  <img src="demo/flow-frames/05-mobile.png" alt="Furcoat mobile layout preview at 390x844" width="90%" />
+  <img src="demo/screenshots/05-furcoat-mobile.png" alt="Furcoat mobile layout in light mode (390x844)" width="340" />
 </p>
 
 - Responsive **Home → Section Menu → Page** mobile navigation flow modeled after mobile Google Account.
@@ -73,9 +73,6 @@ Fast, privacy-first, mobile-friendly, and 100% client-side.
 - Automatic mobile detection across phone browsers and narrow windows (`≤ 680px`).
 
 ### Built-In Safety & Instant Fallback
-<p align="center">
-  <img src="demo/flow-frames/06-privacy.png" alt="Furcoat privacy and instant fallback controls" width="90%" />
-</p>
 
 - **One-click fallback to Stock Bear Tracks** with zero page reload.
 - Whenever Stock view is active, a discreet floating **Enable Furcoat** button appears in the bottom-right corner so you can jump right back in.
