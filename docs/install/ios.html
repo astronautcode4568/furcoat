@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>iPhone &amp; iPad (Safari) — Furcoat</title>
+  <meta name="description" content="Install Furcoat on iOS and iPadOS Safari in 3 simple steps using a 100% local userscript with an in-page ON/OFF toggle." />
+  <link rel="stylesheet" href="../assets/site.css" />
+  <style>
+    .ios-gate {
+      border-radius: 20px;
+      padding: 24px;
+      margin-bottom: 28px;
+      border: 1px solid #d7e5dd;
+      background: #f4faf6;
+      color: #102418;
+    }
+    .ios-gate.warn {
+      border-color: #f0d7a0;
+      background: #fffaf0;
+      color: #3a2a06;
+    }
+    .ios-gate h2 {
+      margin: 8px 0 8px;
+      font-size: 1.35rem;
+      line-height: 1.25;
+    }
+    .ios-gate p {
+      margin: 0 0 16px;
+      line-height: 1.55;
+      color: inherit;
+      opacity: 0.9;
+    }
+    .ios-gate-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .ios-steps {
+      display: grid;
+      gap: 16px;
+      margin: 20px 0 28px;
+    }
+    .ios-step {
+      border: 1px solid #e2e6e3;
+      border-radius: 18px;
+      padding: 20px;
+      background: #ffffff;
+    }
+    .ios-step-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .ios-step-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 9999px;
+      background: #007c41;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .ios-step-head h3 {
+      margin: 0;
+      font-size: 1.1rem;
+      color: #111613;
+    }
+    .ios-step p {
+      margin: 0 0 12px;
+      color: #3e4742;
+      line-height: 1.55;
+    }
+    .ios-step p:last-child { margin-bottom: 0; }
+    .ios-step-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .ios-toggle-link {
+      background: none;
+      border: 0;
+      color: #007c41;
+      font: inherit;
+      font-weight: 600;
+      text-decoration: underline;
+      cursor: pointer;
+      padding: 4px 0;
+    }
+    .ios-steps.dimmed {
+      opacity: 0.55;
+    }
+    .ios-details {
+      border: 1px solid #e2e6e3;
+      border-radius: 14px;
+      padding: 14px 18px;
+      background: #fafafa;
+      margin-top: 20px;
+    }
+    .ios-details summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: #1f2622;
+    }
+    .ios-details p {
+      margin: 10px 0 0;
+      color: #4a534e;
+      line-height: 1.55;
+    }
+    .btn-ghost-dark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 16px;
+      border-radius: 9999px;
+      border: 1px solid #cbd3ce;
+      background: #ffffff;
+      color: #1a211d;
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-decoration: none;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="nav-wrap">
+    <header class="nav">
+      <a class="brand" href="../index.html">
+        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+          <defs><linearGradient id="fc-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#6fdba0"/><stop offset="100%" stop-color="#ffdb05"/></linearGradient></defs>
+          <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" fill="url(#fc-g)"/>
+        </svg>
+        <span>Bear Tracks</span><span class="brand-tag">Furcoat</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a class="nav-link" href="../index.html#features">Features</a>
+        <a class="nav-link active" href="index.html">Install</a>
+        <a class="nav-link" href="../tutorials/index.html">Tutorials</a>
+        <a class="nav-link" href="../privacy.html">Privacy</a>
+        <a class="nav-link" href="https://github.com/astronautcode4568/furcoat" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-cta" href="../download.html">Download</a>
+        <button type="button" class="nav-menu-btn" data-nav-toggle aria-label="Toggle menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+      </div>
+    </header>
+    <nav class="mobile-drawer" data-mobile-drawer aria-label="Mobile navigation">
+      <a href="../index.html">Home</a>
+      <a href="../download.html">Download</a>
+      <a class="active" href="index.html">Install Guides</a>
+      <a href="../tutorials/index.html">Tutorials</a>
+      <a href="../privacy.html">Privacy &amp; FAQ</a>
+    </nav>
+  </div>
+
+  <section class="sub-hero">
+    <div class="sub-hero-inner">
+      <div class="breadcrumbs"><a href="../index.html">Home</a> <span>/</span> <a href="index.html">Install</a> <span>/</span> <span>iOS Safari</span></div>
+      <h1 class="sub-title">Furcoat on iPhone &amp; iPad</h1>
+      <p class="sub-lead">
+        3 quick taps in <strong>Safari</strong>. Runs 100% locally on your device — no proxy, no server, and your CCID login stays completely untouched.
+      </p>
+    </div>
+  </section>
+
+  <main class="content-band">
+    <div class="content-inner">
+      <!-- Live Safari Detection Gate -->
+      <div class="ios-gate" id="ios-gate">
+        <div class="detect-chips">
+          <span class="detect-chip" id="ios-chip-os">Detecting device…</span>
+          <span class="detect-chip" id="ios-chip-browser">Detecting browser…</span>
+        </div>
+        <h2 id="ios-gate-title">Checking your browser…</h2>
+        <p id="ios-gate-copy">
+          On iPhone and iPad, only <strong>Safari</strong> supports extensions. We check your browser automatically so setup works smoothly.
+        </p>
+        <div class="ios-gate-actions" id="ios-gate-actions">
+          <button type="button" class="btn-primary" id="ios-copy-btn">Copy Safari link</button>
+          <a class="btn-ghost-dark" href="../downloads/furcoat.user.js" id="ios-direct-btn">Get furcoat.user.js</a>
+        </div>
+      </div>
+
+      <div class="callout info">
+        <strong>Why Safari?</strong> On iOS, Chrome, Firefox, Edge, and in-app browsers (Instagram, Discord, etc.) cannot run extensions. Using Safari with the free, open-source <strong>Userscripts</strong> extension keeps Furcoat 100% client-side — Bear Tracks loads straight from <code>beartracks.ualberta.ca</code>.
+      </div>
+
+      <!-- 3-Step Install Flow -->
+      <div class="ios-steps" id="ios-steps">
+        <article class="ios-step">
+          <div class="ios-step-head">
+            <span class="ios-step-num">1</span>
+            <h3>Install the free Userscripts extension</h3>
+          </div>
+          <p>
+            Download <strong>Userscripts</strong> (free &amp; open source) from the App Store, then turn it on in
+            <strong>Settings → Safari → Extensions → Userscripts</strong> and set access to <strong>Allow</strong>.
+          </p>
+          <div class="ios-step-actions">
+            <a class="btn-primary" href="https://apps.apple.com/app/userscripts/id1463298887" target="_blank" rel="noopener">Get Userscripts (App Store)</a>
+          </div>
+        </article>
+
+        <article class="ios-step">
+          <div class="ios-step-head">
+            <span class="ios-step-num">2</span>
+            <h3>Install <code>furcoat.user.js</code></h3>
+          </div>
+          <p>
+            Tap the button below <strong>in Safari</strong>. Userscripts will automatically recognize the file and offer an <strong>Install</strong> prompt — tap <strong>Install</strong>.
+          </p>
+          <div class="ios-step-actions">
+            <a class="btn-primary" href="../downloads/furcoat.user.js">Install furcoat.user.js →</a>
+          </div>
+        </article>
+
+        <article class="ios-step">
+          <div class="ios-step-head">
+            <span class="ios-step-num">3</span>
+            <h3>Open Bear Tracks in Safari</h3>
+          </div>
+          <p>
+            Go to <strong>beartracks.ualberta.ca</strong> in Safari and sign in normally. Furcoat loads automatically and adds a small <strong>Furcoat</strong> pill in the bottom-right corner so you can toggle <strong>ON/OFF</strong> or switch <strong>System / Light / Dark</strong> themes anytime with zero reload.
+          </p>
+          <div class="ios-step-actions">
+            <a class="btn-ghost-dark" href="https://beartracks.ualberta.ca" target="_blank" rel="noopener">Open Bear Tracks →</a>
+          </div>
+        </article>
+      </div>
+
+      <details class="ios-details">
+        <summary>Optional: Want a native Safari app icon on your Home Screen?</summary>
+        <p>
+          In Safari on Bear Tracks, tap <strong>Share → Add to Home Screen</strong>. Keep in mind that iOS opens Home Screen web apps in a separate container from Safari, so if the script doesn't run in standalone mode on your iOS version, bookmarking Bear Tracks in Safari (or pinning the tab) always works.
+        </p>
+      </details>
+
+      <details class="ios-details">
+        <summary>Troubleshooting &amp; privacy notes</summary>
+        <p>
+          If Userscripts doesn't prompt when tapping <code>furcoat.user.js</code>, open the <strong>Userscripts</strong> app once to choose a folder, then tap the button again — or save the file into that folder. Everything runs locally on your phone; Furcoat never sends your CCID, grades, or schedule anywhere.
+        </p>
+      </details>
+
+      <div class="pager-row">
+        <a class="btn-outline-dark" href="index.html">← All Install Guides</a>
+        <a class="btn-outline-dark" href="../tutorials/index.html">Explore Tutorials →</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-bottom" style="padding-top:0">
+        <span><a class="footer-link" href="../index.html">← Back to Furcoat Home</a></span>
+        <span>Furcoat runs 100% locally. No data leaves your browser.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/site.js"></script>
+  <script>
+    (function () {
+      const env = globalThis.FURCOAT_SITE?.detectEnvironment?.();
+      const gate = document.getElementById("ios-gate");
+      const osChip = document.getElementById("ios-chip-os");
+      const brChip = document.getElementById("ios-chip-browser");
+      const title = document.getElementById("ios-gate-title");
+      const copy = document.getElementById("ios-gate-copy");
+      const actions = document.getElementById("ios-gate-actions");
+      const steps = document.getElementById("ios-steps");
+      const copyBtn = document.getElementById("ios-copy-btn");
+
+      function bindCopy(btn, text) {
+        if (!btn) return;
+        btn.addEventListener("click", async () => {
+          const orig = btn.textContent;
+          try {
+            await navigator.clipboard.writeText(text);
+          } catch {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            ta.remove();
+          }
+          btn.textContent = "Copied! Paste in Safari";
+          setTimeout(() => { btn.textContent = orig; }, 1800);
+        });
+      }
+
+      if (!env || !gate) return;
+      if (osChip) osChip.textContent = env.osLabel;
+      if (brChip) brChip.textContent = env.browserLabel;
+
+      const pageUrl = location.href;
+
+      if (env.os === "ios" && env.isIOSSafari) {
+        gate.classList.remove("warn");
+        if (osChip) osChip.classList.add("good");
+        if (brChip) brChip.classList.add("good");
+        title.textContent = "You're in Safari — ready to install!";
+        copy.textContent = "Follow the 3 quick steps below. It takes less than a minute and stays updated locally.";
+        actions.innerHTML = '<a class="btn-primary" href="../downloads/furcoat.user.js">Install furcoat.user.js →</a>';
+        steps.classList.remove("dimmed");
+      } else if (env.os === "ios") {
+        gate.classList.add("warn");
+        title.textContent = "Please open this page in Safari first";
+        copy.innerHTML = `You're currently in <strong>${env.browserLabel}</strong> on ${env.osLabel}. Only <strong>Safari</strong> can run extensions on iPhone and iPad. Copy this link, paste it into Safari, and continue there.`;
+        steps.classList.add("dimmed");
+        bindCopy(copyBtn, pageUrl);
+      } else {
+        gate.classList.add("warn");
+        title.textContent = "Open this link in Safari on your iPhone or iPad";
+        copy.innerHTML = `You're on <strong>${env.browserLabel}</strong> (${env.osLabel}). If you're setting up your phone, copy this link and open it in <strong>Safari</strong> on iOS/iPadOS.`;
+        bindCopy(copyBtn, pageUrl);
+      }
+    })();
+  </script>
+</body>
+</html>

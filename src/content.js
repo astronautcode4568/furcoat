@@ -145,8 +145,248 @@
   }
 
   const FAB_ID = "furcoat-restore-fab";
+  const US_CONTROL_ID = "furcoat-userscript-toggle";
+  let lastThemePref = DEFAULTS.theme;
+
+  function syncUserscriptToggle() {
+    if (window !== window.top || !document.body) return;
+    if (!globalThis.__FURCOAT_USERSCRIPT__) return;
+    const isOff = root.dataset.btModern === "off";
+    const existing = document.getElementById(US_CONTROL_ID);
+
+    if (isOff) {
+      if (existing) existing.remove();
+      return;
+    }
+
+    const isDark = root.dataset.btTheme === "dark";
+    if (existing) {
+      // Refresh theme state on existing popover
+      existing.dataset.theme = isDark ? "dark" : "light";
+      existing.shadowRoot?.querySelectorAll("[data-theme-opt]").forEach((btn) => {
+        btn.classList.toggle("active", btn.getAttribute("data-theme-opt") === lastThemePref);
+      });
+      return;
+    }
+
+    const host = document.createElement("div");
+    host.id = US_CONTROL_ID;
+    host.dataset.theme = isDark ? "dark" : "light";
+    const shadow = host.attachShadow({ mode: "open" });
+
+    const style = document.createElement("style");
+    style.textContent = `
+      :host {
+        all: initial;
+        position: fixed;
+        right: 14px;
+        bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+        z-index: 2147483590;
+        font-family: "Roboto", system-ui, -apple-system, sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 8px;
+      }
+      .pill {
+        appearance: none;
+        border: 1px solid rgba(128, 128, 128, 0.28);
+        background: rgba(20, 22, 21, 0.78);
+        color: #f4f6f5;
+        -webkit-backdrop-filter: blur(12px);
+        backdrop-filter: blur(12px);
+        border-radius: 9999px;
+        padding: 0 13px;
+        height: 36px;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0.01em;
+        cursor: pointer;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
+        transition: transform 110ms ease, opacity 140ms ease;
+        opacity: 0.88;
+      }
+      .pill:hover { opacity: 1; }
+      .pill:active { transform: scale(0.96); }
+      .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #6fdba0;
+        box-shadow: 0 0 0 2px rgba(111, 219, 160, 0.25);
+      }
+      .panel {
+        display: none;
+        width: 224px;
+        background: #171918;
+        color: #eef1ef;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 16px;
+        padding: 12px;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.36);
+        -webkit-backdrop-filter: blur(16px);
+        backdrop-filter: blur(16px);
+      }
+      .panel.open { display: flex; flex-direction: column; gap: 10px; }
+      .row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .title { font-size: 13px; font-weight: 600; color: #ffffff; }
+      .sub { font-size: 11px; color: #9aa0a6; }
+      .toggle-btn {
+        appearance: none;
+        border: 1px solid rgba(111, 219, 160, 0.35);
+        background: rgba(111, 219, 160, 0.14);
+        color: #8be7b4;
+        border-radius: 9999px;
+        padding: 6px 12px;
+        min-height: 32px;
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .toggle-btn:active { transform: scale(0.96); }
+      .themes {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 4px;
+        background: rgba(255, 255, 255, 0.06);
+        border-radius: 10px;
+        padding: 3px;
+      }
+      .theme-opt {
+        appearance: none;
+        border: 0;
+        background: transparent;
+        color: #b7bdb9;
+        border-radius: 7px;
+        padding: 6px 4px;
+        font-family: inherit;
+        font-size: 11.5px;
+        font-weight: 500;
+        cursor: pointer;
+      }
+      .theme-opt.active {
+        background: #007c41;
+        color: #ffffff;
+      }
+      .stock-btn {
+        appearance: none;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: rgba(255, 255, 255, 0.06);
+        color: #f1f3f4;
+        border-radius: 10px;
+        padding: 8px 10px;
+        min-height: 36px;
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 500;
+        cursor: pointer;
+        width: 100%;
+      }
+      .stock-btn:active { transform: scale(0.98); }
+    `;
+
+    const panel = document.createElement("div");
+    panel.className = "panel";
+
+    const header = document.createElement("div");
+    header.className = "row";
+    const info = document.createElement("div");
+    const t = document.createElement("div");
+    t.className = "title";
+    t.textContent = "Furcoat";
+    const sub = document.createElement("div");
+    sub.className = "sub";
+    sub.textContent = "In-page controls (iOS)";
+    info.appendChild(t);
+    info.appendChild(sub);
+
+    const statusBtn = document.createElement("button");
+    statusBtn.type = "button";
+    statusBtn.className = "toggle-btn";
+    statusBtn.textContent = "ON";
+    statusBtn.addEventListener("click", () => {
+      panel.classList.remove("open");
+      root.dataset.btModern = "off";
+      api?.storage?.local?.set({ enabled: false }).catch(() => {});
+    });
+    header.appendChild(info);
+    header.appendChild(statusBtn);
+    panel.appendChild(header);
+
+    const themes = document.createElement("div");
+    themes.className = "themes";
+    [
+      ["system", "System"],
+      ["light", "Light"],
+      ["dark", "Dark"]
+    ].forEach(([val, label]) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = `theme-opt${lastThemePref === val ? " active" : ""}`;
+      b.setAttribute("data-theme-opt", val);
+      b.textContent = label;
+      b.addEventListener("click", () => {
+        lastThemePref = val;
+        themes.querySelectorAll("[data-theme-opt]").forEach((el) => {
+          el.classList.toggle("active", el.getAttribute("data-theme-opt") === val);
+        });
+        root.dataset.btTheme = resolveTheme(val);
+        api?.storage?.local?.set({ theme: val }).catch(() => {});
+      });
+      themes.appendChild(b);
+    });
+    panel.appendChild(themes);
+
+    const stockBtn = document.createElement("button");
+    stockBtn.type = "button";
+    stockBtn.className = "stock-btn";
+    stockBtn.textContent = "Switch to Stock Bear Tracks";
+    stockBtn.addEventListener("click", () => {
+      panel.classList.remove("open");
+      root.dataset.btModern = "off";
+      api?.storage?.local?.set({ enabled: false }).catch(() => {});
+    });
+    panel.appendChild(stockBtn);
+
+    const pill = document.createElement("button");
+    pill.type = "button";
+    pill.className = "pill";
+    pill.setAttribute("aria-label", "Furcoat controls");
+    const dot = document.createElement("span");
+    dot.className = "dot";
+    const label = document.createElement("span");
+    label.textContent = "Furcoat";
+    pill.appendChild(dot);
+    pill.appendChild(label);
+    pill.addEventListener("click", (e) => {
+      e.stopPropagation();
+      panel.classList.toggle("open");
+    });
+
+    document.addEventListener("click", (e) => {
+      if (e.target !== host && !host.contains(e.target)) {
+        panel.classList.remove("open");
+      }
+    });
+
+    shadow.appendChild(style);
+    shadow.appendChild(panel);
+    shadow.appendChild(pill);
+    document.body.appendChild(host);
+  }
 
   function syncRestoreFab() {
+    syncUserscriptToggle();
     if (window !== window.top || !document.body) return;
     const isOff = root.dataset.btModern === "off";
     const existing = document.getElementById(FAB_ID);
@@ -221,6 +461,7 @@
   function applyState(state) {
     const enabled = state.enabled !== false;
     const themePref = state.theme ?? DEFAULTS.theme;
+    lastThemePref = themePref;
     profileConsent = state.profileSyncConsent ?? null;
     programConsent = state.programSyncConsent ?? null;
 

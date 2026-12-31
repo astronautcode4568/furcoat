@@ -8,8 +8,11 @@
   function detectEnvironment() {
     const ua = navigator.userAgent || "";
     const platform = (navigator.userAgentData?.platform || navigator.platform || "").toLowerCase();
+    const isIPadDesktopUA =
+      /macintosh/i.test(ua) && (navigator.maxTouchPoints || 0) > 1;
     const isTouchMobile =
       /android|iphone|ipad|ipod|mobile/i.test(ua) ||
+      isIPadDesktopUA ||
       (navigator.userAgentData && navigator.userAgentData.mobile === true);
 
     let os = "other";
@@ -17,9 +20,9 @@
     if (/android/i.test(ua)) {
       os = "android";
       osLabel = "Android";
-    } else if (/iphone|ipad|ipod/i.test(ua)) {
+    } else if (/iphone|ipad|ipod/i.test(ua) || isIPadDesktopUA) {
       os = "ios";
-      osLabel = "iOS / iPadOS";
+      osLabel = isIPadDesktopUA || /ipad/i.test(ua) ? "iPadOS" : "iOS";
     } else if (/win/i.test(platform) || /windows/i.test(ua)) {
       os = "windows";
       osLabel = "Windows";
@@ -31,12 +34,20 @@
       osLabel = "Linux / Debian 11";
     }
 
+    const isInAppBrowser =
+      /instagram|fban|fbav|fb_iab|twitter|snapchat|discord|line\/|tiktok|musical_ly|micromessenger|gsa\//i.test(
+        ua
+      );
+
     let browser = "other";
     let browserLabel = "Other browser";
-    if (/edg\//i.test(ua)) {
+    if (isInAppBrowser) {
+      browser = "inapp";
+      browserLabel = "In-app browser";
+    } else if (/edg\/|edgios/i.test(ua)) {
       browser = "edge";
       browserLabel = "Microsoft Edge";
-    } else if (/opr\//i.test(ua) || /opera/i.test(ua)) {
+    } else if (/opr\/|opios|opera/i.test(ua)) {
       browser = "opera";
       browserLabel = "Opera";
     } else if (/zen\//i.test(ua)) {
@@ -59,11 +70,20 @@
       browserLabel = "Safari";
     }
 
+    const isIOSSafari =
+      os === "ios" &&
+      browser === "safari" &&
+      /version\//i.test(ua) &&
+      !isInAppBrowser;
+
     const osParam = os === "debian" ? "debian" : "windows";
     let recommendedGuide = `install/other-browsers.html?os=${osParam}`;
     let cardKey = "other";
 
-    if (browser === "chrome") {
+    if (os === "ios") {
+      recommendedGuide = "install/ios.html";
+      cardKey = "ios";
+    } else if (browser === "chrome") {
       recommendedGuide = `install/chrome.html?os=${osParam}`;
       cardKey = "chrome";
     } else if (browser === "edge") {
@@ -76,6 +96,8 @@
 
     return {
       isMobile: isTouchMobile,
+      isIOSSafari,
+      isInAppBrowser,
       os,
       osLabel,
       browser,
@@ -185,7 +207,41 @@
     }
 
     if (env.isMobile) {
-      if (isGecko && env.os === "android") {
+      if (env.os === "ios") {
+        if (env.isIOSSafari) {
+          if (heading) heading.textContent = "Install Furcoat on Safari (iOS)";
+          if (copy) {
+            copy.textContent =
+              "You're already in Safari! Install Furcoat in 3 quick taps using the free Userscripts extension — 100% client-side, no server or proxy.";
+          }
+          if (downloadBtn) {
+            downloadBtn.href = "install/ios.html";
+            downloadBtn.removeAttribute("target");
+            downloadBtn.removeAttribute("rel");
+            downloadBtn.textContent = "Open iOS Safari Setup →";
+          }
+          if (guideBtn) {
+            guideBtn.href = "downloads/furcoat.user.js";
+            guideBtn.textContent = "Direct: furcoat.user.js";
+          }
+        } else {
+          if (heading) heading.textContent = "Open this page in Safari first";
+          if (copy) {
+            copy.textContent =
+              `You're viewing this in ${env.browserLabel} on ${env.osLabel}. Only Safari can run extensions on iPhone and iPad — tap below to open the guided Safari setup.`;
+          }
+          if (downloadBtn) {
+            downloadBtn.href = "install/ios.html";
+            downloadBtn.removeAttribute("target");
+            downloadBtn.removeAttribute("rel");
+            downloadBtn.textContent = "Open in Safari Guide →";
+          }
+          if (guideBtn) {
+            guideBtn.href = "install/index.html";
+            guideBtn.textContent = "All Install Guides →";
+          }
+        }
+      } else if (isGecko && env.os === "android") {
         if (heading) heading.textContent = "Recommended for Firefox on Android";
         if (copy) {
           copy.textContent =
