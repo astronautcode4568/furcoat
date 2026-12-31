@@ -32,7 +32,8 @@ const header = `// ==UserScript==
 // @match        https://beartracks.ualberta.ca/*
 // @match        https://*.beartracks.ualberta.ca/*
 // @match        https://astronautcode4568.github.io/furcoat/*
-// @run-at       document-start
+// @noframes
+// @run-at       document-end
 // @grant        none
 // @updateURL    https://astronautcode4568.github.io/furcoat/downloads/furcoat.user.js
 // @downloadURL  https://astronautcode4568.github.io/furcoat/downloads/furcoat.user.js
@@ -206,15 +207,17 @@ const shim = `(() => {
     });
   }
 
-  // Inject Furcoat theme CSS immediately at document-start
+  // Inject Furcoat theme CSS safely into <head> (never onto <html> before <head> exists on WebKit)
   const FURCOAT_CSS = ${JSON.stringify(cssPayload)};
   const STYLE_ID = "furcoat-userscript-theme";
   function injectThemeStyle() {
     if (document.getElementById(STYLE_ID)) return;
+    const target = document.head || document.body;
+    if (!target) return;
     const style = document.createElement("style");
     style.id = STYLE_ID;
     style.textContent = FURCOAT_CSS;
-    (document.head || document.documentElement).appendChild(style);
+    target.appendChild(style);
   }
   injectThemeStyle();
   if (document.readyState === "loading") {
@@ -225,7 +228,7 @@ const shim = `(() => {
 const body = jsModules
   .map(
     ({ rel, code }) =>
-      `\n/* ==================== ${rel} ==================== */\n${code}\n`
+      `\n/* ==================== ${rel} ==================== */\ntry {\n${code}\n} catch (e) { console.warn("[Furcoat]", ${JSON.stringify(rel)}, e); }\n`
   )
   .join("\n");
 

@@ -190,11 +190,9 @@
       }
       .pill {
         appearance: none;
-        border: 1px solid rgba(128, 128, 128, 0.28);
-        background: rgba(20, 22, 21, 0.78);
+        border: 1px solid rgba(128, 128, 128, 0.32);
+        background: rgba(20, 22, 21, 0.92);
         color: #f4f6f5;
-        -webkit-backdrop-filter: blur(12px);
-        backdrop-filter: blur(12px);
         border-radius: 9999px;
         padding: 0 13px;
         height: 36px;
@@ -228,8 +226,6 @@
         border-radius: 16px;
         padding: 12px;
         box-shadow: 0 12px 32px rgba(0, 0, 0, 0.36);
-        -webkit-backdrop-filter: blur(16px);
-        backdrop-filter: blur(16px);
       }
       .panel.open { display: flex; flex-direction: column; gap: 10px; }
       .row {
