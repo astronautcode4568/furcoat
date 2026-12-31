@@ -77,3 +77,12 @@ jobs:
             SHA256SUMS.txt
             web-ext-artifacts/*
           if-no-files-found: warn
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        if: startsWith(github.ref, 'refs/tags/v')
+        with:
+          generate_release_notes: true
+          files: |
+            furcoat.zip
+            SHA256SUMS.txt
