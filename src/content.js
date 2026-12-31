@@ -161,8 +161,8 @@
     host.id = FAB_ID;
     const shadow = host.attachShadow({ mode: "open" });
     const isDark = root.dataset.btTheme === "dark";
-    shadow.innerHTML = `
-      <style>
+    const style = document.createElement("style");
+    style.textContent = `
         :host {
           all: initial;
           position: fixed;
@@ -192,19 +192,29 @@
         button:hover { filter: brightness(1.1); transform: translateY(-1px); }
         button:active { transform: scale(0.97); }
         svg { width: 16px; height: 16px; flex-shrink: 0; }
-      </style>
-      <button type="button" title="Switch back to Furcoat">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" fill="#ffdb05"/>
-        </svg>
-        <span>Enable Furcoat</span>
-      </button>
     `;
-    shadow.querySelector("button").addEventListener("click", () => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.title = "Switch back to Furcoat";
+    const svgNS = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(svgNS, "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("aria-hidden", "true");
+    const path = document.createElementNS(svgNS, "path");
+    path.setAttribute("d", "M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z");
+    path.setAttribute("fill", "#ffdb05");
+    svg.appendChild(path);
+    const label = document.createElement("span");
+    label.textContent = "Enable Furcoat";
+    btn.appendChild(svg);
+    btn.appendChild(label);
+    btn.addEventListener("click", () => {
       root.dataset.btModern = "on";
       host.remove();
       api?.storage?.local?.set({ enabled: true }).catch(() => {});
     });
+    shadow.appendChild(style);
+    shadow.appendChild(btn);
     document.body.appendChild(host);
   }
 

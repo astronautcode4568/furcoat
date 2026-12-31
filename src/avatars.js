@@ -148,9 +148,16 @@
     return pick;
   }
 
+  function getAvatarElement(id) {
+    const parser = new DOMParser();
+    const doc = parser.parseFromString(getAvatarSvg(id), "image/svg+xml");
+    return document.importNode(doc.documentElement, true);
+  }
+
   globalThis.FURCOAT_AVATARS = {
     count: AVATARS.length,
     getSvg: getAvatarSvg,
+    getElement: getAvatarElement,
     randomId: randomAvatarId
   };
 })();

@@ -884,8 +884,8 @@
     host.id = RESTORE_ID;
     const shadow = host.attachShadow({ mode: "open" });
     const isDark = root.dataset.btTheme === "dark";
-    shadow.innerHTML = `
-      <style>
+    const style = document.createElement("style");
+    style.textContent = `
         :host { all: initial; display: block; margin: 10px 0; font-family: "Roboto", system-ui, sans-serif; }
         button {
           appearance: none;
@@ -900,14 +900,17 @@
           cursor: pointer;
         }
         button:hover { background: ${isDark ? "#282a2c" : "#e8eeea"}; }
-      </style>
-      <button type="button">Show modern schedule</button>
     `;
-    shadow.querySelector("button").addEventListener("click", () => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.textContent = "Show modern schedule";
+    btn.addEventListener("click", () => {
       userChoseClassic = false;
       removeRestoreBtn();
       renderSchedule();
     });
+    shadow.appendChild(style);
+    shadow.appendChild(btn);
     gridTable.parentElement.insertBefore(host, gridTable);
   }
 
@@ -1152,8 +1155,14 @@
       pairs.forEach(([k, v]) => {
         const row = document.createElement("div");
         row.className = "detail-row";
-        row.innerHTML = `<span class="detail-key">${k}</span><span class="detail-val"></span>`;
-        row.querySelector(".detail-val").textContent = v;
+        const keyEl = document.createElement("span");
+        keyEl.className = "detail-key";
+        keyEl.textContent = k;
+        const valEl = document.createElement("span");
+        valEl.className = "detail-val";
+        valEl.textContent = v;
+        row.appendChild(keyEl);
+        row.appendChild(valEl);
         list.appendChild(row);
       });
       modal.appendChild(list);

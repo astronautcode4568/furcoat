@@ -1681,8 +1681,8 @@
     acctBtn.setAttribute("aria-label", "Furcoat & Account");
     const acctInner = document.createElement("span");
     acctInner.className = "acct-avatar-inner";
-    if (globalThis.FURCOAT_AVATARS) {
-      acctInner.innerHTML = globalThis.FURCOAT_AVATARS.getSvg(profileState.avatarId ?? 0);
+    if (globalThis.FURCOAT_AVATARS?.getElement) {
+      acctInner.appendChild(globalThis.FURCOAT_AVATARS.getElement(profileState.avatarId ?? 0));
     } else {
       acctInner.appendChild(svgEl(ICONS.academic, 18));
     }
@@ -1697,8 +1697,8 @@
     headAv.className = "acct-head-avatar";
     const headAvIn = document.createElement("div");
     headAvIn.className = "acct-head-avatar-inner";
-    if (globalThis.FURCOAT_AVATARS) {
-      headAvIn.innerHTML = globalThis.FURCOAT_AVATARS.getSvg(profileState.avatarId ?? 0);
+    if (globalThis.FURCOAT_AVATARS?.getElement) {
+      headAvIn.appendChild(globalThis.FURCOAT_AVATARS.getElement(profileState.avatarId ?? 0));
     } else {
       headAvIn.appendChild(svgEl(ICONS.academic, 28));
     }

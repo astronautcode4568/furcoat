@@ -923,7 +923,7 @@
       .map((id) => `<div class="m-av-mini">${avatarSvg(id)}</div>`)
       .join("");
 
-    page.innerHTML = `
+    const pageHtml = `
       <div class="nav-wrap">
         <header class="nav">
           <div class="brand">
@@ -1162,6 +1162,11 @@
         </div>
       </footer>
     `;
+
+    const parsedDoc = new DOMParser().parseFromString(pageHtml, "text/html");
+    while (parsedDoc.body.firstChild) {
+      page.appendChild(document.importNode(parsedDoc.body.firstChild, true));
+    }
 
     shadow.appendChild(page);
 

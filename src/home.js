@@ -1603,8 +1603,8 @@
     acctBtn.setAttribute("aria-label", "Furcoat & Account");
     const acctInner = document.createElement("span");
     acctInner.className = "acct-avatar-inner";
-    if (globalThis.FURCOAT_AVATARS) {
-      acctInner.innerHTML = globalThis.FURCOAT_AVATARS.getSvg(cachedProfile.avatarId ?? 0);
+    if (globalThis.FURCOAT_AVATARS?.getElement) {
+      acctInner.appendChild(globalThis.FURCOAT_AVATARS.getElement(cachedProfile.avatarId ?? 0));
     } else {
       acctInner.appendChild(svgEl(ICON_PATHS.academic, 18));
     }
@@ -1619,8 +1619,8 @@
     headAv.className = "acct-head-avatar";
     const headAvIn = document.createElement("div");
     headAvIn.className = "acct-head-avatar-inner";
-    if (globalThis.FURCOAT_AVATARS) {
-      headAvIn.innerHTML = globalThis.FURCOAT_AVATARS.getSvg(cachedProfile.avatarId ?? 0);
+    if (globalThis.FURCOAT_AVATARS?.getElement) {
+      headAvIn.appendChild(globalThis.FURCOAT_AVATARS.getElement(cachedProfile.avatarId ?? 0));
     } else {
       headAvIn.appendChild(svgEl(ICON_PATHS.academic, 28));
     }
@@ -1789,8 +1789,8 @@
     avatar.className = "avatar";
     const avatarInner = document.createElement("div");
     avatarInner.className = "avatar-inner";
-    if (globalThis.FURCOAT_AVATARS) {
-      avatarInner.innerHTML = globalThis.FURCOAT_AVATARS.getSvg(cachedProfile.avatarId ?? 0);
+    if (globalThis.FURCOAT_AVATARS?.getElement) {
+      avatarInner.appendChild(globalThis.FURCOAT_AVATARS.getElement(cachedProfile.avatarId ?? 0));
     } else {
       avatarInner.appendChild(svgEl(ICON_PATHS.academic, 36));
     }
@@ -2084,8 +2084,8 @@
     pAv.className = "mob-profile-av";
     const pAvIn = document.createElement("div");
     pAvIn.className = "mob-profile-av-in";
-    if (globalThis.FURCOAT_AVATARS) {
-      pAvIn.innerHTML = globalThis.FURCOAT_AVATARS.getSvg(cachedProfile.avatarId ?? 0);
+    if (globalThis.FURCOAT_AVATARS?.getElement) {
+      pAvIn.appendChild(globalThis.FURCOAT_AVATARS.getElement(cachedProfile.avatarId ?? 0));
     } else {
       pAvIn.appendChild(svgEl(ICON_PATHS.academic, 28));
     }
