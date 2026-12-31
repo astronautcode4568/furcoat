@@ -1,9 +1,9 @@
 {
   "extension": "0.1.1.2",
-  "safari": "0.1.1.2-s1",
+  "safari": "0.1.1.2-s2",
   "updateUrl": "https://astronautcode4568.github.io/furcoat/update.html",
   "sha256": {
-    "userscript": "eba356f294729a3c6002c99a4b6ce1630515056b171f50d8476330bdfd6b6d56",
-    "zip": "273fed183dae7179df302e09016ab381f5569ad985523c1b871798125c944506"
+    "userscript": "f2648435092873f7384c37cd16e65ee7d913ac951d418a20d63c48264272dd02",
+    "zip": "071ae081350b11b67699d9b7f105a293a17d7c9439d51d240445c85269c67670"
   }
 }

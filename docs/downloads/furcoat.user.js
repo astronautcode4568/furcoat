@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Furcoat
 // @namespace    https://github.com/astronautcode4568/furcoat
-// @version      0.1.1.2-s1
+// @version      0.1.1.2-s2
 // @description  Clean, read-only Material 3 visual modernization for U of A Bear Tracks.
 // @icon         https://astronautcode4568.github.io/furcoat/assets/furcoat-logo.svg
 // @match        https://beartracks.ualberta.ca/*
@@ -15,7 +15,7 @@
 // ==/UserScript==
 
 /*
- * Furcoat v0.1.1.2-s1 (Safari Userscript — iOS / iPadOS / macOS)
+ * Furcoat v0.1.1.2-s2 (Safari Userscript — iOS / iPadOS / macOS)
  * Generated from src/ by scripts/build-userscript.mjs — do not edit directly.
  * Excludes src/landing.js for iOS WebKit stability; 100% client-side, zero telemetry.
  */
@@ -28,7 +28,7 @@
   // Never injects Bear Tracks CSS, storage shim, or UI on GitHub Pages.
   if (location.hostname === "astronautcode4568.github.io") {
     globalThis.__FURCOAT_SKIP_MODULES__ = true;
-    const VERSION = "0.1.1.2-s1";
+    const VERSION = "0.1.1.2-s2";
     const markInstalled = () => {
       document.documentElement?.setAttribute("data-furcoat-userscript", VERSION);
       window.dispatchEvent(new CustomEvent("furcoat-userscript-ready", { detail: { version: VERSION } }));
@@ -41,7 +41,7 @@
   }
 
   globalThis.__FURCOAT_USERSCRIPT__ = true;
-  globalThis.__FURCOAT_USERSCRIPT_VERSION__ = "0.1.1.2-s1";
+  globalThis.__FURCOAT_USERSCRIPT_VERSION__ = "0.1.1.2-s2";
   globalThis.__FURCOAT_IS_PEOPLESOFT__ = /\/(psc|psp)\//i.test(location.pathname || "");
 
   // Lightweight browser.storage.local shim backed by localStorage (origin-scoped)
@@ -1844,10 +1844,17 @@ try {
 (() => {
   const ONBOARDING_VERSION = "0.1.1.2";
 
-  const STEPS = [
+  const BASE_STEPS = [
+    {
+      id: "welcome",
+      kind: "welcome",
+      title: "Welcome to Bear Tracks Furcoat",
+      body: "Take a quick, guided tour of the redesigned Bear Tracks home screen so you know where everything lives. This only takes a moment."
+    },
     {
       id: "sidebar",
       kind: "spotlight",
+      desktopOnly: true,
       title: "Your Navigation Sidebar",
       body: "Use the sidebar to jump straight to your schedule, finances, academic records, profile, and any Bear Tracks tasks you need to accomplish."
     },
@@ -2217,13 +2224,14 @@ try {
     return st.display !== "none" && st.visibility !== "hidden" && st.opacity !== "0";
   }
 
+  function getSteps(shell) {
+    const mobile = isMobileLayout(shell);
+    return mobile ? BASE_STEPS.filter((s) => !s.desktopOnly) : BASE_STEPS;
+  }
+
   function resolveTarget(stepId, targets, shell) {
     const mobile = isMobileLayout(shell);
-    if (stepId === "sidebar") {
-      return mobile && isElementVisible(targets.mobileHome)
-        ? targets.mobileHome
-        : targets.sidebar;
-    }
+    if (stepId === "sidebar") return targets.sidebar;
     if (stepId === "search") {
       return mobile && isElementVisible(targets.mobileSearch)
         ? targets.mobileSearch
@@ -2358,30 +2366,35 @@ try {
     function schedulePosition() {
       cancelAnimationFrame(rafId);
       rafId = requestAnimationFrame(() => {
-        const step = STEPS[currentStep];
+        const steps = getSteps(shell);
+        const step = steps[currentStep];
         if (!step || step.kind !== "spotlight") return;
         currentTarget = resolveTarget(step.id, targets, shell);
         positionSpotlightAndCard(spotlight, card, currentTarget);
       });
     }
 
-    function buildMeta(idx) {
+    function buildMeta(idx, steps) {
       const meta = document.createElement("div");
       meta.className = "fc-ob-meta";
 
+      // Number only the post-welcome walkthrough steps so Welcome isn't "Step 1"
+      const numberedSteps = steps.filter((s) => s.kind !== "welcome");
+      const numberedIdx = numberedSteps.findIndex((s) => s.id === steps[idx].id);
+
       const badge = document.createElement("span");
       badge.className = "fc-ob-step-badge";
-      badge.textContent = `Step ${idx + 1} of ${STEPS.length}`;
+      badge.textContent = `Step ${numberedIdx + 1} of ${numberedSteps.length}`;
       meta.appendChild(badge);
 
       const dots = document.createElement("div");
       dots.className = "fc-ob-dots";
       dots.setAttribute("aria-hidden", "true");
-      STEPS.forEach((_, i) => {
+      numberedSteps.forEach((_, i) => {
         const d = document.createElement("span");
         d.className = "fc-ob-dot";
-        if (i === idx) d.classList.add("active");
-        else if (i < idx) d.classList.add("done");
+        if (i === numberedIdx) d.classList.add("active");
+        else if (i < numberedIdx) d.classList.add("done");
         dots.appendChild(d);
       });
       meta.appendChild(dots);
@@ -2405,7 +2418,9 @@ try {
     }
 
     function renderStep() {
-      const step = STEPS[currentStep];
+      const steps = getSteps(shell);
+      if (currentStep >= steps.length) currentStep = steps.length - 1;
+      const step = steps[currentStep];
       card.textContent = "";
       card.classList.toggle("fc-ob-modal", step.kind !== "spotlight");
 
@@ -2414,7 +2429,9 @@ try {
       card.setAttribute("aria-labelledby", titleId);
       card.setAttribute("aria-describedby", bodyId);
 
-      card.appendChild(buildMeta(currentStep));
+      if (step.kind !== "welcome") {
+        card.appendChild(buildMeta(currentStep, steps));
+      }
 
       const title = document.createElement("h2");
       title.id = titleId;
@@ -2424,7 +2441,19 @@ try {
 
       let nextBtn = null;
 
-      if (step.kind === "spotlight") {
+      if (step.kind === "welcome") {
+        spotlight.style.display = "none";
+        dimEl.style.display = "block";
+        card.style.left = "";
+        card.style.top = "";
+        card.style.transform = "";
+
+        const body = document.createElement("p");
+        body.id = bodyId;
+        body.className = "fc-ob-body";
+        body.textContent = step.body;
+        card.appendChild(body);
+      } else if (step.kind === "spotlight") {
         dimEl.style.display = "none";
         const body = document.createElement("p");
         body.id = bodyId;
@@ -2564,7 +2593,9 @@ try {
       nextBtn = document.createElement("button");
       nextBtn.type = "button";
       nextBtn.className = "fc-ob-btn fc-ob-btn-next";
-      if (step.kind === "privacy") {
+      if (step.kind === "welcome") {
+        nextBtn.textContent = "Get started";
+      } else if (step.kind === "privacy") {
         nextBtn.textContent = "Accept & Finish";
         nextBtn.disabled = !privacyScrolledToEnd;
       } else {
@@ -2578,13 +2609,18 @@ try {
           finishOnboarding();
           return;
         }
-        if (currentStep < STEPS.length - 1) {
+        const liveSteps = getSteps(shell);
+        if (currentStep < liveSteps.length - 1) {
           currentStep++;
           renderStep();
         }
       });
 
-      actions.appendChild(backBtn);
+      if (step.kind === "welcome") {
+        actions.style.justifyContent = "flex-end";
+      } else {
+        actions.appendChild(backBtn);
+      }
       actions.appendChild(nextBtn);
       card.appendChild(actions);
 
