@@ -1252,6 +1252,7 @@
   }
 
   function removeShell() {
+    globalThis.FURCOAT_ONBOARDING?.unmount?.();
     const existing = document.getElementById(HOST_ID);
     if (existing) existing.remove();
     delete root.dataset.btHomeShell;
@@ -1273,7 +1274,9 @@
     programSyncConsent: null,
     theme: "system",
     avatarId: null,
-    seasonalThemes: true
+    seasonalThemes: true,
+    onboardingCompleted: false,
+    onboardingVersion: ""
   };
   let storageLoaded = false;
 
@@ -1296,7 +1299,9 @@
           programSyncConsent: res.programSyncConsent ?? null,
           theme: res.theme || "system",
           avatarId: Number.isInteger(avatarId) ? avatarId : 0,
-          seasonalThemes: res.seasonalThemes !== false
+          seasonalThemes: res.seasonalThemes !== false,
+          onboardingCompleted: res.onboardingCompleted === true,
+          onboardingVersion: (res.onboardingVersion || "").trim()
         };
         if (document.getElementById(HOST_ID)) scheduleRender();
       })
@@ -1304,7 +1309,7 @@
 
     api.storage.onChanged.addListener((changes, areaName) => {
       if (areaName !== "local") return;
-      const keys = ["profileName", "profileEmail", "profileProgram", "profilePlan", "profileSyncConsent", "programSyncConsent", "theme", "avatarId", "seasonalThemes"];
+      const keys = ["profileName", "profileEmail", "profileProgram", "profilePlan", "profileSyncConsent", "programSyncConsent", "theme", "avatarId", "seasonalThemes", "onboardingCompleted", "onboardingVersion"];
       if (!keys.some((k) => changes[k])) return;
       keys.forEach((k) => {
         if (!changes[k]) return;
@@ -1747,6 +1752,13 @@
     addMenuItem(ICON_PATHS.notifications, `Seasonal themes: ${seasonalOn ? "ON" : "OFF"}`, () => {
       cachedProfile.seasonalThemes = !seasonalOn;
       api?.storage?.local?.set({ seasonalThemes: !seasonalOn }).catch(() => {});
+      scheduleRender();
+    });
+
+    addMenuItem(ICON_PATHS.help, "Replay walkthrough", () => {
+      cachedProfile.onboardingCompleted = false;
+      globalThis.FURCOAT_ONBOARDING?.reset?.();
+      api?.storage?.local?.set({ onboardingCompleted: false }).catch(() => {});
       scheduleRender();
     });
 
@@ -2356,57 +2368,33 @@
     footer.appendChild(restoreBtn);
     shell.appendChild(footer);
 
-    // First-launch opt-in modal (only shown once when profileSyncConsent is null)
-    if (storageLoaded && cachedProfile.profileSyncConsent === null) {
-      const backdrop = document.createElement("div");
-      backdrop.className = "consent-backdrop";
-      const card = document.createElement("div");
-      card.className = "consent-card";
-      card.setAttribute("role", "dialog");
-      card.setAttribute("aria-modal", "true");
-      card.innerHTML = `
-        <h2 class="consent-title">Personalize Bear Tracks Home?</h2>
-        <p class="consent-body">
-          Optionally show your name and @ualberta.ca email on the Home screen.
-          Furcoat never makes background requests or sends data anywhere — it only reads them locally when you visit your Profile page.
-        </p>
-      `;
-      const btnRow = document.createElement("div");
-      btnRow.className = "consent-actions";
-
-      const noBtn = document.createElement("button");
-      noBtn.type = "button";
-      noBtn.className = "btn-text";
-      noBtn.textContent = "No thanks";
-      noBtn.addEventListener("click", () => {
-        backdrop.remove();
-        api?.storage?.local?.set({
-          profileSyncConsent: "decline",
-          profileName: "",
-          profileEmail: ""
-        });
-      });
-
-      const yesBtn = document.createElement("button");
-      yesBtn.type = "button";
-      yesBtn.className = "btn-primary";
-      yesBtn.textContent = "Enable & open Profile";
-      yesBtn.addEventListener("click", () => {
-        backdrop.remove();
-        api?.storage?.local?.set({ profileSyncConsent: "allow" });
-        if (profileTile) activateTile(profileTile, "Profile");
-      });
-
-      btnRow.appendChild(noBtn);
-      btnRow.appendChild(yesBtn);
-      card.appendChild(btnRow);
-      backdrop.appendChild(card);
-      shell.appendChild(backdrop);
-    }
-
     shadow.appendChild(shell);
     if (seasonalLayerEl) shadow.appendChild(seasonalLayerEl);
     if (seasonalMsgEl) shadow.appendChild(seasonalMsgEl);
+
+    // Non-skippable home-screen onboarding walkthrough (only shown until accepted).
+    // Profile personalization stays hidden from auto-popup and remains accessible in Furcoat Tasks (?).
+    if (storageLoaded && cachedProfile.onboardingCompleted !== true) {
+      globalThis.FURCOAT_ONBOARDING?.mount?.({
+        shadow,
+        shell,
+        api,
+        targets: {
+          sidebar: rail,
+          mobileHome: mobHome,
+          search: searchAnchor,
+          mobileSearch: mobSearchBtn,
+          tasks: helpBtn,
+          apps: appsBtn,
+          profile: acctBtn
+        },
+        onComplete: () => {
+          cachedProfile.onboardingCompleted = true;
+          cachedProfile.onboardingVersion = "0.1.1.2";
+          scheduleRender();
+        }
+      });
+    }
   }
 
   let debounceTimer = null;
