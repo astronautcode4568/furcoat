@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Furcoat
 // @namespace    https://github.com/astronautcode4568/furcoat
-// @version      0.1.1-s2
+// @version      0.1.1-s3
 // @description  Clean, read-only Material 3 visual modernization for U of A Bear Tracks.
 // @match        https://beartracks.ualberta.ca/*
 // @match        https://*.beartracks.ualberta.ca/*
@@ -14,7 +14,7 @@
 // ==/UserScript==
 
 /*
- * Furcoat v0.1.1-s2 (Safari Userscript — iOS / iPadOS / macOS)
+ * Furcoat v0.1.1-s3 (Safari Userscript — iOS / iPadOS / macOS)
  * Generated from src/ by scripts/build-userscript.mjs — do not edit directly.
  * Excludes src/landing.js for iOS WebKit stability; 100% client-side, zero telemetry.
  */
@@ -27,7 +27,7 @@
   // Never injects Bear Tracks CSS, storage shim, or UI on GitHub Pages.
   if (location.hostname === "astronautcode4568.github.io") {
     globalThis.__FURCOAT_SKIP_MODULES__ = true;
-    const VERSION = "0.1.1-s2";
+    const VERSION = "0.1.1-s3";
     const markInstalled = () => {
       document.documentElement?.setAttribute("data-furcoat-userscript", VERSION);
       window.dispatchEvent(new CustomEvent("furcoat-userscript-ready", { detail: { version: VERSION } }));
@@ -40,6 +40,7 @@
   }
 
   globalThis.__FURCOAT_USERSCRIPT__ = true;
+  globalThis.__FURCOAT_USERSCRIPT_VERSION__ = "0.1.1-s3";
   globalThis.__FURCOAT_IS_PEOPLESOFT__ = /\/(psc|psp)\//i.test(location.pathname || "");
 
   // Lightweight browser.storage.local shim backed by localStorage (origin-scoped)
@@ -219,6 +220,79 @@ try {
     theme: "system", // "system" | "light" | "dark"
     profileSyncConsent: null, // null (unasked) | "allow" | "decline"
     programSyncConsent: null // null (unasked) | "allow" | "decline"
+  };
+
+  const VERSION_JSON_URL = "https://astronautcode4568.github.io/furcoat/downloads/version.json";
+  const UPDATE_GUIDE_URL = "https://astronautcode4568.github.io/furcoat/update.html";
+  const PRIVACY_URL = "https://astronautcode4568.github.io/furcoat/privacy.html";
+  const UPDATE_TTL_MS = 6 * 60 * 60 * 1000; // 6 hours
+
+  function getCurrentVersion() {
+    if (globalThis.__FURCOAT_USERSCRIPT_VERSION__) return String(globalThis.__FURCOAT_USERSCRIPT_VERSION__);
+    try {
+      const mv = api?.runtime?.getManifest?.().version;
+      if (mv) return String(mv);
+    } catch {}
+    return "0.1.1";
+  }
+
+  function parseVersionTuple(ver) {
+    const m = String(ver || "").trim().replace(/^v/i, "").match(/^(\d+)\.(\d+)\.(\d+)(?:-s(\d*))?$/i);
+    if (!m) return [0, 0, 0, 0];
+    const sPart = m[4] === undefined ? 0 : m[4] === "" ? 1 : parseInt(m[4], 10);
+    return [parseInt(m[1], 10), parseInt(m[2], 10), parseInt(m[3], 10), sPart];
+  }
+
+  function isNewerVersion(latest, current) {
+    const a = parseVersionTuple(latest);
+    const b = parseVersionTuple(current);
+    for (let i = 0; i < 4; i++) {
+      if (a[i] > b[i]) return true;
+      if (a[i] < b[i]) return false;
+    }
+    return false;
+  }
+
+  let latestUpdateInfo = { current: getCurrentVersion(), latest: getCurrentVersion(), available: false, checkedAt: 0 };
+
+  async function checkForUpdate(force = false) {
+    const current = getCurrentVersion();
+    const channel = globalThis.__FURCOAT_USERSCRIPT__ ? "safari" : "extension";
+    try {
+      if (!force && api?.storage?.local) {
+        const cached = await api.storage.local.get({ updateInfo: null });
+        const info = cached?.updateInfo;
+        if (info && info.current === current && Date.now() - (info.checkedAt || 0) < UPDATE_TTL_MS) {
+          latestUpdateInfo = info;
+          return info;
+        }
+      }
+      if (typeof fetch !== "function") return latestUpdateInfo;
+      const res = await fetch(`${VERSION_JSON_URL}?t=${Math.floor(Date.now() / 300000)}`, { cache: "no-store" });
+      if (!res.ok) return latestUpdateInfo;
+      const data = await res.json();
+      const latest = String((channel === "safari" ? data?.safari : data?.extension) || current);
+      const info = {
+        current,
+        latest,
+        available: isNewerVersion(latest, current),
+        checkedAt: Date.now()
+      };
+      latestUpdateInfo = info;
+      api?.storage?.local?.set({ updateInfo: info }).catch(() => {});
+      return info;
+    } catch {
+      return latestUpdateInfo;
+    }
+  }
+
+  globalThis.FURCOAT_META = {
+    get version() { return getCurrentVersion(); },
+    updateGuideUrl: UPDATE_GUIDE_URL,
+    privacyUrl: PRIVACY_URL,
+    isNewerVersion,
+    checkForUpdate,
+    getUpdateInfo: () => latestUpdateInfo
   };
 
   let profileConsent = null;
@@ -511,7 +585,7 @@ try {
     t.textContent = "Furcoat";
     const sub = document.createElement("div");
     sub.className = "sub";
-    sub.textContent = "In-page controls (iOS)";
+    sub.textContent = `v${getCurrentVersion()} · Safari`;
     info.appendChild(t);
     info.appendChild(sub);
 
@@ -562,6 +636,18 @@ try {
       api?.storage?.local?.set({ enabled: false }).catch(() => {});
     });
     panel.appendChild(stockBtn);
+
+    if (latestUpdateInfo?.available) {
+      const updLink = document.createElement("a");
+      updLink.href = UPDATE_GUIDE_URL;
+      updLink.target = "_blank";
+      updLink.rel = "noopener noreferrer";
+      updLink.className = "toggle-btn";
+      updLink.style.textAlign = "center";
+      updLink.style.textDecoration = "none";
+      updLink.textContent = `Update to v${latestUpdateInfo.latest} →`;
+      panel.appendChild(updLink);
+    }
 
     const pill = document.createElement("button");
     pill.type = "button";
@@ -718,11 +804,17 @@ try {
     attributeFilter: ["data-bt-modern", "data-bt-theme"]
   });
 
-  // Sync with saved preferences.
+  // Sync with saved preferences + read-only version check (top frame only, cached 6h).
   if (api?.storage?.local) {
     api.storage.local.get(DEFAULTS).then((stored) => {
       applyState({ ...DEFAULTS, ...stored });
     }).catch(() => {});
+
+    if (window === window.top) {
+      checkForUpdate(false).then((info) => {
+        if (info?.available) syncUserscriptToggle();
+      }).catch(() => {});
+    }
 
     // Live-toggle across all frames without reloading.
     api.storage.onChanged.addListener((changes, areaName) => {
@@ -2772,6 +2864,18 @@ try {
       acctGroup.appendChild(btn);
     }
 
+    const meta = globalThis.FURCOAT_META;
+    const currentVer = meta?.version || "0.1.1";
+    const updateInfo = meta?.getUpdateInfo?.();
+    const privacyUrl = meta?.privacyUrl || "https://astronautcode4568.github.io/furcoat/privacy.html";
+    const updateUrl = meta?.updateGuideUrl || "https://astronautcode4568.github.io/furcoat/update.html";
+
+    if (updateInfo?.available) {
+      addMenuItem(ICON_PATHS.notifications, `Furcoat Task: Update to v${updateInfo.latest}`, () => {
+        window.open(updateUrl, "_blank", "noopener,noreferrer");
+      });
+    }
+
     addMenuItem(ICON_PATHS.restore, "Shuffle avatar", () => {
       if (!globalThis.FURCOAT_AVATARS) return;
       const nextId = globalThis.FURCOAT_AVATARS.randomId(cachedProfile.avatarId ?? 0);
@@ -2819,12 +2923,12 @@ try {
     const acctFoot = document.createElement("div");
     acctFoot.className = "acct-foot";
     acctFoot.innerHTML = `
-      <span class="acct-local">Furcoat runs 100% locally. No data leaves your browser.</span>
+      <span class="acct-local">Furcoat v${currentVer} · 100% local (only checks version.json).</span>
       <div class="acct-links">
-        <a class="acct-link" href="#furcoat-privacy-policy" title="Privacy Policy (coming soon)">Privacy Policy</a>
+        <a class="acct-link" href="${privacyUrl}" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
+        <a class="acct-link" href="${updateUrl}" target="_blank" rel="noopener noreferrer">How to Update</a>
       </div>
     `;
-    acctFoot.querySelector(".acct-link").addEventListener("click", (e) => e.preventDefault());
     acctMenu.appendChild(acctFoot);
 
     acctBtn.addEventListener("click", (e) => {
@@ -5259,6 +5363,18 @@ try {
       acctGroup.appendChild(btn);
     }
 
+    const meta = globalThis.FURCOAT_META;
+    const currentVer = meta?.version || "0.1.1";
+    const updateInfo = meta?.getUpdateInfo?.();
+    const privacyUrl = meta?.privacyUrl || "https://astronautcode4568.github.io/furcoat/privacy.html";
+    const updateUrl = meta?.updateGuideUrl || "https://astronautcode4568.github.io/furcoat/update.html";
+
+    if (updateInfo?.available) {
+      addMenuItem(ICONS.help, `Furcoat Task: Update to v${updateInfo.latest}`, () => {
+        window.open(updateUrl, "_blank", "noopener,noreferrer");
+      });
+    }
+
     addMenuItem(ICONS.home, "Bear Tracks Home", () => {
       showNavLoading();
       navigateHome();
@@ -5295,12 +5411,12 @@ try {
     const acctFoot = document.createElement("div");
     acctFoot.className = "acct-foot";
     acctFoot.innerHTML = `
-      <span class="acct-local">Furcoat runs 100% locally. No data leaves your browser.</span>
+      <span class="acct-local">Furcoat v${currentVer} · 100% local (only checks version.json).</span>
       <div class="acct-links">
-        <a class="acct-link" href="#furcoat-privacy-policy" title="Privacy Policy (coming soon)">Privacy Policy</a>
+        <a class="acct-link" href="${privacyUrl}" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
+        <a class="acct-link" href="${updateUrl}" target="_blank" rel="noopener noreferrer">How to Update</a>
       </div>
     `;
-    acctFoot.querySelector(".acct-link").addEventListener("click", (e) => e.preventDefault());
     acctMenu.appendChild(acctFoot);
 
     acctBtn.addEventListener("click", (e) => {
@@ -5718,8 +5834,9 @@ try {
     const { gridTable, detailTables } = findScheduleElements();
     if (!gridTable) return "";
     const gridLen = (gridTable.innerText || "").length;
+    const classCellCount = gridTable.querySelectorAll("td.ZSSCLSSCHEDSTDCLS, td.zssclsschedstdcls").length;
     const detLen = detailTables.reduce((acc, t) => acc + (t.innerText || "").length, 0);
-    return `${location.pathname}|${gridLen}|${detailTables.length}|${detLen}`;
+    return `${location.pathname}|${gridLen}|${classCellCount}|${detailTables.length}|${detLen}`;
   }
 
   function cacheScheduleUrlIfValid() {
@@ -5872,6 +5989,101 @@ try {
         color: colorByCode.get(courseCode),
         components
       });
+    }
+
+    // Direct #zssclasssched fallback parser: when PeopleSoft renders the weekly grid
+    // (Manage Classes or My Schedule & Exams) without matching detail tables yet,
+    // parse td.ZSSCLSSCHEDSTDCLS cells directly so the modern calendar & .ics ALWAYS render.
+    if (!courses.length && gridTable) {
+      const GRID_DAY_MAP = {
+        2: DAY_MAP.M,
+        3: DAY_MAP.T,
+        4: DAY_MAP.W,
+        5: DAY_MAP.R,
+        6: DAY_MAP.F,
+        7: DAY_MAP.S,
+        8: DAY_MAP.U
+      };
+      const cells = Array.from(gridTable.querySelectorAll("td.ZSSCLSSCHEDSTDCLS, td.zssclsschedstdcls"));
+      const courseMap = new Map();
+
+      for (const cell of cells) {
+        const idMatch = (cell.id || "").match(/^zssclsgc(\d)(\d{2})(\d{2})[ab]?$/i);
+        if (!idMatch) continue;
+        const dayObj = GRID_DAY_MAP[parseInt(idMatch[1], 10)];
+        if (!dayObj) continue;
+
+        const startMins = parseInt(idMatch[2], 10) * 60 + parseInt(idMatch[3], 10);
+        const span = Math.max(1, parseInt(cell.getAttribute("rowspan") || String(cell.rowSpan || 4), 10));
+        const endMins = startMins + span * 15;
+
+        const rawLines = (cell.innerText || cell.textContent || "")
+          .split(/\r?\n/)
+          .map((l) => l.trim().replace(/\s+/g, " "))
+          .filter(Boolean);
+        if (!rawLines.length) continue;
+
+        const code = rawLines[0];
+        const secLine = rawLines[1] || "";
+        const locLine = rawLines.slice(2).join(" · ");
+        const nbrMatch = secLine.match(/\((\d+)\)/);
+        const classNbr = nbrMatch ? nbrMatch[1] : "";
+        const section = secLine.replace(/\(\d+\)/, "").trim() || "Class";
+
+        if (!courseMap.has(code)) {
+          if (!colorByCode.has(code)) {
+            colorByCode.set(code, COURSE_COLORS[colorIdx % COURSE_COLORS.length]);
+            colorIdx++;
+          }
+          courseMap.set(code, {
+            code,
+            title: code,
+            status: "Enrolled",
+            color: colorByCode.get(code),
+            compMap: new Map()
+          });
+        }
+
+        const cEntry = courseMap.get(code);
+        const compKey = `${section}|${classNbr}|${startMins}|${endMins}|${locLine}`;
+        if (!cEntry.compMap.has(compKey)) {
+          cEntry.compMap.set(compKey, {
+            classNbr,
+            section,
+            daysRaw: dayObj.short,
+            days: [dayObj],
+            timeRaw: `${formatMins(startMins)} - ${formatMins(endMins)}`,
+            startMins,
+            endMins,
+            location: locLine,
+            instructor: "",
+            startDateRaw: "",
+            endDateRaw: "",
+            startDate: null,
+            endDate: null
+          });
+        } else {
+          const existingComp = cEntry.compMap.get(compKey);
+          if (!existingComp.days.some((d) => d.idx === dayObj.idx)) {
+            existingComp.days.push(dayObj);
+            existingComp.days.sort((a, b) => a.idx - b.idx);
+            existingComp.daysRaw = existingComp.days.map((d) => d.short).join(" ");
+          }
+        }
+      }
+
+      for (const entry of courseMap.values()) {
+        const components = Array.from(entry.compMap.values());
+        if (components.length) {
+          courses.push({
+            code: entry.code,
+            title: entry.title,
+            status: entry.status,
+            color: entry.color,
+            components
+          });
+        }
+      }
     }
 
     return { term: termLabel, courses };

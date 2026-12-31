@@ -51,7 +51,7 @@
         <thead><tr><th>Rule</th><th>Guarantee</th></tr></thead>
         <tbody>
           <tr><td><strong>100% client-side</strong></td><td>Zero backend servers, zero analytics, zero telemetry, zero remote scripts or fonts.</td></tr>
-          <tr><td><strong>Zero network requests</strong></td><td>No <code>fetch()</code>, no <code>XMLHttpRequest</code>, no background scraping or polling.</td></tr>
+          <tr><td><strong>Version check only</strong></td><td>Zero background scraping, analytics, or user data uploads. The only external request is a single anonymous, read-only check to <code>astronautcode4568.github.io/furcoat/downloads/version.json</code> (cached for 6 hours) to notify you when a newer version is available.</td></tr>
           <tr><td><strong>Minimal permissions</strong></td><td>Requests only <code>storage</code> and <code>https://*.beartracks.ualberta.ca/*</code>.</td></tr>
           <tr><td><strong>Auth &amp; forms untouched</strong></td><td>Never modifies CCID SSO, MFA, cookies, reCAPTCHA, or hidden PeopleSoft fields (<code>ICAction</code>, <code>ICSID</code>, <code>ICStateNum</code>).</td></tr>
           <tr><td><strong>Read-only DOM styling</strong></td><td>Never wraps, detaches, or alters form controls. All CSS is scoped under <code>:root[data-bt-modern="on"]</code>.</td></tr>
@@ -63,7 +63,7 @@
       <div class="faq-list">
         <details class="faq-item">
           <summary>Does Furcoat send my Bear Tracks data anywhere?</summary>
-          <div class="faq-answer">No. There is no server, no analytics, and no external network code anywhere in the extension.</div>
+          <div class="faq-answer">No. Zero Bear Tracks data, CCID info, grades, or identifiers ever leave your browser. The only network request Furcoat makes is an anonymous, read-only check of <code>version.json</code> on GitHub Pages (cached every 6 hours) so it can let you know when an update is available.</div>
         </details>
         <details class="faq-item">
           <summary>Can Furcoat accidentally enroll me in or drop a class?</summary>

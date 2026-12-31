@@ -10,8 +10,8 @@ const OUT_DIR = path.join(ROOT, "docs", "downloads");
 const OUT_FILE = path.join(OUT_DIR, "furcoat.user.js");
 
 // Safari Userscript version — MUST stay synced with manifest.json base version and
-// bump -s<n> on EVERY edit, no matter how big or small: 0.1.1-s2 -> 0.1.1-s3 ...
-const USERSCRIPT_VERSION = "0.1.1-s2";
+// bump -s<n> on EVERY edit, no matter how big or small: 0.1.1-s3 -> 0.1.1-s4 ...
+const USERSCRIPT_VERSION = "0.1.1-s3";
 
 // Exclude src/landing.js on Safari mobile/userscript: its full-viewport fixed Shadow DOM
 // (backdrop-filter + animated 42px drop-shadow + 10 animated SVG avatars) triggers iOS
@@ -87,6 +87,7 @@ const shim = `(() => {
   }
 
   globalThis.__FURCOAT_USERSCRIPT__ = true;
+  globalThis.__FURCOAT_USERSCRIPT_VERSION__ = ${JSON.stringify(USERSCRIPT_VERSION)};
   globalThis.__FURCOAT_IS_PEOPLESOFT__ = /\\/(psc|psp)\\//i.test(location.pathname || "");
 
   // Lightweight browser.storage.local shim backed by localStorage (origin-scoped)
@@ -264,6 +265,18 @@ const output = `${header}\n${shim}\n${body}`;
 
 fs.mkdirSync(OUT_DIR, { recursive: true });
 fs.writeFileSync(OUT_FILE, output, "utf8");
+
+// Emit read-only version.json used by MV3 extension & Safari userscript update checks
+const versionJson = {
+  extension: manifest.version,
+  safari: USERSCRIPT_VERSION,
+  updateUrl: "https://astronautcode4568.github.io/furcoat/update.html"
+};
+fs.writeFileSync(
+  path.join(OUT_DIR, "version.json"),
+  JSON.stringify(versionJson, null, 2) + "\n",
+  "utf8"
+);
 
 const sizeKb = (Buffer.byteLength(output, "utf8") / 1024).toFixed(1);
 console.log(

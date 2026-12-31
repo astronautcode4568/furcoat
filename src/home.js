@@ -1705,6 +1705,18 @@
       acctGroup.appendChild(btn);
     }
 
+    const meta = globalThis.FURCOAT_META;
+    const currentVer = meta?.version || "0.1.1";
+    const updateInfo = meta?.getUpdateInfo?.();
+    const privacyUrl = meta?.privacyUrl || "https://astronautcode4568.github.io/furcoat/privacy.html";
+    const updateUrl = meta?.updateGuideUrl || "https://astronautcode4568.github.io/furcoat/update.html";
+
+    if (updateInfo?.available) {
+      addMenuItem(ICON_PATHS.notifications, `Furcoat Task: Update to v${updateInfo.latest}`, () => {
+        window.open(updateUrl, "_blank", "noopener,noreferrer");
+      });
+    }
+
     addMenuItem(ICON_PATHS.restore, "Shuffle avatar", () => {
       if (!globalThis.FURCOAT_AVATARS) return;
       const nextId = globalThis.FURCOAT_AVATARS.randomId(cachedProfile.avatarId ?? 0);
@@ -1752,12 +1764,12 @@
     const acctFoot = document.createElement("div");
     acctFoot.className = "acct-foot";
     acctFoot.innerHTML = `
-      <span class="acct-local">Furcoat runs 100% locally. No data leaves your browser.</span>
+      <span class="acct-local">Furcoat v${currentVer} · 100% local (only checks version.json).</span>
       <div class="acct-links">
-        <a class="acct-link" href="#furcoat-privacy-policy" title="Privacy Policy (coming soon)">Privacy Policy</a>
+        <a class="acct-link" href="${privacyUrl}" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
+        <a class="acct-link" href="${updateUrl}" target="_blank" rel="noopener noreferrer">How to Update</a>
       </div>
     `;
-    acctFoot.querySelector(".acct-link").addEventListener("click", (e) => e.preventDefault());
     acctMenu.appendChild(acctFoot);
 
     acctBtn.addEventListener("click", (e) => {

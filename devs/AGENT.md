@@ -11,7 +11,7 @@ Cross-browser Manifest V3 extension (Chrome + Firefox / Zen Browser) that visual
 - No server, telemetry, analytics, or remote assets.
 
 ## Hard Safety Rules (Never Violate)
-1. **100% client-side, read-only DOM enhancement.** Zero external network calls, zero `fetch()`/`XHR`, zero remote scripts/CSS.
+1. **100% client-side, read-only DOM enhancement.** Zero analytics, zero telemetry, zero remote scripts/CSS, and zero user-data uploads. The **only** permitted network request inside the extension is the anonymous, read-only version check against `https://astronautcode4568.github.io/furcoat/downloads/version.json` (cached 6 hours) to surface update notifications.
 2. **Minimal permissions:** `storage` + `https://*.beartracks.ualberta.ca/*` only.
 3. **Never touch auth, forms, or postbacks.** Do not alter CCID SSO, MFA pages, cookies, tokens, or hidden PeopleSoft fields (`ICAction`, `ICSID`, `ICStateNum`).
 4. **Never mutate form structure.** Do not reorder, wrap, detach, or replace `<input>`, `<select>`, `<form>`, or PeopleSoft buttons—style via scoped CSS only.

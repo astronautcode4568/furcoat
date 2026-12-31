@@ -142,8 +142,9 @@
     const { gridTable, detailTables } = findScheduleElements();
     if (!gridTable) return "";
     const gridLen = (gridTable.innerText || "").length;
+    const classCellCount = gridTable.querySelectorAll("td.ZSSCLSSCHEDSTDCLS, td.zssclsschedstdcls").length;
     const detLen = detailTables.reduce((acc, t) => acc + (t.innerText || "").length, 0);
-    return `${location.pathname}|${gridLen}|${detailTables.length}|${detLen}`;
+    return `${location.pathname}|${gridLen}|${classCellCount}|${detailTables.length}|${detLen}`;
   }
 
   function cacheScheduleUrlIfValid() {
@@ -296,6 +297,101 @@
         color: colorByCode.get(courseCode),
         components
       });
+    }
+
+    // Direct #zssclasssched fallback parser: when PeopleSoft renders the weekly grid
+    // (Manage Classes or My Schedule & Exams) without matching detail tables yet,
+    // parse td.ZSSCLSSCHEDSTDCLS cells directly so the modern calendar & .ics ALWAYS render.
+    if (!courses.length && gridTable) {
+      const GRID_DAY_MAP = {
+        2: DAY_MAP.M,
+        3: DAY_MAP.T,
+        4: DAY_MAP.W,
+        5: DAY_MAP.R,
+        6: DAY_MAP.F,
+        7: DAY_MAP.S,
+        8: DAY_MAP.U
+      };
+      const cells = Array.from(gridTable.querySelectorAll("td.ZSSCLSSCHEDSTDCLS, td.zssclsschedstdcls"));
+      const courseMap = new Map();
+
+      for (const cell of cells) {
+        const idMatch = (cell.id || "").match(/^zssclsgc(\d)(\d{2})(\d{2})[ab]?$/i);
+        if (!idMatch) continue;
+        const dayObj = GRID_DAY_MAP[parseInt(idMatch[1], 10)];
+        if (!dayObj) continue;
+
+        const startMins = parseInt(idMatch[2], 10) * 60 + parseInt(idMatch[3], 10);
+        const span = Math.max(1, parseInt(cell.getAttribute("rowspan") || String(cell.rowSpan || 4), 10));
+        const endMins = startMins + span * 15;
+
+        const rawLines = (cell.innerText || cell.textContent || "")
+          .split(/\r?\n/)
+          .map((l) => l.trim().replace(/\s+/g, " "))
+          .filter(Boolean);
+        if (!rawLines.length) continue;
+
+        const code = rawLines[0];
+        const secLine = rawLines[1] || "";
+        const locLine = rawLines.slice(2).join(" · ");
+        const nbrMatch = secLine.match(/\((\d+)\)/);
+        const classNbr = nbrMatch ? nbrMatch[1] : "";
+        const section = secLine.replace(/\(\d+\)/, "").trim() || "Class";
+
+        if (!courseMap.has(code)) {
+          if (!colorByCode.has(code)) {
+            colorByCode.set(code, COURSE_COLORS[colorIdx % COURSE_COLORS.length]);
+            colorIdx++;
+          }
+          courseMap.set(code, {
+            code,
+            title: code,
+            status: "Enrolled",
+            color: colorByCode.get(code),
+            compMap: new Map()
+          });
+        }
+
+        const cEntry = courseMap.get(code);
+        const compKey = `${section}|${classNbr}|${startMins}|${endMins}|${locLine}`;
+        if (!cEntry.compMap.has(compKey)) {
+          cEntry.compMap.set(compKey, {
+            classNbr,
+            section,
+            daysRaw: dayObj.short,
+            days: [dayObj],
+            timeRaw: `${formatMins(startMins)} - ${formatMins(endMins)}`,
+            startMins,
+            endMins,
+            location: locLine,
+            instructor: "",
+            startDateRaw: "",
+            endDateRaw: "",
+            startDate: null,
+            endDate: null
+          });
+        } else {
+          const existingComp = cEntry.compMap.get(compKey);
+          if (!existingComp.days.some((d) => d.idx === dayObj.idx)) {
+            existingComp.days.push(dayObj);
+            existingComp.days.sort((a, b) => a.idx - b.idx);
+            existingComp.daysRaw = existingComp.days.map((d) => d.short).join(" ");
+          }
+        }
+      }
+
+      for (const entry of courseMap.values()) {
+        const components = Array.from(entry.compMap.values());
+        if (components.length) {
+          courses.push({
+            code: entry.code,
+            title: entry.title,
+            status: entry.status,
+            color: entry.color,
+            components
+          });
+        }
+      }
     }
 
     return { term: termLabel, courses };

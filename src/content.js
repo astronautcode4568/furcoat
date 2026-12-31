@@ -12,6 +12,79 @@
     programSyncConsent: null // null (unasked) | "allow" | "decline"
   };
 
+  const VERSION_JSON_URL = "https://astronautcode4568.github.io/furcoat/downloads/version.json";
+  const UPDATE_GUIDE_URL = "https://astronautcode4568.github.io/furcoat/update.html";
+  const PRIVACY_URL = "https://astronautcode4568.github.io/furcoat/privacy.html";
+  const UPDATE_TTL_MS = 6 * 60 * 60 * 1000; // 6 hours
+
+  function getCurrentVersion() {
+    if (globalThis.__FURCOAT_USERSCRIPT_VERSION__) return String(globalThis.__FURCOAT_USERSCRIPT_VERSION__);
+    try {
+      const mv = api?.runtime?.getManifest?.().version;
+      if (mv) return String(mv);
+    } catch {}
+    return "0.1.1";
+  }
+
+  function parseVersionTuple(ver) {
+    const m = String(ver || "").trim().replace(/^v/i, "").match(/^(\d+)\.(\d+)\.(\d+)(?:-s(\d*))?$/i);
+    if (!m) return [0, 0, 0, 0];
+    const sPart = m[4] === undefined ? 0 : m[4] === "" ? 1 : parseInt(m[4], 10);
+    return [parseInt(m[1], 10), parseInt(m[2], 10), parseInt(m[3], 10), sPart];
+  }
+
+  function isNewerVersion(latest, current) {
+    const a = parseVersionTuple(latest);
+    const b = parseVersionTuple(current);
+    for (let i = 0; i < 4; i++) {
+      if (a[i] > b[i]) return true;
+      if (a[i] < b[i]) return false;
+    }
+    return false;
+  }
+
+  let latestUpdateInfo = { current: getCurrentVersion(), latest: getCurrentVersion(), available: false, checkedAt: 0 };
+
+  async function checkForUpdate(force = false) {
+    const current = getCurrentVersion();
+    const channel = globalThis.__FURCOAT_USERSCRIPT__ ? "safari" : "extension";
+    try {
+      if (!force && api?.storage?.local) {
+        const cached = await api.storage.local.get({ updateInfo: null });
+        const info = cached?.updateInfo;
+        if (info && info.current === current && Date.now() - (info.checkedAt || 0) < UPDATE_TTL_MS) {
+          latestUpdateInfo = info;
+          return info;
+        }
+      }
+      if (typeof fetch !== "function") return latestUpdateInfo;
+      const res = await fetch(`${VERSION_JSON_URL}?t=${Math.floor(Date.now() / 300000)}`, { cache: "no-store" });
+      if (!res.ok) return latestUpdateInfo;
+      const data = await res.json();
+      const latest = String((channel === "safari" ? data?.safari : data?.extension) || current);
+      const info = {
+        current,
+        latest,
+        available: isNewerVersion(latest, current),
+        checkedAt: Date.now()
+      };
+      latestUpdateInfo = info;
+      api?.storage?.local?.set({ updateInfo: info }).catch(() => {});
+      return info;
+    } catch {
+      return latestUpdateInfo;
+    }
+  }
+
+  globalThis.FURCOAT_META = {
+    get version() { return getCurrentVersion(); },
+    updateGuideUrl: UPDATE_GUIDE_URL,
+    privacyUrl: PRIVACY_URL,
+    isNewerVersion,
+    checkForUpdate,
+    getUpdateInfo: () => latestUpdateInfo
+  };
+
   let profileConsent = null;
   let programConsent = null;
 
@@ -302,7 +375,7 @@
     t.textContent = "Furcoat";
     const sub = document.createElement("div");
     sub.className = "sub";
-    sub.textContent = "In-page controls (iOS)";
+    sub.textContent = `v${getCurrentVersion()} · Safari`;
     info.appendChild(t);
     info.appendChild(sub);
 
@@ -353,6 +426,18 @@
       api?.storage?.local?.set({ enabled: false }).catch(() => {});
     });
     panel.appendChild(stockBtn);
+
+    if (latestUpdateInfo?.available) {
+      const updLink = document.createElement("a");
+      updLink.href = UPDATE_GUIDE_URL;
+      updLink.target = "_blank";
+      updLink.rel = "noopener noreferrer";
+      updLink.className = "toggle-btn";
+      updLink.style.textAlign = "center";
+      updLink.style.textDecoration = "none";
+      updLink.textContent = `Update to v${latestUpdateInfo.latest} →`;
+      panel.appendChild(updLink);
+    }
 
     const pill = document.createElement("button");
     pill.type = "button";
@@ -509,11 +594,17 @@
     attributeFilter: ["data-bt-modern", "data-bt-theme"]
   });
 
-  // Sync with saved preferences.
+  // Sync with saved preferences + read-only version check (top frame only, cached 6h).
   if (api?.storage?.local) {
     api.storage.local.get(DEFAULTS).then((stored) => {
       applyState({ ...DEFAULTS, ...stored });
     }).catch(() => {});
+
+    if (window === window.top) {
+      checkForUpdate(false).then((info) => {
+        if (info?.available) syncUserscriptToggle();
+      }).catch(() => {});
+    }
 
     // Live-toggle across all frames without reloading.
     api.storage.onChanged.addListener((changes, areaName) => {

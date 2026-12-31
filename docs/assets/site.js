@@ -330,13 +330,14 @@
     }
   }
 
-  // Fetch live open issues from GitHub's public REST API for the homepage Status Hero
+  // Fetch live open & platform issues from GitHub's public REST API for the homepage Status Hero
   function initGitHubIssues() {
     const container = document.querySelector("[data-gh-issues]");
-    if (!container || typeof fetch !== "function") return;
+    const platformCards = Array.from(document.querySelectorAll("[data-platform-issue]"));
+    if ((!container && !platformCards.length) || typeof fetch !== "function") return;
 
     const apiUrl =
-      "https://api.github.com/repos/astronautcode4568/furcoat/issues?state=open&per_page=8";
+      "https://api.github.com/repos/astronautcode4568/furcoat/issues?state=all&per_page=30";
 
     fetch(apiUrl, { headers: { Accept: "application/vnd.github+json" } })
       .then((res) => {
@@ -344,12 +345,28 @@
         return res.json();
       })
       .then((items) => {
-        const issues = Array.isArray(items)
+        const allIssues = Array.isArray(items)
           ? items.filter((item) => item && !item.pull_request)
           : [];
+        const byNum = new Map(allIssues.map((i) => [Number(i.number), i]));
+
+        // Update each per-platform status card badge directly from its linked GitHub issue state
+        platformCards.forEach((card) => {
+          const num = Number(card.getAttribute("data-platform-issue"));
+          const issue = byNum.get(num);
+          const badge = card.querySelector("[data-issue-badge]");
+          if (!issue || !badge) return;
+          const isClosed = issue.state === "closed";
+          badge.classList.toggle("ok", isClosed);
+          badge.classList.toggle("testing", !isClosed);
+          badge.innerHTML = `<span class="status-dot"></span>${isClosed ? "Verified" : "Open"} (#${num})`;
+        });
+
+        if (!container) return;
+        const openIssues = allIssues.filter((i) => i.state === "open").slice(0, 12);
         container.textContent = "";
 
-        if (!issues.length) {
+        if (!openIssues.length) {
           const p = document.createElement("p");
           p.className = "gh-issues-empty";
           p.textContent = "All clear — no open issues right now! Found a bug on your device? Report it below.";
@@ -357,7 +374,7 @@
           return;
         }
 
-        issues.forEach((issue) => {
+        openIssues.forEach((issue) => {
           const row = document.createElement("a");
           row.className = "gh-issue-row";
           row.href = issue.html_url || "https://github.com/astronautcode4568/furcoat/issues";
