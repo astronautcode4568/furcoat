@@ -33,7 +33,7 @@ const header = `// ==UserScript==
 // @match        https://*.beartracks.ualberta.ca/*
 // @match        https://astronautcode4568.github.io/furcoat/*
 // @noframes
-// @run-at       document-end
+// @run-at       document-start
 // @grant        none
 // @updateURL    https://astronautcode4568.github.io/furcoat/downloads/furcoat.user.js
 // @downloadURL  https://astronautcode4568.github.io/furcoat/downloads/furcoat.user.js
@@ -52,6 +52,7 @@ const shim = `(() => {
   // Read-only install-detection probe for the Furcoat docs site only.
   // Never injects Bear Tracks CSS, storage shim, or UI on GitHub Pages.
   if (location.hostname === "astronautcode4568.github.io") {
+    globalThis.__FURCOAT_SKIP_MODULES__ = true;
     const VERSION = ${JSON.stringify(manifest.version)};
     const markInstalled = () => {
       document.documentElement?.setAttribute("data-furcoat-userscript", VERSION);
@@ -207,12 +208,12 @@ const shim = `(() => {
     });
   }
 
-  // Inject Furcoat theme CSS safely into <head> (never onto <html> before <head> exists on WebKit)
+  // Inject Furcoat theme CSS immediately (matching 99cb487 behavior)
   const FURCOAT_CSS = ${JSON.stringify(cssPayload)};
   const STYLE_ID = "furcoat-userscript-theme";
   function injectThemeStyle() {
     if (document.getElementById(STYLE_ID)) return;
-    const target = document.head || document.body;
+    const target = document.head || document.documentElement;
     if (!target) return;
     const style = document.createElement("style");
     style.id = STYLE_ID;
@@ -223,16 +224,17 @@ const shim = `(() => {
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", injectThemeStyle, { once: true });
   }
+})();
 `;
 
 const body = jsModules
   .map(
     ({ rel, code }) =>
-      `\n/* ==================== ${rel} ==================== */\ntry {\n${code}\n} catch (e) { console.warn("[Furcoat]", ${JSON.stringify(rel)}, e); }\n`
+      `\n/* ==================== ${rel} ==================== */\nif (!globalThis.__FURCOAT_SKIP_MODULES__) {\ntry {\n${code}\n} catch (e) { console.warn("[Furcoat]", ${JSON.stringify(rel)}, e); }\n}\n`
   )
   .join("\n");
 
-const output = `${header}\n${shim}\n${body}\n})();\n`;
+const output = `${header}\n${shim}\n${body}`;
 
 fs.mkdirSync(OUT_DIR, { recursive: true });
 fs.writeFileSync(OUT_FILE, output, "utf8");
