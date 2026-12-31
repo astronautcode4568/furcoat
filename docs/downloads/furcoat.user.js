@@ -5,6 +5,7 @@
 // @description  Clean, read-only Material 3 visual modernization for U of A Bear Tracks.
 // @match        https://beartracks.ualberta.ca/*
 // @match        https://*.beartracks.ualberta.ca/*
+// @match        https://astronautcode4568.github.io/furcoat/*
 // @run-at       document-start
 // @grant        none
 // @updateURL    https://astronautcode4568.github.io/furcoat/downloads/furcoat.user.js
@@ -19,6 +20,22 @@
 (() => {
   if (globalThis.__FURCOAT_USERSCRIPT_LOADED__) return;
   globalThis.__FURCOAT_USERSCRIPT_LOADED__ = true;
+
+  // Read-only install-detection probe for the Furcoat docs site only.
+  // Never injects Bear Tracks CSS, storage shim, or UI on GitHub Pages.
+  if (location.hostname === "astronautcode4568.github.io") {
+    const VERSION = "0.1.0";
+    const markInstalled = () => {
+      document.documentElement?.setAttribute("data-furcoat-userscript", VERSION);
+      window.dispatchEvent(new CustomEvent("furcoat-userscript-ready", { detail: { version: VERSION } }));
+    };
+    markInstalled();
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", markInstalled, { once: true });
+    }
+    return;
+  }
+
   globalThis.__FURCOAT_USERSCRIPT__ = true;
 
   // Lightweight browser.storage.local shim backed by localStorage (origin-scoped)
@@ -176,7 +193,6 @@
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", injectThemeStyle, { once: true });
   }
-})();
 
 
 /* ==================== src/content.js ==================== */
@@ -8105,3 +8121,5 @@
   else document.addEventListener("DOMContentLoaded", startObserver, { once: true });
 })();
 
+
+})();

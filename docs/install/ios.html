@@ -106,6 +106,42 @@
       display: block;
       border-radius: 12px;
     }
+    .ios-detect-box {
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      font-size: 0.92rem;
+      line-height: 1.45;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border: 1px solid #d5dcd8;
+      background: #f5f7f6;
+      color: #2f3833;
+    }
+    .ios-detect-box.ok {
+      border-color: #93d9b4;
+      background: #eaf8f0;
+      color: #0b4a29;
+    }
+    .ios-detect-box.pending {
+      border-color: #f0d7a0;
+      background: #fffaf0;
+      color: #463205;
+    }
+    .ios-detect-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 9999px;
+      background: #7c8580;
+      display: inline-block;
+      margin-right: 7px;
+      vertical-align: middle;
+    }
+    .ios-detect-box.ok .ios-detect-dot { background: #007c41; }
+    .ios-detect-box.pending .ios-detect-dot { background: #d49400; }
     .ios-steps.dimmed {
       opacity: 0.65;
     }
@@ -286,6 +322,10 @@
             <span class="ios-step-num">5</span>
             <h3>Open Bear Tracks in Safari</h3>
           </div>
+          <div class="ios-detect-box pending" id="ios-install-check" role="status" aria-live="polite">
+            <span id="ios-install-status"><span class="ios-detect-dot"></span>Checking if Furcoat userscript is installed…</span>
+            <button type="button" class="btn-ghost-dark" id="ios-recheck-btn" style="padding:6px 12px;font-size:0.84rem;">Re-check</button>
+          </div>
           <p>
             Visit <strong>beartracks.ualberta.ca</strong> in Safari and sign in normally. Furcoat loads automatically and shows a floating <strong>Furcoat</strong> pill in the bottom-right corner to toggle <strong>ON/OFF</strong> or switch <strong>System / Light / Dark</strong> themes anytime with zero reload.
           </p>
@@ -303,6 +343,13 @@
         <summary>Fallback: Userscripts popup didn't show "Tap to Install"?</summary>
         <p>
           Tap <strong>Download file (Files app)</strong> in Step 4 above. Then open the <strong>Files</strong> app, find <code>furcoat.user.js</code> in <strong>Downloads</strong>, and move it into the folder you selected inside the <strong>Userscripts</strong> app (usually <em>On My iPhone → Userscripts</em> or <em>iCloud Drive → Userscripts</em>). Refresh Bear Tracks and Furcoat will load right away.
+        </p>
+      </details>
+
+      <details class="ios-details">
+        <summary>Does this work on macOS Safari too? (Free, no $99/yr fee)</summary>
+        <p>
+          Yes! The exact same <strong>Userscripts</strong> app (free &amp; open source) works on <strong>macOS Safari</strong> as well as iPhone and iPad — zero Xcode and zero Apple Developer fee. Just install Userscripts on Mac, enable it in Safari Settings → Extensions, open <code>furcoat.user.js</code>, and click <strong>Tap to Install</strong>.
         </p>
       </details>
 
@@ -386,6 +433,38 @@
         title.textContent = "Open this link in Safari on your iPhone or iPad";
         copy.innerHTML = `You're on <strong>${env.browserLabel}</strong> (${env.osLabel}). If you're setting up your phone, copy this link and open it in <strong>Safari</strong> on iOS/iPadOS.`;
         bindCopy(copyBtn, pageUrl);
+      }
+
+      // Step 5 live userscript install detection
+      const detectBox = document.getElementById("ios-install-check");
+      const detectStatus = document.getElementById("ios-install-status");
+      const recheckBtn = document.getElementById("ios-recheck-btn");
+
+      function updateInstallStatus() {
+        if (!detectBox || !detectStatus) return false;
+        const ver = document.documentElement.getAttribute("data-furcoat-userscript");
+        if (ver) {
+          detectBox.classList.remove("pending");
+          detectBox.classList.add("ok");
+          detectStatus.innerHTML = `<span class="ios-detect-dot"></span><strong>Furcoat v${ver} detected!</strong> You're ready to open Bear Tracks.`;
+          if (recheckBtn) recheckBtn.hidden = true;
+          return true;
+        }
+        detectBox.classList.remove("ok");
+        detectBox.classList.add("pending");
+        detectStatus.innerHTML = `<span class="ios-detect-dot"></span><strong>Not detected yet.</strong> Finish Step 4 (and allow Userscripts on <code>github.io</code>), then refresh.`;
+        if (recheckBtn) recheckBtn.hidden = false;
+        return false;
+      }
+
+      window.addEventListener("furcoat-userscript-ready", updateInstallStatus);
+      updateInstallStatus();
+      setTimeout(updateInstallStatus, 600);
+      setTimeout(updateInstallStatus, 1800);
+      if (recheckBtn) {
+        recheckBtn.addEventListener("click", () => {
+          if (!updateInstallStatus()) location.reload();
+        });
       }
     })();
   </script>

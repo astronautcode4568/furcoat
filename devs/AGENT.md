@@ -32,16 +32,44 @@ beartracks-skin/
 │   ├── ARCHITECTURE.md   # MV3 blueprint, CSS strategy, Shadow DOM, PeopleSoft guardrails
 │   ├── PHASES.md         # Phased roadmap (Phase 1–4)
 │   └── CHANGELOG.md      # Concise session-to-session change log
-├── manifest.json         # (Phase 2) Cross-browser MV3 manifest
+├── manifest.json         # Cross-browser MV3 manifest
+├── scripts/
+│   └── build-userscript.mjs  # Builds standalone docs/downloads/furcoat.user.js for Safari
 ├── src/
-│   ├── content.js        # (Phase 2) Early toggle applicator + storage listener
-│   ├── theme.css         # (Phase 2) Scoped design tokens & overrides (:root[data-bt-modern="on"])
+│   ├── content.js        # Early toggle applicator, storage listener, restore FAB, userscript pill
+│   ├── theme.css         # Scoped design tokens & overrides (:root[data-bt-modern="on"])
 │   └── popup/
-│       ├── popup.html    # (Phase 2) Extension popup UI
-│       ├── popup.js      # (Phase 2) Toggle read/write via browser/chrome.storage.local
-│       └── popup.css     # (Phase 2) Popup styling
+│       ├── popup.html    # Extension popup UI
+│       ├── popup.js      # Toggle read/write via browser/chrome.storage.local
+│       └── popup.css     # Popup styling
+├── docs/
+│   ├── downloads/furcoat.user.js  # Generated Safari userscript (iOS / iPadOS / macOS)
+│   ├── install/ios.html           # Safari-gated 5-step install guide + live detection
+│   └── assets/install/ios-step-*.svg  # Mobile-friendly step illustrations
 └── icons/                # (Phase 2/3) Extension icons (16/48/128px)
 ```
+
+## Safari Support (iOS, iPadOS & macOS — Userscript Mode)
+To support **iOS, iPadOS, and macOS Safari** at **$0 cost** (no Xcode, no $99/yr Apple Developer Program fee, and **no reverse proxy**), Furcoat ships a generated single-file userscript for the free, open-source **Userscripts** Safari extension:
+
+1. **Architecture:** `scripts/build-userscript.mjs` bundles `src/theme.css` + all 7 `src/*.js` content scripts (in `manifest.json` order) into `docs/downloads/furcoat.user.js` with:
+   - `@match https://beartracks.ualberta.ca/*` and `https://*.beartracks.ualberta.ca/*`
+   - `@match https://astronautcode4568.github.io/furcoat/*` (**install-detection probe only**)
+   - `@run-at document-start` and `@grant none`
+   - A lightweight `browser.storage.local` + `storage.onChanged` shim backed by origin-scoped `localStorage` (`fc_us_` prefix).
+   - `globalThis.__FURCOAT_USERSCRIPT__ = true`, which enables the compact bottom-right **Furcoat** in-page pill (`syncUserscriptToggle()` in `src/content.js`) for ON/OFF and System/Light/Dark theme switching without a toolbar popup.
+2. **Hard rule for the GitHub Pages probe:** On `astronautcode4568.github.io`, the userscript may **only** set `document.documentElement.setAttribute("data-furcoat-userscript", VERSION)` and dispatch `furcoat-userscript-ready`, then **immediately `return`**. Never inject Bear Tracks CSS, storage shims, or UI modules on non-Bear-Tracks hosts.
+3. **Maintenance rule:** Whenever you modify `manifest.json`, `src/theme.css`, or any `src/*.js` content script, **always rebuild the userscript** before committing:
+   ```bash
+   node scripts/build-userscript.mjs
+   node --check docs/downloads/furcoat.user.js
+   ```
+4. **iOS Safari UX rules (`docs/install/ios.html`):**
+   - Detect real iOS/iPadOS Safari vs. Chrome (`CriOS`), Firefox (`FxiOS`), Edge (`EdgiOS`), and in-app WebViews; prompt non-Safari visitors to open the page in Safari first.
+   - Keep the top hero/gate CTA pointing to `#ios-steps` (not directly to the raw `.user.js` file).
+   - Explicitly tell users that seeing raw `.js` code in Step 4 is **normal** on iOS Userscripts — they must tap **Page Menu / Extensions icon → Userscripts → Tap to Install** (with a `download="furcoat.user.js"` Files-app fallback).
+   - Step 5 uses the `data-furcoat-userscript` attribute / `furcoat-userscript-ready` event to display live installation status.
+5. **macOS note:** The exact same `furcoat.user.js` + Userscripts extension works on macOS Safari at $0 cost (no App Store extension fee needed).
 
 ## Current Status
 - **Phase:** Phase 3/4 — Mobile Section-Menu Flow & Persistent Stock-View Restore FAB (**v0.1.0 built & packaged**)
