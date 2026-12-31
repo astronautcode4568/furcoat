@@ -1,0 +1,13 @@
+# Local backup / duplicate snapshot
+mobile-unoptimized/
+
+# Packaged build artifact (attached to GitHub Releases)
+furcoat.zip
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/

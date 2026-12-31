@@ -1,0 +1,785 @@
+/*
+ * Furcoat 0.1.18 — Site-Wide Material Design 3 (M3) Theme for U of A Bear Tracks
+ * Element-level styling scoped strictly to PeopleSoft frames:
+ *   :root[data-bt-modern="on"][data-bt-engine="peoplesoft"]
+ * Embedded third-party apps (e.g. Visual Schedule Builder, reCAPTCHA) keep
+ * their native contrast untouched. Toggling off instantly restores stock UI.
+ */
+
+/* --- M3 Light Tokens (Default) --- */
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] {
+  color-scheme: light;
+
+  --md-sys-color-primary: #007c41;
+  --md-sys-color-on-primary: #ffffff;
+  --md-sys-color-primary-container: #b8f0cd;
+  --md-sys-color-on-primary-container: #00210e;
+
+  --md-sys-color-link: #006636;
+  --md-sys-color-link-hover: #004d28;
+
+  --md-sys-color-surface: #f8faf9;
+  --md-sys-color-surface-container-low: #f1f4f2;
+  --md-sys-color-surface-container: #ffffff;
+  --md-sys-color-surface-container-high: #e6ece8;
+  --md-sys-color-surface-container-highest: #dae2dd;
+
+  --md-sys-color-on-surface: #191c1a;
+  --md-sys-color-on-surface-variant: #444c45;
+
+  --md-sys-color-outline: #717972;
+  --md-sys-color-outline-variant: #c4ccc5;
+
+  --md-sys-typescale-font: "Roboto", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --md-sys-shape-corner-small: 8px;
+  --md-sys-shape-corner-medium: 12px;
+  --md-sys-shape-corner-large: 16px;
+  --md-sys-shape-corner-full: 9999px;
+
+  --md-sys-motion: 150ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* --- M3 Dark Tokens (High-Contrast WCAG AA+) --- */
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"][data-bt-theme="dark"] {
+  color-scheme: dark;
+
+  --md-sys-color-primary: #6fdba0;
+  --md-sys-color-on-primary: #00391b;
+  --md-sys-color-primary-container: #005229;
+  --md-sys-color-on-primary-container: #c5f7d8;
+
+  --md-sys-color-link: #8ab4f8;
+  --md-sys-color-link-hover: #aecbfa;
+
+  --md-sys-color-surface: #131314;
+  --md-sys-color-surface-container-low: #1b1c1d;
+  --md-sys-color-surface-container: #202124;
+  --md-sys-color-surface-container-high: #2a2c2e;
+  --md-sys-color-surface-container-highest: #35373a;
+
+  --md-sys-color-on-surface: #e8eaed;
+  --md-sys-color-on-surface-variant: #bdc1c6;
+
+  --md-sys-color-outline: #8e918f;
+  --md-sys-color-outline-variant: #3c4043;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-bt-modern="on"][data-bt-engine="peoplesoft"] {
+    --md-sys-motion: 0ms linear;
+  }
+}
+
+/* ==========================================================================
+   1. Base Document & Universal PeopleSoft Surface Reset
+   ========================================================================== */
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] html,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] body {
+  background-color: var(--md-sys-color-surface) !important;
+  color: var(--md-sys-color-on-surface) !important;
+  font-family: var(--md-sys-typescale-font) !important;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Clear stock white/pale-green backgrounds on PeopleSoft Fluid layout wrappers */
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_pagecontainer,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_apps_content,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_mid_section,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_content,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] #ptifrmcontent,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .PSPAGECONTAINER,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .PABACKGROUNDINVISIBLE,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_box-group:not(.psc_selected):not(.psc_border):not(.psc_card):not([style*="background"]),
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_box-scrollarea:not(.psc_selected) {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_pagecontainer,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_apps_content,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] #ptifrmcontent,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .PSPAGECONTAINER {
+  background-color: var(--md-sys-color-surface) !important;
+}
+
+/* ==========================================================================
+   2. Typography & Links (Zero Black-on-Dark Text)
+   ========================================================================== */
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] h1,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] h2,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] h3,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] h4,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] h5,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] h6,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] p,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] li,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] dt,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] dd,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] label,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] legend,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] strong,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] b,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] em,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] small,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] th,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] td,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps-text,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps-label,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_box-text,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_box-statictext,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_box-value,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_box-control,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_header-title,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_pagetitle,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .PAPAGETITLE,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .PSGROUPBOXLABEL,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .PSEDITBOX_DISPONLY,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .PSLONGEDITBOX_DISPONLY,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .PSDROPDOWNLIST_DISPONLY,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .PSTEXT,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .PSSTATICTEXT,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .PALEVEL0SECONDARY,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .PSLEVEL1GRIDLABEL,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .PSLEVEL2GRIDLABEL,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .PSPAGECONTAINER div,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .PSPAGECONTAINER span,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_apps_content div,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_apps_content span:not(.ps-button) {
+  color: var(--md-sys-color-on-surface) !important;
+  font-family: var(--md-sys-typescale-font) !important;
+}
+
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_box-label label,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .PSEDITBOXLABEL,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .PSDROPDOWNLABEL {
+  color: var(--md-sys-color-on-surface-variant) !important;
+  font-weight: 500 !important;
+}
+
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] a:not(.ps-button):not(.ps_button),
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps-link,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .PSHYPERLINK,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .PSHYPERLINKNOUL {
+  color: var(--md-sys-color-link) !important;
+  transition: color var(--md-sys-motion);
+}
+
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] a:not(.ps-button):not(.ps_button):hover,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps-link:hover,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .PSHYPERLINK:hover {
+  color: var(--md-sys-color-link-hover) !important;
+  text-decoration: underline !important;
+}
+
+/* ==========================================================================
+   3. Top App Bar, Subheaders & Context Strips (No Pale-Green Bars)
+   ========================================================================== */
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_header,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] #PT_HEADER,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_header_panel,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_header_bar-container,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_header_bar,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_pspagecontainer_hdr,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_subheader,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_ag-step-hdr,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_ag-header,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_context,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_custom_header,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] [id*="SUBHEADER"],
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] [id*="HEADER_GROUPBOX"],
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] [id*="CONTEXT"] {
+  background-color: var(--md-sys-color-surface-container-low) !important;
+  background-image: none !important;
+  color: var(--md-sys-color-on-surface) !important;
+  border-color: var(--md-sys-color-outline-variant) !important;
+  box-shadow: none !important;
+}
+
+/* ==========================================================================
+   4. Left Navigation Rail, Submenus & Activity Guide Steppers (Zero White Blocks)
+   ========================================================================== */
+/* Left Navigation Rail, Submenus & Activity Guide Steppers — M3 Navigation Drawer */
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_panel_side,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_side_panel,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_side1,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_side_container,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_pspagecontainer_side,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_panel-left,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_left_panel,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_sidenav,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_vtab,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_nav_panel,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] #PT_SIDE,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] [id*="SIDE_PANEL"],
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] [id*="LEFT_PANEL"],
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_ag-step-nav,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_ag-step-list,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_ag-step-group,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_left_panel ul,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_left_panel li {
+  background-color: var(--md-sys-color-surface) !important;
+  background-image: none !important;
+  color: var(--md-sys-color-on-surface) !important;
+  border-color: var(--md-sys-color-outline-variant) !important;
+}
+
+/* M3 Pill Side-Tab Items across ALL Bear Tracks sections (removes harsh divider lines) */
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_vtab .ps_grid-row,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_panel_side .ps_grid-row,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_side_panel .ps_grid-row,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_side1 .ps_grid-row,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_side_container .ps_grid-row,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_pspagecontainer_side .ps_grid-row,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_panel-left .ps_grid-row,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_left_panel .ps_grid-row,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .psc_list-has-icon .ps_grid-row,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .psc_list-has-icon li,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_side1 li,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_panel_side li,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_ag-step,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_ag-step-item,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_list-item {
+  background-color: transparent !important;
+  background-image: none !important;
+  color: var(--md-sys-color-on-surface) !important;
+  border: none !important;
+  border-top: none !important;
+  border-bottom: none !important;
+  box-shadow: none !important;
+  border-radius: var(--md-sys-shape-corner-full) !important;
+  overflow: hidden !important;
+  margin: 2px 10px !important;
+  padding: 6px 12px !important;
+  transition: background-color var(--md-sys-motion), color var(--md-sys-motion), filter var(--md-sys-motion);
+}
+
+/* Strip inner cell/link bottom divider lines inside all Master-Detail sidebars */
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_vtab .ps_grid-cell,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_panel_side .ps_grid-cell,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_side1 .ps_grid-cell,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_side_container .ps_grid-cell,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_pspagecontainer_side .ps_grid-cell,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_left_panel .ps_grid-cell,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .psc_list-has-icon .ps_grid-cell,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .psc_list-has-icon .ps_list-link,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_side1 .ps_list-link,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_panel_side .ps_list-link,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_side1 td,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_panel_side td,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .psc_list-has-icon td {
+  border-top: none !important;
+  border-bottom: none !important;
+  box-shadow: none !important;
+}
+
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_vtab .ps_grid-row:hover,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_panel_side .ps_grid-row:hover,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_side_panel .ps_grid-row:hover,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_side1 .ps_grid-row:hover,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_side_container .ps_grid-row:hover,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_pspagecontainer_side .ps_grid-row:hover,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_panel-left .ps_grid-row:hover,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_left_panel .ps_grid-row:hover,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .psc_list-has-icon .ps_grid-row:hover,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_ag-step:hover,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_ag-step-item:hover,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_list-item:hover {
+  background-color: var(--md-sys-color-surface-container-high) !important;
+}
+
+/* Unified M3 Pill Active State across ALL Bear Tracks sidebars (Master-Detail + Activity Guide) */
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] :is(.ps_vtab, .ps_panel_side, .ps_side_panel, .ps_side1, .ps_side_container, .ps_pspagecontainer_side, .ps_panel-left, .ps_left_panel, .psc_list-has-icon) :is(.ps_grid-row, li):is(.psc_selected, [aria-current="true"], [aria-current="page"], [aria-selected="true"]),
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] :is(.ps_vtab, .ps_panel_side, .ps_side_panel, .ps_side1, .ps_side_container, .ps_pspagecontainer_side, .ps_panel-left, .ps_left_panel, .psc_list-has-icon) :is(.ps_grid-row, li):has(:is(.psc_selected, [aria-current="true"], [aria-current="page"], [aria-selected="true"])),
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] :is(.ps_ag-step, .ps_ag-step-item, .ps_list-item):is(.psc_selected, [aria-current="true"], [aria-current="page"], [aria-selected="true"]),
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] :is(.ps_ag-step, .ps_ag-step-item, .ps_list-item):has(:is(.psc_selected, [aria-current="true"], [aria-current="page"], [aria-selected="true"])) {
+  background-color: var(--md-sys-color-primary-container) !important;
+  color: var(--md-sys-color-on-primary-container) !important;
+  border-radius: var(--md-sys-shape-corner-full) !important;
+}
+
+/* Clear any nested square green box inside the active pill row */
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] :is(.ps_vtab, .ps_panel_side, .ps_side_panel, .ps_side1, .ps_side_container, .ps_pspagecontainer_side, .ps_panel-left, .ps_left_panel, .psc_list-has-icon) :is(.ps_grid-row, li):is(.psc_selected, [aria-current="true"], [aria-current="page"], [aria-selected="true"]) *,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] :is(.ps_vtab, .ps_panel_side, .ps_side_panel, .ps_side1, .ps_side_container, .ps_pspagecontainer_side, .ps_panel-left, .ps_left_panel, .psc_list-has-icon) :is(.ps_grid-row, li):has(:is(.psc_selected, [aria-current="true"], [aria-current="page"], [aria-selected="true"])) *,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] :is(.ps_ag-step, .ps_ag-step-item, .ps_list-item):is(.psc_selected, [aria-current="true"], [aria-current="page"], [aria-selected="true"]) *,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] :is(.ps_ag-step, .ps_ag-step-item, .ps_list-item):has(:is(.psc_selected, [aria-current="true"], [aria-current="page"], [aria-selected="true"])) * {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* Unified hover state on active pill */
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] :is(.ps_vtab, .ps_panel_side, .ps_side_panel, .ps_side1, .ps_side_container, .ps_pspagecontainer_side, .ps_panel-left, .ps_left_panel, .psc_list-has-icon) :is(.ps_grid-row, li):is(.psc_selected, [aria-current="true"], [aria-current="page"], [aria-selected="true"]):hover,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] :is(.ps_vtab, .ps_panel_side, .ps_side_panel, .ps_side1, .ps_side_container, .ps_pspagecontainer_side, .ps_panel-left, .ps_left_panel, .psc_list-has-icon) :is(.ps_grid-row, li):has(:is(.psc_selected, [aria-current="true"], [aria-current="page"], [aria-selected="true"])):hover,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] :is(.ps_ag-step, .ps_ag-step-item, .ps_list-item):is(.psc_selected, [aria-current="true"], [aria-current="page"], [aria-selected="true"]):hover,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] :is(.ps_ag-step, .ps_ag-step-item, .ps_list-item):has(:is(.psc_selected, [aria-current="true"], [aria-current="page"], [aria-selected="true"])):hover {
+  background-color: var(--md-sys-color-primary-container) !important;
+  filter: brightness(1.12);
+}
+
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] :is(.psc_selected, [aria-current="true"], [aria-current="page"], [aria-selected="true"]) :is(.ps-label, .ps-text, .ps_box-value, a) {
+  color: var(--md-sys-color-on-primary-container) !important;
+  font-weight: 500 !important;
+}
+
+/* ==========================================================================
+   5. Section Headers, Accordions, Cards & Data Tables (Zero Pale-Green Headers)
+   ========================================================================== */
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_groupleth,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_groupleth a,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_header-group,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_header-group a,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_box-group.psc_collapsible > h1,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_box-group.psc_collapsible > h2,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_box-group.psc_collapsible > h3,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_box-group.psc_collapsible > div:first-child,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_box-header,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_grid-title,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_grid-header,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_grid-toolbar,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_box-grid-header,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_box-grid-bar,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] [class*="grid-bar"],
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] [class*="grid-toolbar"],
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] [class*="grid-header"],
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .PSGROUPBOXLABEL,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .PSLEVEL1GRIDLABEL,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .PSLEVEL2GRIDLABEL,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] [class*="GRIDLABEL"],
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] [class*="GROUPBOXLABEL"],
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] [class*="TABLEHEADER"],
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] caption {
+  background-color: var(--md-sys-color-surface-container-high) !important;
+  background-image: none !important;
+  color: var(--md-sys-color-on-surface) !important;
+  border-color: var(--md-sys-color-outline-variant) !important;
+}
+
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_grid-row.nuitile,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_box-group.nuilp,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .PSGROUPBOX,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .PSGROUPBOXWBO,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_box-group.psc_border,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_box-group.psc_card {
+  background-color: var(--md-sys-color-surface-container) !important;
+  color: var(--md-sys-color-on-surface) !important;
+  border: 1px solid var(--md-sys-color-outline-variant) !important;
+  border-radius: var(--md-sys-shape-corner-medium) !important;
+  box-shadow: none !important;
+}
+
+/* Data table headers (fixes white-on-pale-green in View Grades, Account Balance, etc.) */
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] thead,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] thead tr,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] thead th,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] th.ps_grid-col,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_grid-head,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_grid-head-row,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_grid-col-label,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .PSLEVEL1GRIDCOLUMNHDR,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .PSLEVEL2GRIDCOLUMNHDR {
+  background-color: var(--md-sys-color-surface-container-high) !important;
+  background-image: none !important;
+  color: var(--md-sys-color-on-surface) !important;
+  border-color: var(--md-sys-color-outline-variant) !important;
+  font-weight: 500 !important;
+}
+
+/* Remove light-blue boxes behind sortable column header links */
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] th a,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .PSLEVEL1GRIDCOLUMNHDR a,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .PSLEVEL2GRIDCOLUMNHDR a,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_grid-head a {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_grid-flex,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .PSLEVEL1GRID,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .PSLEVEL2GRID,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .PSLEVEL1GRIDWBO,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .PSLEVEL2GRIDWBO {
+  background-color: var(--md-sys-color-surface-container) !important;
+  border-color: var(--md-sys-color-outline-variant) !important;
+}
+
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .PSLEVEL1GRIDODDROW,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .PSLEVEL2GRIDODDROW,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_grid-flex .ps_grid-body > .ps_grid-row:nth-child(odd) {
+  background-color: var(--md-sys-color-surface-container) !important;
+}
+
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .PSLEVEL1GRIDEVENROW,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .PSLEVEL2GRIDEVENROW,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_grid-flex .ps_grid-body > .ps_grid-row:nth-child(even) {
+  background-color: var(--md-sys-color-surface-container-low) !important;
+}
+
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .PSLEVEL1GRIDODDROW td,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .PSLEVEL1GRIDEVENROW td,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .PSLEVEL2GRIDODDROW td,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .PSLEVEL2GRIDEVENROW td {
+  background-color: inherit !important;
+  color: var(--md-sys-color-on-surface) !important;
+  border-color: var(--md-sys-color-outline-variant) !important;
+}
+
+/* Fix row hover & selected-row contrast (kills bright white/cream hover flashes) */
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_grid-row:hover,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_grid-row:hover > *,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .psc_rowact:hover,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .PSLEVEL1GRIDODDROW:hover,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .PSLEVEL1GRIDEVENROW:hover,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .PSLEVEL2GRIDODDROW:hover,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .PSLEVEL2GRIDEVENROW:hover,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .PSLEVEL1GRIDODDROW:hover td,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .PSLEVEL1GRIDEVENROW:hover td {
+  background-color: var(--md-sys-color-surface-container-high) !important;
+  color: var(--md-sys-color-on-surface) !important;
+}
+
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] tr[class*="SELECTED"],
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] tr[class*="SELECTED"] td,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] tr[class*="SELECTED"] td * {
+  background-color: var(--md-sys-color-primary-container) !important;
+  color: var(--md-sys-color-on-primary-container) !important;
+}
+
+/* Keep Classic layout tables & empty schedule cells transparent (zero gray artifacts, zero white calendar bleed) */
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .PSPAGECONTAINER table:not([bgcolor]):not([style*="background"]),
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .PSPAGECONTAINER tr:not([bgcolor]):not([style*="background"]),
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .PSPAGECONTAINER td:not([bgcolor]):not([style*="background"]),
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_apps_content table:not([bgcolor]):not([style*="background"]),
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_apps_content tr:not([bgcolor]):not([style*="background"]) {
+  background-color: transparent !important;
+  border-color: var(--md-sys-color-outline-variant) !important;
+}
+
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .PSPAGECONTAINER th:not([bgcolor]):not([style*="background"]),
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_apps_content table th:not([bgcolor]):not([style*="background"]) {
+  background-color: var(--md-sys-color-surface-container-high) !important;
+  border-color: var(--md-sys-color-outline-variant) !important;
+}
+
+/* ==========================================================================
+   6. Pastel Schedule Blocks & Inline Yellow Highlights
+   ========================================================================== */
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] td[bgcolor],
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] td[bgcolor] *,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] th[bgcolor],
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] th[bgcolor] *,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] tr[bgcolor] td,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] tr[bgcolor] td *,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] td[style*="background"]:not(.PSLEVEL1GRIDODDROW td):not(.PSLEVEL1GRIDEVENROW td),
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] td[style*="background"] *:not(a) {
+  color: #191c1a !important;
+}
+
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] mark,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] [style*="background-color: yellow"],
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] [style*="background: yellow"],
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] [style*="background-color:#ffff00"],
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] [style*="background-color: #ffff00"] {
+  background-color: rgba(255, 219, 5, 0.24) !important;
+  color: var(--md-sys-color-on-surface) !important;
+  border-radius: 4px;
+  padding: 0 3px;
+}
+
+/* ==========================================================================
+   7. Buttons — Zero Double-Wrappers & Zero Mangled Header Icons
+   ========================================================================== */
+/* Strip outer PeopleSoft button wrappers (Fluid .ps_button + all Classic PSPUSHBUTTON wrappers) */
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_button,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_box-button,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_box-button.psc_primary,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_button.psc_primary,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_box-button > span,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] a[class*="PSPUSHBUTTON"],
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] span[class*="PSPUSHBUTTON"],
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] div[class*="PSPUSHBUTTON"],
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] a[class*="PSPUSHBUTTON"] > span {
+  background: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+/* Style content-area buttons ONLY (never header/toolbar icon buttons!) */
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_apps_content a.ps-button:not(.psc_icon-only),
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_apps_content button.ps-button,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] input[class*="PSPUSHBUTTON"],
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] input[type="button"],
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] input[type="submit"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box !important;
+  text-align: center !important;
+  width: auto !important;
+  min-width: 72px;
+  background-color: var(--md-sys-color-surface-container-high) !important;
+  background-image: none !important;
+  color: var(--md-sys-color-on-surface) !important;
+  border: 1px solid var(--md-sys-color-outline-variant) !important;
+  border-radius: var(--md-sys-shape-corner-full) !important;
+  padding: 7px 18px !important;
+  min-height: 36px;
+  height: auto !important;
+  line-height: 1.25 !important;
+  font-family: var(--md-sys-typescale-font) !important;
+  font-size: 14px;
+  font-weight: 500 !important;
+  text-decoration: none !important;
+  cursor: pointer;
+  box-shadow: none !important;
+  transition: background-color var(--md-sys-motion), color var(--md-sys-motion), border-color var(--md-sys-motion), transform 90ms ease;
+}
+
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_apps_content a.ps-button:not(.psc_icon-only):hover,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_apps_content button.ps-button:hover,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] input.PSPUSHBUTTON:hover,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] input[type="button"]:hover,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] input[type="submit"]:hover {
+  background-color: var(--md-sys-color-primary-container) !important;
+  color: var(--md-sys-color-on-primary-container) !important;
+  border-color: var(--md-sys-color-primary) !important;
+}
+
+/* Primary filled M3 buttons ("Continue", "Save", "OK", "Search") */
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_apps_content .psc_primary a.ps-button,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_apps_content .psc_primary button.ps-button,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] input.PSPUSHBUTTONTBOK,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] input.PSPUSHBUTTONTBSEARCH {
+  background-color: var(--md-sys-color-primary) !important;
+  color: var(--md-sys-color-on-primary) !important;
+  border-color: var(--md-sys-color-primary) !important;
+}
+
+/* Keep top-bar & icon buttons native-sized with zero sprite repetition */
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] #PT_HEADER a.ps-button,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_header a.ps-button,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_header_bar a.ps-button,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_grid-toolbar a.ps-button {
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: var(--md-sys-color-on-surface) !important;
+  background-repeat: no-repeat !important;
+}
+
+/* ==========================================================================
+   8. Form Controls (Clean 8px M3 Outlined Fields)
+   ========================================================================== */
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] input[type="text"],
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] input[type="search"],
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] input[type="email"],
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] input[type="tel"],
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] input[type="number"],
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] input[type="date"],
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] textarea,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] select,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps-edit,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .PSEDITBOX,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .PSLONGEDITBOX,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .PSDROPDOWNLIST {
+  background-color: var(--md-sys-color-surface-container-low) !important;
+  color: var(--md-sys-color-on-surface) !important;
+  border: 1px solid var(--md-sys-color-outline) !important;
+  border-radius: var(--md-sys-shape-corner-small) !important;
+  padding: 6px 10px !important;
+  min-height: 34px;
+  font-family: var(--md-sys-typescale-font) !important;
+  font-size: 14px;
+  line-height: 1.35;
+  box-shadow: none !important;
+  transition: border-color var(--md-sys-motion), background-color var(--md-sys-motion), box-shadow var(--md-sys-motion);
+}
+
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] input::placeholder,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] textarea::placeholder {
+  color: var(--md-sys-color-on-surface-variant) !important;
+  opacity: 0.85;
+}
+
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] input[type="text"]:focus,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] input[type="search"]:focus,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] textarea:focus,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] select:focus,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps-edit:focus,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .PSEDITBOX:focus,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .PSDROPDOWNLIST:focus {
+  border-color: var(--md-sys-color-primary) !important;
+  background-color: var(--md-sys-color-surface-container) !important;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--md-sys-color-primary) 28%, transparent) !important;
+  outline: none !important;
+}
+
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] input[type="checkbox"],
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] input[type="radio"] {
+  accent-color: var(--md-sys-color-primary);
+}
+
+/* ==========================================================================
+   9. Tabs, Modals, Focus & Home Shell Scroll Lock
+   ========================================================================== */
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_tab,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .PSINACTIVETAB,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .PSINACTIVETAB a,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .PSINACTIVETAB span,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .PSTABBAR,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .PSBOTTOMLINE {
+  background-color: var(--md-sys-color-surface-container-low) !important;
+  background-image: none !important;
+  color: var(--md-sys-color-on-surface-variant) !important;
+  border-color: var(--md-sys-color-outline-variant) !important;
+}
+
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_tab.psc_selected,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .PSACTIVETAB,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .PSACTIVETAB *,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] [id*="ICTAB"],
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] [id*="ICTAB"] * {
+  background-color: var(--md-sys-color-surface-container-high) !important;
+  background-image: none !important;
+  color: var(--md-sys-color-on-surface) !important;
+  border-color: var(--md-sys-color-primary) !important;
+}
+
+/* Center reCAPTCHA verification pages cleanly without touching form DOM */
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] body:has(iframe[src*="recaptcha"]) form {
+  max-width: 560px;
+  margin: 32px auto !important;
+}
+
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_modal_container,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .PTMODAL,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_popup,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_menusection {
+  background-color: var(--md-sys-color-surface-container) !important;
+  color: var(--md-sys-color-on-surface) !important;
+  border: 1px solid var(--md-sys-color-outline-variant) !important;
+  border-radius: var(--md-sys-shape-corner-large) !important;
+}
+
+/* Reserve exact 64px top slot when Furcoat inner M3 app bar is mounted */
+:root[data-bt-modern="on"][data-bt-inner-header="ready"] #PT_HEADER,
+:root[data-bt-modern="on"][data-bt-inner-header="ready"] .ps_header {
+  height: 64px !important;
+  min-height: 64px !important;
+  opacity: 0 !important;
+}
+
+:root[data-bt-modern="off"] #furcoat-header-host,
+:root[data-bt-modern="off"] #furcoat-schedule-host,
+:root[data-bt-modern="off"] #furcoat-landing-host {
+  display: none !important;
+}
+
+/* Hide classic schedule tables only while Furcoat's Google Calendar view is active */
+:root[data-bt-modern="on"][data-bt-schedule-view="ready"] [data-bt-schedule-hidden="true"] {
+  display: none !important;
+}
+
+/* ==========================================================================
+   10. Mobile-Optimized Inner Pages (CSS-Only, Zero Form/DOM Mutation)
+   Standardized breakpoint: 680px + data-bt-device="mobile"
+   ========================================================================== */
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"][data-bt-device="mobile"] body {
+  overflow-x: hidden !important;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"][data-bt-device="mobile"] .ps_apps_content a.ps-button:not(.psc_icon-only),
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"][data-bt-device="mobile"] input[class*="PSPUSHBUTTON"],
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"][data-bt-device="mobile"] input[type="button"],
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"][data-bt-device="mobile"] input[type="submit"],
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"][data-bt-device="mobile"] input[type="text"],
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"][data-bt-device="mobile"] input[type="search"],
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"][data-bt-device="mobile"] select {
+  min-height: 44px;
+  font-size: 16px; /* prevents iOS Safari auto-zoom on focus */
+}
+
+/* Allow wide data tables to scroll smoothly inside their container without clipping the page */
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"][data-bt-device="mobile"] .ps_grid-flex,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"][data-bt-device="mobile"] .ps_box-scrollarea {
+  max-width: 100vw !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* CSS-only mobile & tablet sidebar hiding: strictly scoped to <= 1024px viewports so desktop is 100% untouched */
+@media (max-width: 1024px) {
+  :root[data-bt-modern="on"][data-bt-engine="peoplesoft"]:is([data-bt-device="mobile"], [data-bt-device="tablet"]) .ps_panel_side,
+  :root[data-bt-modern="on"][data-bt-engine="peoplesoft"]:is([data-bt-device="mobile"], [data-bt-device="tablet"]) .ps_side_panel,
+  :root[data-bt-modern="on"][data-bt-engine="peoplesoft"]:is([data-bt-device="mobile"], [data-bt-device="tablet"]) .ps_side1,
+  :root[data-bt-modern="on"][data-bt-engine="peoplesoft"]:is([data-bt-device="mobile"], [data-bt-device="tablet"]) .ps_side_container,
+  :root[data-bt-modern="on"][data-bt-engine="peoplesoft"]:is([data-bt-device="mobile"], [data-bt-device="tablet"]) .ps_pspagecontainer_side,
+  :root[data-bt-modern="on"][data-bt-engine="peoplesoft"]:is([data-bt-device="mobile"], [data-bt-device="tablet"]) .ps_panel-left,
+  :root[data-bt-modern="on"][data-bt-engine="peoplesoft"]:is([data-bt-device="mobile"], [data-bt-device="tablet"]) .ps_left_panel,
+  :root[data-bt-modern="on"][data-bt-engine="peoplesoft"]:is([data-bt-device="mobile"], [data-bt-device="tablet"]) .ps_sidenav,
+  :root[data-bt-modern="on"][data-bt-engine="peoplesoft"]:is([data-bt-device="mobile"], [data-bt-device="tablet"]) #PT_SIDE,
+  :root[data-bt-modern="on"][data-bt-engine="peoplesoft"]:is([data-bt-device="mobile"], [data-bt-device="tablet"]) .ps_panel_tab,
+  :root[data-bt-modern="on"][data-bt-engine="peoplesoft"]:is([data-bt-device="mobile"], [data-bt-device="tablet"]) .ps_side1_tab,
+  :root[data-bt-modern="on"][data-bt-engine="peoplesoft"]:is([data-bt-device="mobile"], [data-bt-device="tablet"]) .ps_splitbar,
+  :root[data-bt-modern="on"][data-bt-engine="peoplesoft"]:is([data-bt-device="mobile"], [data-bt-device="tablet"]) [id*="PT_SIDE_TAB"],
+  :root[data-bt-modern="on"][data-bt-engine="peoplesoft"]:is([data-bt-device="mobile"], [data-bt-device="tablet"]) [id*="SPLITTER"] {
+    position: fixed !important;
+    left: -9999px !important;
+    top: 0 !important;
+    width: 1px !important;
+    height: 1px !important;
+    opacity: 0 !important;
+    overflow: hidden !important;
+    pointer-events: none !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  :root[data-bt-modern="on"][data-bt-engine="peoplesoft"]:is([data-bt-device="mobile"], [data-bt-device="tablet"]) #PT_CONTENT,
+  :root[data-bt-modern="on"][data-bt-engine="peoplesoft"]:is([data-bt-device="mobile"], [data-bt-device="tablet"]) .ps_mid_section,
+  :root[data-bt-modern="on"][data-bt-engine="peoplesoft"]:is([data-bt-device="mobile"], [data-bt-device="tablet"]) .ps_content,
+  :root[data-bt-modern="on"][data-bt-engine="peoplesoft"]:is([data-bt-device="mobile"], [data-bt-device="tablet"]) .ps_apps_content {
+    left: 0 !important;
+    margin-left: 0 !important;
+    width: 100% !important;
+    max-width: 100vw !important;
+  }
+}
+
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"][data-bt-device="mobile"] .ps_vtab .ps_grid-row,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"][data-bt-device="mobile"] .ps_panel_side .ps_grid-row,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"][data-bt-device="mobile"] .ps_side1 .ps_grid-row,
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"][data-bt-device="mobile"] .ps_ag-step {
+  min-height: 44px;
+  padding: 8px 14px !important;
+}
+
+/* Center reCAPTCHA cleanly on narrow mobile viewports */
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"][data-bt-device="mobile"] body:has(iframe[src*="recaptcha"]) form {
+  max-width: 100% !important;
+  padding: 0 12px !important;
+  margin: 20px auto !important;
+}
+
+@media (max-width: 680px) {
+  :root[data-bt-modern="on"][data-bt-engine="peoplesoft"] .ps_apps_content {
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+  }
+}
+
+:root[data-bt-modern="on"][data-bt-engine="peoplesoft"] :focus-visible {
+  outline: 2px solid var(--md-sys-color-primary) !important;
+  outline-offset: 2px !important;
+}
+
+:root[data-bt-modern="on"][data-bt-home-shell="ready"] body {
+  overflow: hidden !important;
+}
+
+:root[data-bt-modern="off"] #furcoat-home-host {
+  display: none !important;
+}

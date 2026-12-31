@@ -1,0 +1,1999 @@
+<!DOCTYPE html>
+<html lang="en" data-bt-modern="off" data-bt-theme="light" data-fc-beat="stock">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Furcoat Demo — Sanitized Bear Tracks Mock Dashboard (Zero PII)</title>
+    <link rel="stylesheet" href="furcoat-morph.css" />
+    <style>
+      /* =====================================================================
+         Zero-PII Offline Mock Dashboard — Stock Bear Tracks + Furcoat M3 Demo
+         Zero external requests, zero CDN fonts, zero live portal connections.
+         ===================================================================== */
+      :root {
+        --fc-font: "Roboto", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        --fc-surface: #f8faf9;
+        --fc-surface-low: #f1f4f2;
+        --fc-surface-high: #e5eae7;
+        --fc-surface-card: #ffffff;
+        --fc-surface-hover: #dde4e0;
+        --fc-on-surface: #191c1a;
+        --fc-on-surface-variant: #4f5750;
+        --fc-primary: #007c41;
+        --fc-primary-dark: #005229;
+        --fc-primary-container: #b8f0cd;
+        --fc-on-primary-container: #00210e;
+        --fc-gold: #ffdb05;
+        --fc-outline: #c1c9c1;
+        --fc-divider: #d6ddd8;
+        --fc-shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.06);
+        --fc-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+        --fc-shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.22);
+        --fc-spring: cubic-bezier(0.2, 0.9, 0.25, 1.02);
+        --fc-ease: cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      :root[data-bt-theme="dark"] {
+        --fc-surface: #131314;
+        --fc-surface-low: #1b1c1d;
+        --fc-surface-high: #282a2c;
+        --fc-surface-card: #1e1f20;
+        --fc-surface-hover: #2d2f31;
+        --fc-on-surface: #e8eaed;
+        --fc-on-surface-variant: #9aa0a6;
+        --fc-primary: #6fdba0;
+        --fc-primary-dark: #005229;
+        --fc-primary-container: #005229;
+        --fc-on-primary-container: #c5f7d8;
+        --fc-outline: #444746;
+        --fc-divider: #333537;
+        --fc-shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.32);
+        --fc-shadow: 0 16px 40px rgba(0, 0, 0, 0.48);
+        --fc-shadow-lg: 0 28px 72px rgba(0, 0, 0, 0.65);
+      }
+
+      * { box-sizing: border-box; }
+
+      html, body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        font-family: var(--fc-font);
+        background: #e7efe4;
+        color: #191c1a;
+        overflow: hidden;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      :root[data-bt-modern="on"] body {
+        background: var(--fc-surface);
+        color: var(--fc-on-surface);
+      }
+
+      button { font-family: inherit; }
+
+      /* Camera stage for smooth trailer push-in / pull-back */
+      .camera-stage {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        transition: transform 900ms var(--fc-ease), filter 450ms ease;
+        transform-origin: center center;
+      }
+
+      .camera-stage.cam-push {
+        transform: scale(1.035);
+      }
+
+      .camera-stage.cam-fab-focus {
+        transform: scale(1.06) translate(-1.5%, -1.5%);
+        transform-origin: 92% 92%;
+      }
+
+      .camera-stage.cam-calendar-zoom {
+        transform: scale(1.02);
+        transform-origin: 55% 42%;
+      }
+
+      /* =====================================================================
+         1. STOCK LEGACY BEAR TRACKS DESKTOP DASHBOARD
+         Faithful recreation of screenshot geometry with zero PII.
+         ===================================================================== */
+      .stock-shell {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        background: #e7efe4;
+        color: #111812;
+        overflow-y: auto;
+        transition: opacity 280ms ease;
+      }
+
+      :root[data-bt-modern="on"] .stock-shell {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .stock-topbar {
+        height: 46px;
+        min-height: 46px;
+        background: #007c41;
+        color: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 18px 0 10px;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.14);
+      }
+
+      .stock-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .stock-brand-divider {
+        width: 1px;
+        height: 22px;
+        background: rgba(255, 255, 255, 0.35);
+        margin-left: 8px;
+      }
+
+      .stock-brand-text {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.02;
+        font-weight: 700;
+        font-size: 13px;
+        letter-spacing: 0.03em;
+      }
+
+      .stock-brand-text span:last-child {
+        font-size: 11px;
+        letter-spacing: 0.04em;
+        opacity: 0.95;
+      }
+
+      .stock-top-icons {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+      }
+
+      .stock-icon-btn {
+        background: transparent;
+        border: none;
+        color: #ffffff;
+        cursor: pointer;
+        padding: 4px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 3px;
+      }
+
+      .stock-icon-btn:hover { background: rgba(255, 255, 255, 0.14); }
+
+      .stock-subheader {
+        height: 44px;
+        min-height: 44px;
+        background: #e7efe4;
+        border-bottom: 1px solid #aeb8aa;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .stock-dropdown {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 14px;
+        background: transparent;
+        border: 1px solid #cbd4c8;
+        border-radius: 3px;
+        font-size: 20px;
+        font-weight: 700;
+        color: #2c2f2d;
+        cursor: default;
+      }
+
+      .stock-canvas {
+        flex: 1;
+        padding: 46px 40px 80px;
+      }
+
+      .stock-grid {
+        max-width: 1390px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 44px 36px;
+      }
+
+      .stock-tile {
+        background: #ffffff;
+        border: 1px solid #b8c2b7;
+        border-radius: 4px;
+        min-height: 188px;
+        padding: 12px 16px 14px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        text-align: center;
+        cursor: pointer;
+        box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+        transition: border-color 140ms ease, box-shadow 140ms ease;
+      }
+
+      .stock-tile:hover {
+        border-color: #7c8a7a;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      }
+
+      .stock-tile-title {
+        font-size: 13.5px;
+        font-weight: 700;
+        color: #111812;
+        margin: 0;
+      }
+
+      .stock-tile-icon {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 8px 0;
+      }
+
+      .stock-tile-sub {
+        font-size: 12.5px;
+        color: #363d37;
+        min-height: 16px;
+      }
+
+      /* Floating bottom-right Enable Furcoat FAB (matches src/content.js) */
+      .restore-fab {
+        position: fixed;
+        right: 22px;
+        bottom: 22px;
+        z-index: 2147483400;
+        appearance: none;
+        border: 1px solid rgba(0, 124, 65, 0.25);
+        background: #007c41;
+        color: #ffffff;
+        border-radius: 9999px;
+        padding: 12px 22px;
+        min-height: 48px;
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+        cursor: pointer;
+        box-shadow: 0 10px 28px rgba(0, 82, 41, 0.36);
+        transition: transform 220ms var(--fc-spring), filter 160ms ease, opacity 220ms ease, box-shadow 220ms ease;
+      }
+
+      .restore-fab::before {
+        content: "";
+        position: absolute;
+        inset: -5px;
+        border-radius: 9999px;
+        border: 2px solid rgba(255, 219, 5, 0.65);
+        opacity: 0;
+        transform: scale(0.95);
+        animation: fab-halo 2.6s ease-in-out infinite;
+        pointer-events: none;
+      }
+
+      @keyframes fab-halo {
+        0%, 100% { opacity: 0; transform: scale(0.96); }
+        45% { opacity: 0.85; transform: scale(1.06); }
+        70% { opacity: 0; transform: scale(1.16); }
+      }
+
+      .restore-fab:hover {
+        filter: brightness(1.08);
+        transform: translateY(-2px) scale(1.03);
+        box-shadow: 0 14px 36px rgba(0, 82, 41, 0.44);
+      }
+
+      .restore-fab:active { transform: scale(0.96); }
+
+      :root[data-bt-modern="on"] .restore-fab {
+        opacity: 0;
+        transform: scale(0.8);
+        pointer-events: none;
+      }
+
+      /* =====================================================================
+         2. MODERNIZED FURCOAT M3 SHELL (Matches src/home.js & src/schedule.js)
+         ===================================================================== */
+      .modern-shell {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        background: var(--fc-surface);
+        color: var(--fc-on-surface);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 280ms ease;
+        overflow: hidden;
+      }
+
+      :root[data-bt-modern="on"] .modern-shell {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .m3-topbar {
+        height: 64px;
+        min-height: 64px;
+        padding: 0 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        background: var(--fc-surface);
+        border-bottom: 1px solid var(--fc-divider);
+        flex-shrink: 0;
+      }
+
+      .m3-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 19px;
+        font-weight: 500;
+        letter-spacing: -0.02em;
+      }
+
+      .m3-brand-dot {
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        background: var(--fc-primary);
+        box-shadow: 0 0 0 4px color-mix(in srgb, var(--fc-primary) 18%, transparent);
+      }
+
+      .m3-brand-sub {
+        font-size: 14px;
+        font-weight: 400;
+        color: var(--fc-on-surface-variant);
+      }
+
+      .m3-topbar-right {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .m3-pill-btn {
+        appearance: none;
+        border: 1px solid var(--fc-outline);
+        background: var(--fc-surface-card);
+        color: var(--fc-on-surface);
+        border-radius: 9999px;
+        padding: 7px 14px;
+        min-height: 36px;
+        font-size: 13px;
+        font-weight: 500;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        cursor: pointer;
+        transition: background 150ms ease, border-color 150ms ease, transform 140ms var(--fc-spring);
+      }
+
+      .m3-pill-btn:hover {
+        background: var(--fc-surface-high);
+        border-color: var(--fc-primary);
+      }
+
+      .m3-pill-btn--primary {
+        background: var(--fc-primary);
+        color: #ffffff;
+        border-color: var(--fc-primary);
+      }
+
+      :root[data-bt-theme="dark"] .m3-pill-btn--primary {
+        color: #00210e;
+      }
+
+      .m3-pill-btn--primary:hover {
+        filter: brightness(1.08);
+        background: var(--fc-primary);
+      }
+
+      .m3-avatar-ring {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        padding: 2px;
+        background: linear-gradient(135deg, #007c41 0%, #3b82f6 55%, #ffdb05 100%);
+        display: inline-flex;
+        cursor: pointer;
+        border: none;
+      }
+
+      .m3-avatar-inner {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        background: var(--fc-surface-high);
+        color: var(--fc-on-surface);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      .m3-body {
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        overflow: hidden;
+      }
+
+      /* Left Pill Navigation Rail */
+      .m3-rail {
+        width: 248px;
+        min-width: 248px;
+        padding: 16px 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        background: var(--fc-surface);
+        border-right: 1px solid var(--fc-divider);
+        overflow-y: auto;
+      }
+
+      .m3-nav-item {
+        appearance: none;
+        border: none;
+        background: transparent;
+        color: var(--fc-on-surface);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 8px 14px 8px 8px;
+        border-radius: 9999px;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        text-align: left;
+        min-height: 44px;
+        transition: background 150ms ease, color 150ms ease, transform 150ms var(--fc-spring);
+      }
+
+      .m3-nav-item:hover { background: var(--fc-surface-high); }
+
+      .m3-nav-item.active {
+        background: var(--fc-primary-container);
+        color: var(--fc-on-primary-container);
+      }
+
+      .m3-nav-badge {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .m3-main {
+        flex: 1;
+        min-width: 0;
+        overflow-y: auto;
+        padding: 28px 36px 84px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      /* Views inside modernized shell */
+      .m3-view {
+        display: none;
+        width: 100%;
+        max-width: 980px;
+        animation: fc-view-in 380ms var(--fc-ease);
+      }
+
+      .m3-view.active { display: block; }
+
+      @keyframes fc-view-in {
+        from { opacity: 0; transform: translateY(10px) scale(0.99); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+      }
+
+      /* Home View (Google Account Hero + Search + Chips + Cards) */
+      .m3-hero {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        margin: 8px 0 24px;
+      }
+
+      .m3-hero-avatar {
+        width: 84px;
+        height: 84px;
+        border-radius: 50%;
+        padding: 3px;
+        background: linear-gradient(135deg, #007c41 0%, #3b82f6 55%, #ffdb05 100%);
+        margin-bottom: 12px;
+        box-shadow: var(--fc-shadow-sm);
+      }
+
+      .m3-hero-avatar-inner {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        background: var(--fc-surface-high);
+        color: var(--fc-on-surface);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 32px;
+        font-weight: 500;
+      }
+
+      .m3-status-pill {
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--fc-on-surface-variant);
+        background: var(--fc-surface-high);
+        border: 1px solid var(--fc-outline);
+        border-radius: 9999px;
+        padding: 4px 12px;
+        margin-bottom: 10px;
+      }
+
+      .m3-greeting {
+        font-size: 30px;
+        font-weight: 400;
+        letter-spacing: -0.025em;
+        margin: 0;
+      }
+
+      .m3-subgreeting {
+        font-size: 14px;
+        color: var(--fc-on-surface-variant);
+        margin: 6px 0 0;
+      }
+
+      /* Full-pill Search Bar */
+      .m3-search-trigger {
+        width: 100%;
+        max-width: 580px;
+        margin: 0 auto 16px;
+        height: 50px;
+        border-radius: 9999px;
+        background: var(--fc-surface-high);
+        border: 1px solid transparent;
+        padding: 0 20px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: var(--fc-on-surface-variant);
+        font-size: 15px;
+        cursor: pointer;
+        transition: background 150ms ease, box-shadow 180ms ease, border-color 150ms ease;
+      }
+
+      .m3-search-trigger:hover {
+        background: var(--fc-surface-card);
+        border-color: var(--fc-outline);
+        box-shadow: var(--fc-shadow-sm);
+      }
+
+      .m3-search-kbd {
+        margin-left: auto;
+        font-size: 11px;
+        font-weight: 600;
+        padding: 3px 8px;
+        border-radius: 6px;
+        background: var(--fc-surface-card);
+        border: 1px solid var(--fc-outline);
+        color: var(--fc-on-surface-variant);
+      }
+
+      .m3-chips {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+        margin-bottom: 28px;
+      }
+
+      .m3-chip {
+        appearance: none;
+        border: 1px solid var(--fc-outline);
+        background: var(--fc-surface-card);
+        color: var(--fc-on-surface);
+        border-radius: 9999px;
+        padding: 7px 14px;
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition: background 140ms ease, border-color 140ms ease, transform 140ms var(--fc-spring);
+      }
+
+      .m3-chip:hover {
+        background: var(--fc-primary-container);
+        color: var(--fc-on-primary-container);
+        border-color: var(--fc-primary);
+        transform: translateY(-1px);
+      }
+
+      .m3-card-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .m3-card {
+        background: var(--fc-surface-card);
+        border: 1px solid var(--fc-divider);
+        border-radius: 20px;
+        padding: 18px 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        cursor: pointer;
+        text-align: left;
+        box-shadow: var(--fc-shadow-sm);
+        transition: transform 200ms var(--fc-spring), box-shadow 200ms ease, border-color 160ms ease;
+      }
+
+      .m3-card:hover {
+        transform: translateY(-3px);
+        box-shadow: var(--fc-shadow);
+        border-color: var(--fc-primary);
+      }
+
+      .m3-card-head {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .m3-card-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 14px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .m3-card-title {
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--fc-on-surface);
+        margin: 0;
+      }
+
+      .m3-card-sub {
+        font-size: 13px;
+        color: var(--fc-on-surface-variant);
+        margin: 0;
+        line-height: 1.4;
+      }
+
+      /* =====================================================================
+         3. CALENDAR VIEW (Matches src/schedule.js COURSE_COLORS + .ics)
+         ===================================================================== */
+      .cal-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 18px;
+      }
+
+      .cal-title-block h2 {
+        margin: 0;
+        font-size: 24px;
+        font-weight: 500;
+        letter-spacing: -0.02em;
+      }
+
+      .cal-title-block p {
+        margin: 3px 0 0;
+        font-size: 13px;
+        color: var(--fc-on-surface-variant);
+      }
+
+      .cal-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .day-switcher {
+        display: inline-flex;
+        background: var(--fc-surface-low);
+        border: 1px solid var(--fc-outline);
+        border-radius: 9999px;
+        padding: 3px;
+        gap: 2px;
+      }
+
+      .day-btn {
+        appearance: none;
+        border: none;
+        background: transparent;
+        color: var(--fc-on-surface-variant);
+        padding: 6px 12px;
+        border-radius: 9999px;
+        font-size: 12.5px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background 140ms ease, color 140ms ease;
+      }
+
+      .day-btn.active {
+        background: var(--fc-primary-container);
+        color: var(--fc-on-primary-container);
+      }
+
+      .cal-card {
+        background: var(--fc-surface-card);
+        border: 1px solid var(--fc-divider);
+        border-radius: 22px;
+        box-shadow: var(--fc-shadow);
+        overflow: hidden;
+      }
+
+      .cal-grid-wrap {
+        overflow-x: auto;
+      }
+
+      .cal-header-row {
+        display: grid;
+        grid-template-columns: 58px repeat(var(--cal-cols, 5), minmax(0, 1fr));
+        background: var(--fc-surface-low);
+        border-bottom: 1px solid var(--fc-divider);
+      }
+
+      .cal-header-cell {
+        padding: 12px 8px;
+        font-size: 12.5px;
+        font-weight: 600;
+        text-align: center;
+        color: var(--fc-on-surface-variant);
+        border-left: 1px solid var(--fc-divider);
+      }
+
+      .cal-header-cell:first-child { border-left: none; }
+
+      .cal-header-cell.today {
+        color: var(--fc-primary);
+      }
+
+      .cal-body-grid {
+        position: relative;
+        display: grid;
+        grid-template-columns: 58px repeat(var(--cal-cols, 5), minmax(0, 1fr));
+        height: 576px; /* 9 hours (8AM-5PM) * 64px */
+      }
+
+      .cal-times-col {
+        position: relative;
+        background: var(--fc-surface-low);
+      }
+
+      .cal-time-label {
+        position: absolute;
+        right: 8px;
+        transform: translateY(-50%);
+        font-size: 11px;
+        font-weight: 500;
+        color: var(--fc-on-surface-variant);
+      }
+
+      .cal-day-col {
+        position: relative;
+        border-left: 1px solid var(--fc-divider);
+        background-image: linear-gradient(to bottom, var(--fc-divider) 1px, transparent 1px);
+        background-size: 100% 64px;
+      }
+
+      .cal-event {
+        position: absolute;
+        left: 5px;
+        right: 5px;
+        border-radius: 10px;
+        padding: 5px 8px;
+        border-left: 4px solid var(--ev-accent);
+        background: var(--ev-bg);
+        color: var(--ev-fg);
+        font-size: 11.5px;
+        line-height: 1.22;
+        cursor: pointer;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+        transition: transform 180ms var(--fc-spring), box-shadow 180ms ease;
+        overflow: hidden;
+      }
+
+      .cal-event:hover {
+        transform: translateY(-2px) scale(1.015);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+        z-index: 4;
+      }
+
+      .cal-event-code { font-weight: 700; display: block; font-size: 12px; }
+      .cal-event-meta { opacity: 0.85; font-size: 11px; display: block; margin-top: 2px; }
+
+      .ics-toast {
+        margin-top: 12px;
+        font-size: 12.5px;
+        color: var(--fc-on-surface-variant);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 16px;
+        background: var(--fc-surface-low);
+        border: 1px solid var(--fc-divider);
+        border-radius: 14px;
+      }
+
+      .ics-toast strong { color: var(--fc-primary); }
+
+      /* =====================================================================
+         4. SEARCH OVERLAY (Command Palette style)
+         ===================================================================== */
+      .search-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 2147483450;
+        background: rgba(15, 23, 18, 0.42);
+        backdrop-filter: blur(8px);
+        display: none;
+        align-items: flex-start;
+        justify-content: center;
+        padding: 96px 16px 24px;
+      }
+
+      .search-backdrop.open {
+        display: flex;
+        animation: fade-in 180ms ease;
+      }
+
+      @keyframes fade-in {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+
+      .search-modal {
+        width: 100%;
+        max-width: 600px;
+        background: var(--fc-surface-card);
+        color: var(--fc-on-surface);
+        border: 1px solid var(--fc-outline);
+        border-radius: 26px;
+        box-shadow: var(--fc-shadow-lg);
+        overflow: hidden;
+        animation: modal-pop 240ms var(--fc-spring);
+      }
+
+      @keyframes modal-pop {
+        from { opacity: 0; transform: translateY(-12px) scale(0.96); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+      }
+
+      .search-modal-head {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 20px;
+        border-bottom: 1px solid var(--fc-divider);
+      }
+
+      .search-modal-input {
+        flex: 1;
+        border: none;
+        background: transparent;
+        color: var(--fc-on-surface);
+        font-size: 16px;
+        outline: none;
+        font-family: inherit;
+      }
+
+      .search-results {
+        max-height: 360px;
+        overflow-y: auto;
+        padding: 10px 10px 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .search-result-item {
+        appearance: none;
+        width: 100%;
+        border: none;
+        background: transparent;
+        color: var(--fc-on-surface);
+        border-radius: 14px;
+        padding: 11px 14px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-align: left;
+        cursor: pointer;
+        transition: background 120ms ease;
+      }
+
+      .search-result-item:hover,
+      .search-result-item.active {
+        background: var(--fc-primary-container);
+        color: var(--fc-on-primary-container);
+      }
+
+      .search-result-title { font-size: 14px; font-weight: 600; display: block; }
+      .search-result-sub { font-size: 12px; opacity: 0.78; display: block; margin-top: 1px; }
+
+      .search-badge {
+        margin-left: auto;
+        font-size: 11px;
+        font-weight: 600;
+        padding: 3px 9px;
+        border-radius: 9999px;
+        background: var(--fc-surface-high);
+        color: var(--fc-on-surface-variant);
+      }
+
+      /* =====================================================================
+         5. MOBILE 390x844 FRAME SHOWCASE (Beat 5)
+         ===================================================================== */
+      .mobile-showcase {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        padding: 4px 0 12px;
+      }
+
+      .phone-frame {
+        width: 390px;
+        height: 680px;
+        max-height: 76vh;
+        border-radius: 42px;
+        border: 10px solid #1e2420;
+        background: var(--fc-surface);
+        box-shadow: var(--fc-shadow-lg), 0 0 0 1px rgba(255, 255, 255, 0.14);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .phone-notch {
+        width: 110px;
+        height: 22px;
+        background: #1e2420;
+        border-radius: 0 0 14px 14px;
+        margin: 0 auto;
+        flex-shrink: 0;
+      }
+
+      .phone-content {
+        flex: 1;
+        overflow-y: auto;
+        padding: 14px 16px 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .phone-topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .phone-chips {
+        display: flex;
+        gap: 8px;
+        overflow-x: auto;
+        padding-bottom: 4px;
+      }
+
+      .phone-card {
+        background: var(--fc-surface-card);
+        border: 1px solid var(--fc-divider);
+        border-radius: 18px;
+        padding: 14px;
+      }
+
+      .phone-event {
+        border-left: 4px solid var(--ev-accent);
+        background: var(--ev-bg);
+        color: var(--ev-fg);
+        border-radius: 10px;
+        padding: 10px 12px;
+        font-size: 13px;
+        margin-top: 8px;
+      }
+
+      /* =====================================================================
+         6. PRIVACY & SAFETY CONTROLS VIEW (Beat 6)
+         ===================================================================== */
+      .privacy-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        margin-top: 16px;
+      }
+
+      .privacy-card {
+        background: var(--fc-surface-card);
+        border: 1px solid var(--fc-divider);
+        border-radius: 22px;
+        padding: 20px 22px;
+        box-shadow: var(--fc-shadow-sm);
+      }
+
+      .privacy-card h3 {
+        margin: 0 0 6px;
+        font-size: 16px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .privacy-card p {
+        margin: 0;
+        font-size: 13.5px;
+        line-height: 1.5;
+        color: var(--fc-on-surface-variant);
+      }
+
+      .toggle-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--fc-divider);
+        gap: 12px;
+      }
+
+      .toggle-row:last-child { border-bottom: none; padding-bottom: 0; }
+
+      .m3-switch {
+        width: 48px;
+        height: 28px;
+        border-radius: 9999px;
+        background: var(--fc-surface-high);
+        border: 1px solid var(--fc-outline);
+        position: relative;
+        cursor: pointer;
+        flex-shrink: 0;
+        transition: background 160ms ease, border-color 160ms ease;
+      }
+
+      .m3-switch::after {
+        content: "";
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        top: 3px;
+        left: 3px;
+        border-radius: 50%;
+        background: var(--fc-on-surface-variant);
+        transition: transform 180ms var(--fc-spring), background 160ms ease;
+      }
+
+      .m3-switch.on {
+        background: var(--fc-primary);
+        border-color: var(--fc-primary);
+      }
+
+      .m3-switch.on::after {
+        transform: translateX(20px);
+        background: #ffffff;
+      }
+
+      .status-badge-zero {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 12px;
+        border-radius: 9999px;
+        background: var(--fc-primary-container);
+        color: var(--fc-on-primary-container);
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      /* =====================================================================
+         7. END CARD SLATE (1:24–1:30)
+         ===================================================================== */
+      .end-slate {
+        position: fixed;
+        inset: 0;
+        z-index: 2147483480;
+        background: radial-gradient(circle at 50% 42%, #0a3c22 0%, #0d1410 68%, #070a08 100%);
+        color: #f4f7f5;
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 32px;
+      }
+
+      .end-slate.open {
+        display: flex;
+        animation: fade-in 480ms var(--fc-ease);
+      }
+
+      .end-spark {
+        width: 68px;
+        height: 68px;
+        margin-bottom: 18px;
+        filter: drop-shadow(0 0 28px rgba(255, 219, 5, 0.55));
+        animation: spark-pop 700ms var(--fc-spring);
+      }
+
+      @keyframes spark-pop {
+        from { opacity: 0; transform: scale(0.5) rotate(-18deg); }
+        to { opacity: 1; transform: scale(1) rotate(0); }
+      }
+
+      .end-wordmark {
+        font-size: clamp(46px, 7vw, 78px);
+        font-weight: 700;
+        letter-spacing: -0.04em;
+        margin: 0;
+      }
+
+      .end-tagline {
+        font-size: 18px;
+        color: #c5e3d0;
+        margin: 10px 0 26px;
+        font-weight: 400;
+      }
+
+      .end-pills {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+      }
+
+      .end-pill {
+        padding: 7px 16px;
+        border-radius: 9999px;
+        border: 1px solid rgba(111, 219, 160, 0.4);
+        background: rgba(0, 124, 65, 0.2);
+        color: #c5f7d8;
+        font-size: 13px;
+        font-weight: 500;
+      }
+
+      /* =====================================================================
+         DEMO DIRECTOR HUD (Toggle with 'H' for clean recording)
+         ===================================================================== */
+      .director-hud {
+        position: fixed;
+        left: 16px;
+        bottom: 16px;
+        z-index: 2147483550;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 8px;
+        background: rgba(20, 24, 21, 0.88);
+        color: #f1f5f2;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 9999px;
+        backdrop-filter: blur(12px);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+        font-size: 12px;
+        transition: opacity 200ms ease, transform 200ms ease;
+      }
+
+      .director-hud.hidden {
+        opacity: 0;
+        transform: translateY(20px);
+        pointer-events: none;
+      }
+
+      .hud-btn {
+        appearance: none;
+        border: none;
+        background: transparent;
+        color: #d7e0da;
+        padding: 6px 10px;
+        border-radius: 9999px;
+        font-size: 11.5px;
+        font-weight: 500;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background 120ms ease, color 120ms ease;
+      }
+
+      .hud-btn:hover { background: rgba(255, 255, 255, 0.12); color: #ffffff; }
+      .hud-btn.active { background: #007c41; color: #ffffff; }
+      .hud-btn--play { background: #ffdb05; color: #191c1a; font-weight: 700; }
+      .hud-btn--play:hover { background: #ffe548; color: #191c1a; }
+
+      .hud-sep {
+        width: 1px;
+        height: 16px;
+        background: rgba(255, 255, 255, 0.18);
+        margin: 0 2px;
+      }
+
+      .hud-timer {
+        font-variant-numeric: tabular-nums;
+        font-size: 11.5px;
+        color: #6fdba0;
+        padding: 0 6px;
+        font-weight: 600;
+      }
+
+      /* Natural responsive layout for direct 390x844 mobile viewport capture */
+      @media (max-width: 720px) {
+        .stock-canvas { padding: 18px 14px 80px; }
+        .stock-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+        .stock-tile { min-height: 148px; }
+        .m3-rail { display: none; }
+        .m3-main { padding: 16px 14px 88px; }
+        .m3-card-grid { grid-template-columns: 1fr; }
+        .privacy-grid { grid-template-columns: 1fr; }
+        .m3-brand-sub { display: none; }
+        .m3-greeting { font-size: 24px; }
+        .director-hud { display: none; }
+        .phone-frame {
+          width: 100%;
+          height: auto;
+          max-height: none;
+          border: none;
+          border-radius: 0;
+          box-shadow: none;
+        }
+        .phone-notch { display: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="camera-stage" id="camera-stage">
+      <!-- ===============================================================
+           STOCK BEAR TRACKS DESKTOP DASHBOARD (0:00–0:15)
+           =============================================================== -->
+      <section class="stock-shell" id="stock-shell" aria-label="Stock Bear Tracks Dashboard (Mock)">
+        <header class="stock-topbar">
+          <div class="stock-brand">
+            <!-- Inline SVG shield emblem (zero external images) -->
+            <svg width="26" height="28" viewBox="0 0 26 28" aria-hidden="true">
+              <path d="M2 2h22v12c0 6.8-4.8 10.6-11 12C6.8 24.6 2 20.8 2 14V2z" fill="#ffdb05" stroke="#ffffff" stroke-width="1.2"/>
+              <path d="M5 5h16v8.5c0 4.6-3.2 7.5-8 8.8-4.8-1.3-8-4.2-8-8.8V5z" fill="#007c41"/>
+              <path d="M8 10h10M8 14h10M13 7v11" stroke="#ffdb05" stroke-width="1.6"/>
+            </svg>
+            <div class="stock-brand-text">
+              <span>UNIVERSITY</span>
+              <span>OF ALBERTA</span>
+            </div>
+            <div class="stock-brand-divider"></div>
+          </div>
+          <div class="stock-top-icons">
+            <button type="button" class="stock-icon-btn" title="Home" aria-label="Home">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M3 10.5L12 3l9 7.5V21h-6v-6H9v6H3V10.5z"/>
+              </svg>
+            </button>
+            <button type="button" class="stock-icon-btn" title="Actions" aria-label="Actions">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <circle cx="12" cy="5" r="2"/>
+                <circle cx="12" cy="12" r="2"/>
+                <circle cx="12" cy="19" r="2"/>
+              </svg>
+            </button>
+          </div>
+        </header>
+
+        <div class="stock-subheader">
+          <div class="stock-dropdown">
+            <span>Bear Tracks</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+              <path d="M6 9l6 6 6-6"/>
+            </svg>
+          </div>
+        </div>
+
+        <main class="stock-canvas">
+          <div class="stock-grid" id="stock-grid"></div>
+        </main>
+      </section>
+
+      <!-- ===============================================================
+           MODERNIZED FURCOAT M3 SHELL (0:15–1:30)
+           =============================================================== -->
+      <section class="modern-shell" id="modern-shell" aria-label="Furcoat Modernized Dashboard">
+        <header class="m3-topbar">
+          <div class="m3-brand">
+            <span class="m3-brand-dot" aria-hidden="true"></span>
+            <span>Furcoat</span>
+            <span class="m3-brand-sub">Bear Tracks · M3</span>
+          </div>
+          <div class="m3-topbar-right">
+            <button type="button" class="m3-pill-btn" id="btn-theme-toggle" title="Toggle Light / Dark theme">
+              <span id="theme-label">Dark</span>
+            </button>
+            <button type="button" class="m3-pill-btn" id="btn-open-privacy">Privacy</button>
+            <button type="button" class="m3-pill-btn" id="btn-open-mobile">Mobile 390×844</button>
+            <button type="button" class="m3-avatar-ring" id="btn-avatar" title="Demo Student Profile">
+              <span class="m3-avatar-inner">A</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="m3-body">
+          <nav class="m3-rail" id="m3-rail" aria-label="Primary navigation"></nav>
+
+          <main class="m3-main">
+            <!-- VIEW: HOME -->
+            <div class="m3-view active" id="view-home">
+              <div class="m3-hero">
+                <div class="m3-hero-avatar">
+                  <div class="m3-hero-avatar-inner">A</div>
+                </div>
+                <span class="m3-status-pill">Fall 2026 · BSc Demo · Zero PII</span>
+                <h1 class="m3-greeting">Welcome, Alex Student</h1>
+                <p class="m3-subgreeting">student.demo@example.edu · Client-side Material 3 shell</p>
+              </div>
+
+              <button type="button" class="m3-search-trigger" id="btn-search-trigger">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+                </svg>
+                <span>Search Bear Tracks, courses, rooms, or actions…</span>
+                <span class="m3-search-kbd">Ctrl K</span>
+              </button>
+
+              <div class="m3-chips">
+                <button type="button" class="m3-chip" data-jump="calendar">Weekly Schedule</button>
+                <button type="button" class="m3-chip" data-jump="search">Quick Find</button>
+                <button type="button" class="m3-chip" data-jump="mobile">Mobile Preview</button>
+                <button type="button" class="m3-chip" data-jump="privacy">Zero-Telemetry</button>
+              </div>
+
+              <div class="m3-card-grid" id="m3-home-cards"></div>
+            </div>
+
+            <!-- VIEW: CALENDAR -->
+            <div class="m3-view" id="view-calendar">
+              <div class="cal-toolbar">
+                <div class="cal-title-block">
+                  <h2>My Schedule · Fall 2026</h2>
+                  <p>Generic placeholder courses · Read-only DOM parser · RFC 5545 export</p>
+                </div>
+                <div class="cal-actions">
+                  <div class="day-switcher" role="group" aria-label="Filter day">
+                    <button type="button" class="day-btn active" data-day="all">Week</button>
+                    <button type="button" class="day-btn" data-day="0">Mon</button>
+                    <button type="button" class="day-btn" data-day="1">Tue</button>
+                    <button type="button" class="day-btn" data-day="2">Wed</button>
+                    <button type="button" class="day-btn" data-day="3">Thu</button>
+                    <button type="button" class="day-btn" data-day="4">Fri</button>
+                  </div>
+                  <button type="button" class="m3-pill-btn m3-pill-btn--primary" id="btn-export-ics">
+                    Export .ics
+                  </button>
+                </div>
+              </div>
+
+              <div class="cal-card">
+                <div class="cal-grid-wrap">
+                  <div class="cal-header-row" id="cal-header-row"></div>
+                  <div class="cal-body-grid" id="cal-body-grid"></div>
+                </div>
+              </div>
+
+              <div class="ics-toast" id="ics-toast">
+                <span>Local RFC 5545 calendar generator ready · <strong>Zero network calls</strong></span>
+                <span id="ics-status">5 placeholder courses loaded</span>
+              </div>
+            </div>
+
+            <!-- VIEW: MOBILE SHOWCASE -->
+            <div class="m3-view" id="view-mobile">
+              <div class="mobile-showcase">
+                <div class="phone-frame" aria-label="390 by 844 mobile viewport preview">
+                  <div class="phone-notch" aria-hidden="true"></div>
+                  <div class="phone-content">
+                    <div class="phone-topbar">
+                      <div class="m3-brand" style="font-size:16px">
+                        <span class="m3-brand-dot"></span>
+                        <span>Furcoat</span>
+                      </div>
+                      <span class="status-badge-zero">390×844</span>
+                    </div>
+                    <div class="m3-hero" style="margin:6px 0 6px">
+                      <div class="m3-hero-avatar" style="width:64px;height:64px;margin-bottom:8px">
+                        <div class="m3-hero-avatar-inner" style="font-size:24px">A</div>
+                      </div>
+                      <div class="m3-status-pill" style="margin-bottom:6px">Fall 2026 · Demo</div>
+                      <h2 class="m3-greeting" style="font-size:22px">Welcome, Alex</h2>
+                    </div>
+                    <button type="button" class="m3-search-trigger" style="height:44px;margin:0;font-size:13.5px" data-jump="search">
+                      <span>Search courses &amp; tiles…</span>
+                    </button>
+                    <div class="phone-chips">
+                      <button type="button" class="m3-chip" style="padding:6px 12px;font-size:12px">Schedule</button>
+                      <button type="button" class="m3-chip" style="padding:6px 12px;font-size:12px">Grades</button>
+                      <button type="button" class="m3-chip" style="padding:6px 12px;font-size:12px">Tasks</button>
+                      <button type="button" class="m3-chip" style="padding:6px 12px;font-size:12px">Privacy</button>
+                    </div>
+                    <div class="phone-card">
+                      <strong style="font-size:14px">Monday Classes</strong>
+                      <div class="phone-event" style="--ev-bg:#e3f0ff;--ev-fg:#0d305c;--ev-accent:#8ab4f8">
+                        <strong>CMPUT 101 · 9:00–9:50 AM</strong><br/>ETLC E1-001 · Dr. A. Rivera
+                      </div>
+                      <div class="phone-event" style="--ev-bg:#dff5e4;--ev-fg:#0c3d1e;--ev-accent:#81c995">
+                        <strong>MATH 114 · 11:00–11:50 AM</strong><br/>CCIS 1-140 · Prof. M. Chen
+                      </div>
+                      <div class="phone-event" style="--ev-bg:#efe5ff;--ev-fg:#31105e;--ev-accent:#c58af9">
+                        <strong>ASTRO 101 · 1:00–1:50 PM</strong><br/>TORY 1-02 · Dr. K. Brooks
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- VIEW: PRIVACY & SAFETY -->
+            <div class="m3-view" id="view-privacy">
+              <div class="cal-toolbar">
+                <div class="cal-title-block">
+                  <h2>Privacy &amp; Safety Controls</h2>
+                  <p>100% client-side extension · Never mutates PeopleSoft forms or postbacks</p>
+                </div>
+                <span class="status-badge-zero">0 Telemetry · 0 External Requests</span>
+              </div>
+
+              <div class="privacy-grid">
+                <div class="privacy-card">
+                  <h3>Local-Only Controls</h3>
+                  <div class="toggle-row">
+                    <div>
+                      <strong style="font-size:13.5px">Enable Furcoat Skin</strong>
+                      <p>Switch off anytime for instant stock Bear Tracks fallback.</p>
+                    </div>
+                    <button type="button" class="m3-switch on" id="sw-enable-furcoat" aria-label="Toggle Furcoat"></button>
+                  </div>
+                  <div class="toggle-row">
+                    <div>
+                      <strong style="font-size:13.5px">Local Profile Greeting</strong>
+                      <p>Opt-in only; cached inside browser local storage.</p>
+                    </div>
+                    <button type="button" class="m3-switch" id="sw-profile" aria-label="Toggle Local Profile Greeting"></button>
+                  </div>
+                  <div class="toggle-row">
+                    <div>
+                      <strong style="font-size:13.5px">External Telemetry</strong>
+                      <p>Disabled by architecture. No analytics endpoints exist.</p>
+                    </div>
+                    <button type="button" class="m3-switch" aria-disabled="true" style="opacity:0.55;cursor:not-allowed" aria-label="Telemetry disabled"></button>
+                  </div>
+                </div>
+
+                <div class="privacy-card">
+                  <h3>Instant Safety Fallback</h3>
+                  <p>Need stock Bear Tracks for a registration screen or screen share? Revert in one click with zero page reload and zero form mutation.</p>
+                  <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap">
+                    <button type="button" class="m3-pill-btn m3-pill-btn--primary" id="btn-revert-stock">
+                      Revert to Stock UI
+                    </button>
+                    <button type="button" class="m3-pill-btn" id="btn-show-endcard">
+                      Preview End Card
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </main>
+        </div>
+      </section>
+    </div>
+
+    <!-- Floating bottom-right Enable Furcoat pill (Beat 1 -> 2) -->
+    <button type="button" class="restore-fab" id="furcoat-restore-fab" title="Switch to Furcoat Material 3">
+      <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" fill="#ffdb05"/>
+      </svg>
+      <span>Enable Furcoat</span>
+    </button>
+
+    <!-- Search Command Overlay (Beat 4) -->
+    <div class="search-backdrop" id="search-backdrop" role="dialog" aria-modal="true" aria-label="Quick search">
+      <div class="search-modal">
+        <div class="search-modal-head">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="opacity:0.65" aria-hidden="true">
+            <path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+          </svg>
+          <input type="text" class="search-modal-input" id="search-input" placeholder="Search courses, rooms, tiles, or actions…" autocomplete="off" />
+          <button type="button" class="m3-pill-btn" id="btn-close-search" style="min-height:30px;padding:4px 10px;font-size:12px">Esc</button>
+        </div>
+        <div class="search-results" id="search-results"></div>
+      </div>
+    </div>
+
+    <!-- End Card Slate (1:24–1:30) -->
+    <div class="end-slate" id="end-slate" aria-label="Furcoat end card">
+      <svg class="end-spark" viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M24 2L29.8 18.2L46 24L29.8 29.8L24 46L18.2 29.8L2 24L18.2 18.2L24 2Z" fill="#ffdb05"/>
+      </svg>
+      <h1 class="end-wordmark">Furcoat</h1>
+      <p class="end-tagline">Material 3 modernization for Bear Tracks · Zero PII · 100% Client-Side</p>
+      <div class="end-pills">
+        <span class="end-pill">Instant Toggle</span>
+        <span class="end-pill">Calendar + .ics</span>
+        <span class="end-pill">Quick Search</span>
+        <span class="end-pill">Mobile 390×844</span>
+        <span class="end-pill">Zero Telemetry</span>
+      </div>
+      <button type="button" class="m3-pill-btn" id="btn-replay-trailer" style="margin-top:30px;background:rgba(255,255,255,0.1);color:#ffffff;border-color:rgba(255,255,255,0.28)">
+        Replay Demo
+      </button>
+    </div>
+
+    <!-- Compact Director HUD (press H to hide before recording) -->
+    <div class="director-hud" id="director-hud" role="toolbar" aria-label="Demo Director">
+      <button type="button" class="hud-btn active" data-beat="stock">1 Stock</button>
+      <button type="button" class="hud-btn" data-beat="morph">2 Morph</button>
+      <button type="button" class="hud-btn" data-beat="calendar">3 Calendar</button>
+      <button type="button" class="hud-btn" data-beat="search">4 Search</button>
+      <button type="button" class="hud-btn" data-beat="mobile">5 Mobile</button>
+      <button type="button" class="hud-btn" data-beat="privacy">6 Privacy</button>
+      <button type="button" class="hud-btn" data-beat="end">End</button>
+      <span class="hud-sep"></span>
+      <button type="button" class="hud-btn hud-btn--play" id="btn-play-90s">Play 90s</button>
+      <span class="hud-timer" id="hud-timer">00:00</span>
+      <button type="button" class="hud-btn" id="btn-hide-hud" title="Toggle HUD (H)">Hide (H)</button>
+    </div>
+
+    <script src="furcoat-morph.js"></script>
+    <script>
+      (() => {
+        const root = document.documentElement;
+        const cam = document.getElementById("camera-stage");
+        const fab = document.getElementById("furcoat-restore-fab");
+        const hud = document.getElementById("director-hud");
+        const searchBackdrop = document.getElementById("search-backdrop");
+        const searchInput = document.getElementById("search-input");
+        const searchResults = document.getElementById("search-results");
+        const endSlate = document.getElementById("end-slate");
+        const hudTimer = document.getElementById("hud-timer");
+
+        // Zero-PII placeholder tiles (matching screenshot structure)
+        const TILES = [
+          { id: "builder", title: "My Schedule Builder", sub: "Plan courses visually", badgeBg: "#c2e7ff", badgeFg: "#001d35", action: "calendar",
+            svg: '<svg width="74" height="70" viewBox="0 0 80 76"><rect x="10" y="12" width="46" height="44" rx="5" fill="#fff" stroke="#4f575f" stroke-width="2.4"/><path d="M10 24h46" stroke="#4f575f" stroke-width="2.2"/><rect x="10" y="12" width="46" height="12" rx="4" fill="#f7b6b6" stroke="#4f575f" stroke-width="2.4"/><path d="M21 7v9M45 7v9" stroke="#4f575f" stroke-width="2.6" stroke-linecap="round"/><g fill="#b8d0e8" stroke="#4f575f" stroke-width="1.2"><rect x="17" y="30" width="8" height="7"/><rect x="29" y="30" width="8" height="7"/><rect x="41" y="30" width="8" height="7"/><rect x="17" y="42" width="8" height="7"/><rect x="29" y="42" width="8" height="7"/></g><circle cx="56" cy="54" r="16" fill="#ffdf8a" stroke="#4f575f" stroke-width="2.4"/><path d="M56 44v10l6 4" fill="none" stroke="#4f575f" stroke-width="2.4" stroke-linecap="round"/></svg>' },
+          { id: "manage", title: "Manage Classes", sub: "Enroll, swap, or drop", badgeBg: "#d3e3fd", badgeFg: "#041e49", action: "home",
+            svg: '<svg width="74" height="70" viewBox="0 0 80 76"><rect x="14" y="10" width="38" height="48" rx="4" fill="#edf4fa" stroke="#4f575f" stroke-width="2.4"/><path d="M22 23h16M22 33h22M22 43h14" stroke="#4f575f" stroke-width="2.2" stroke-linecap="round"/><path d="M36 42L58 14l7 5-22 28-8 3 1-8z" fill="#9de0a8" stroke="#4f575f" stroke-width="2.2" stroke-linejoin="round"/><circle cx="56" cy="55" r="15" fill="#ffe58f" stroke="#4f575f" stroke-width="2.4"/><path d="M56 46v9l5 3" fill="none" stroke="#4f575f" stroke-width="2.2" stroke-linecap="round"/></svg>' },
+          { id: "schedule", title: "My Schedule & Exams", sub: "Weekly grid & .ics export", badgeBg: "#c4eed0", badgeFg: "#072711", action: "calendar",
+            svg: '<svg width="74" height="70" viewBox="0 0 80 76"><rect x="10" y="12" width="48" height="44" rx="5" fill="#fff" stroke="#4f575f" stroke-width="2.4"/><rect x="10" y="12" width="48" height="12" rx="4" fill="#f7b6b6" stroke="#4f575f" stroke-width="2.4"/><path d="M22 7v9M46 7v9" stroke="#4f575f" stroke-width="2.6" stroke-linecap="round"/><g fill="#d5e4f3" stroke="#4f575f" stroke-width="1.2"><rect x="18" y="30" width="8" height="7"/><rect x="30" y="30" width="8" height="7"/><rect x="42" y="30" width="8" height="7"/><rect x="18" y="42" width="8" height="7"/><rect x="30" y="42" width="8" height="7"/></g><path d="M38 56c6-9 14-12 22-12s16 3 22 12c-6 9-14 12-22 12s-16-3-22-12z" transform="translate(-8 -2) scale(0.92)" fill="#e1f2fe" stroke="#4f575f" stroke-width="2.2"/><circle cx="47" cy="50" r="6" fill="#7ec4eb" stroke="#4f575f" stroke-width="2"/></svg>' },
+          { id: "academic", title: "Academic Records", sub: "Grades & unofficial transcript", badgeBg: "#eaddff", badgeFg: "#21005d", action: "home",
+            svg: '<svg width="78" height="70" viewBox="0 0 84 72"><g stroke="#4f575f" stroke-width="2.2" fill="#e6ebef"><circle cx="22" cy="34" r="7"/><path d="M10 56c0-7 6-11 12-11s12 4 12 11z"/><circle cx="62" cy="34" r="7"/><path d="M50 56c0-7 6-11 12-11s12 4 12 11z"/><circle cx="42" cy="30" r="8"/><path d="M28 56c0-8 6-13 14-13s14 5 14 13z"/></g><path d="M28 19l14-6 14 6-14 6z" fill="#ffdf8a" stroke="#4f575f" stroke-width="2.1"/><path d="M56 19v9" stroke="#4f575f" stroke-width="2"/></svg>' },
+          { id: "financial", title: "Financial Account", sub: "Tuition summary & receipts", badgeBg: "#ffdf9e", badgeFg: "#261a00", action: "home",
+            svg: '<svg width="76" height="70" viewBox="0 0 84 76"><path d="M14 26L42 10l28 16z" fill="#edf2f7" stroke="#4f575f" stroke-width="2.4" stroke-linejoin="round"/><path d="M22 26v24M35 26v24M49 26v24M62 26v24M14 50h56" stroke="#4f575f" stroke-width="3"/><rect x="38" y="42" width="32" height="19" rx="3" fill="#9de0a8" stroke="#4f575f" stroke-width="2.2"/><circle cx="54" cy="51.5" r="4.5" fill="#d9f5de" stroke="#4f575f" stroke-width="1.8"/></svg>' },
+          { id: "profile", title: "Profile", sub: "DEMOUSER", m3Sub: "Generic demo profile", badgeBg: "#c2f0eb", badgeFg: "#00201d", action: "privacy",
+            svg: '<svg width="72" height="70" viewBox="0 0 80 76"><circle cx="33" cy="24" r="12" fill="#f2f6f9" stroke="#4f575f" stroke-width="2.4"/><path d="M13 60c0-11 9-19 20-19s20 8 20 19z" fill="#f2f6f9" stroke="#4f575f" stroke-width="2.4"/><path d="M40 60L62 34l7 6-22 26-9 3z" fill="#a2dff7" stroke="#4f575f" stroke-width="2.2" stroke-linejoin="round"/></svg>' },
+          { id: "tasks", title: "Tasks", sub: "No current tasks", badgeBg: "#f9dedc", badgeFg: "#410e0b", action: "home",
+            svg: '<svg width="72" height="70" viewBox="0 0 80 76"><path d="M40 12L70 62H10z" fill="#fce18d" stroke="#4f575f" stroke-width="2.5" stroke-linejoin="round"/><path d="M40 28v18" stroke="#2c3135" stroke-width="4.5" stroke-linecap="round"/><circle cx="40" cy="53" r="3" fill="#2c3135"/></svg>' },
+          { id: "notifications", title: "Notification Preferences", sub: "Alerts & reminders", badgeBg: "#ffd8e4", badgeFg: "#31111d", action: "privacy",
+            svg: '<svg width="72" height="70" viewBox="0 0 80 76"><path d="M40 12c-12 0-19 8-19 20v14l-7 9h52l-7-9V32c0-12-7-20-19-20z" fill="#f2f6f9" stroke="#4f575f" stroke-width="2.4" stroke-linejoin="round"/><path d="M33 56a7 7 0 0 0 14 0" fill="none" stroke="#4f575f" stroke-width="2.4"/><circle cx="55" cy="27" r="9" fill="#ffe58f" stroke="#4f575f" stroke-width="2.2"/><circle cx="55" cy="27" r="3" fill="#fff" stroke="#4f575f" stroke-width="1.8"/></svg>' },
+          { id: "cereg", title: "CERegister", sub: "Continuing Education", badgeBg: "#e8def8", badgeFg: "#1d192b", action: "home",
+            svg: '<svg width="72" height="70" viewBox="0 0 80 76"><circle cx="23" cy="23" r="8" fill="#e6ebef" stroke="#4f575f" stroke-width="2"/><circle cx="57" cy="23" r="8" fill="#f7b6b6" stroke="#4f575f" stroke-width="2"/><circle cx="23" cy="53" r="8" fill="#ffe58f" stroke="#4f575f" stroke-width="2"/><circle cx="57" cy="53" r="8" fill="#9de0a8" stroke="#4f575f" stroke-width="2"/><path d="M22 36l18-8 18 8-18 8z" fill="#8dcdf2" stroke="#4f575f" stroke-width="2.2"/><path d="M31 40v11c4 4 14 4 18 0V40" fill="#d5eefb" stroke="#4f575f" stroke-width="2"/></svg>' }
+        ];
+
+        // Placeholder course schedule (zero PII, zero real CRNs)
+        const COURSES = [
+          { code: "CMPUT 101", title: "Intro to Computing", day: 0, start: 9 * 60, end: 9 * 60 + 50, room: "ETLC E1-001", inst: "Dr. A. Rivera", bg: "#e3f0ff", fg: "#0d305c", accent: "#8ab4f8", darkBg: "#1e2f42", darkFg: "#d2e3fc" },
+          { code: "CMPUT 101", title: "Intro to Computing", day: 2, start: 9 * 60, end: 9 * 60 + 50, room: "ETLC E1-001", inst: "Dr. A. Rivera", bg: "#e3f0ff", fg: "#0d305c", accent: "#8ab4f8", darkBg: "#1e2f42", darkFg: "#d2e3fc" },
+          { code: "CMPUT 101", title: "Intro to Computing", day: 4, start: 9 * 60, end: 9 * 60 + 50, room: "ETLC E1-001", inst: "Dr. A. Rivera", bg: "#e3f0ff", fg: "#0d305c", accent: "#8ab4f8", darkBg: "#1e2f42", darkFg: "#d2e3fc" },
+          { code: "CMPUT 101 LAB", title: "Computing Lab", day: 2, start: 14 * 60, end: 16 * 60 + 50, room: "CSC 1-49", inst: "TA Team", bg: "#dff6f5", fg: "#073b3a", accent: "#78d9ec", darkBg: "#1a3536", darkFg: "#c2f0eb" },
+          { code: "MATH 114", title: "Calculus I", day: 0, start: 11 * 60, end: 11 * 60 + 50, room: "CCIS 1-140", inst: "Prof. M. Chen", bg: "#dff5e4", fg: "#0c3d1e", accent: "#81c995", darkBg: "#1d3526", darkFg: "#c4eed0" },
+          { code: "MATH 114", title: "Calculus I", day: 2, start: 11 * 60, end: 11 * 60 + 50, room: "CCIS 1-140", inst: "Prof. M. Chen", bg: "#dff5e4", fg: "#0c3d1e", accent: "#81c995", darkBg: "#1d3526", darkFg: "#c4eed0" },
+          { code: "MATH 114", title: "Calculus I", day: 4, start: 11 * 60, end: 11 * 60 + 50, room: "CCIS 1-140", inst: "Prof. M. Chen", bg: "#dff5e4", fg: "#0c3d1e", accent: "#81c995", darkBg: "#1d3526", darkFg: "#c4eed0" },
+          { code: "STAT 151", title: "Applied Statistics", day: 1, start: 9 * 60 + 30, end: 10 * 60 + 50, room: "SAB 1-101", inst: "Dr. S. Patel", bg: "#fef3c7", fg: "#4d3500", accent: "#fdd663", darkBg: "#3a321a", darkFg: "#fde68a" },
+          { code: "STAT 151", title: "Applied Statistics", day: 3, start: 9 * 60 + 30, end: 10 * 60 + 50, room: "SAB 1-101", inst: "Dr. S. Patel", bg: "#fef3c7", fg: "#4d3500", accent: "#fdd663", darkBg: "#3a321a", darkFg: "#fde68a" },
+          { code: "ENGL 102", title: "Critical Analysis", day: 1, start: 13 * 60, end: 14 * 60 + 20, room: "HC 2-15", inst: "Prof. L. Novak", bg: "#fde8e8", fg: "#5c1414", accent: "#f28b82", darkBg: "#3d2224", darkFg: "#ffdada" },
+          { code: "ENGL 102", title: "Critical Analysis", day: 3, start: 13 * 60, end: 14 * 60 + 20, room: "HC 2-15", inst: "Prof. L. Novak", bg: "#fde8e8", fg: "#5c1414", accent: "#f28b82", darkBg: "#3d2224", darkFg: "#ffdada" },
+          { code: "ASTRO 101", title: "Black Holes & Stars", day: 0, start: 13 * 60, end: 13 * 60 + 50, room: "TORY 1-02", inst: "Dr. K. Brooks", bg: "#efe5ff", fg: "#31105e", accent: "#c58af9", darkBg: "#2e2440", darkFg: "#eaddff" },
+          { code: "ASTRO 101", title: "Black Holes & Stars", day: 2, start: 13 * 60, end: 13 * 60 + 50, room: "TORY 1-02", inst: "Dr. K. Brooks", bg: "#efe5ff", fg: "#31105e", accent: "#c58af9", darkBg: "#2e2440", darkFg: "#eaddff" }
+        ];
+
+        const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
+        const DAY_ICS = ["MO", "TU", "WE", "TH", "FR"];
+        let selectedDay = "all";
+
+        // Render stock Bear Tracks tiles
+        const stockGrid = document.getElementById("stock-grid");
+        stockGrid.innerHTML = TILES.map((t) => `
+          <button type="button" class="stock-tile" data-tile="${t.id}">
+            <h3 class="stock-tile-title">${t.title}</h3>
+            <div class="stock-tile-icon">${t.svg}</div>
+            <div class="stock-tile-sub">${t.id === "profile" || t.id === "tasks" ? t.sub : ""}</div>
+          </button>
+        `).join("");
+
+        // Render M3 left rail
+        const navItems = [
+          { id: "home", label: "Home", bg: "#c4eed0", fg: "#072711" },
+          { id: "calendar", label: "My Schedule & Exams", bg: "#c2e7ff", fg: "#001d35" },
+          { id: "search", label: "Quick Search", bg: "#d3e3fd", fg: "#041e49" },
+          { id: "mobile", label: "Mobile 390×844", bg: "#eaddff", fg: "#21005d" },
+          { id: "privacy", label: "Privacy & Fallback", bg: "#ffdf9e", fg: "#261a00" }
+        ];
+        const rail = document.getElementById("m3-rail");
+        rail.innerHTML = navItems.map((item, i) => `
+          <button type="button" class="m3-nav-item ${i === 0 ? "active" : ""}" data-nav="${item.id}">
+            <span class="m3-nav-badge" style="background:${item.bg};color:${item.fg}">●</span>
+            <span>${item.label}</span>
+          </button>
+        `).join("");
+
+        // Render M3 home cards
+        const homeCards = document.getElementById("m3-home-cards");
+        homeCards.innerHTML = TILES.slice(0, 6).map((t) => `
+          <button type="button" class="m3-card fc-reveal-enter" data-jump="${t.action}">
+            <div class="m3-card-head">
+              <span class="m3-card-icon" style="background:${t.badgeBg};color:${t.badgeFg};font-weight:700">${t.title[0]}</span>
+              <h3 class="m3-card-title">${t.title}</h3>
+            </div>
+            <p class="m3-card-sub">${t.m3Sub || t.sub}</p>
+          </button>
+        `).join("");
+
+        function renderCalendar() {
+          const isDark = root.dataset.btTheme === "dark";
+          const visibleDays = selectedDay === "all" ? [0, 1, 2, 3, 4] : [Number(selectedDay)];
+          const headerRow = document.getElementById("cal-header-row");
+          const bodyGrid = document.getElementById("cal-body-grid");
+          headerRow.style.setProperty("--cal-cols", visibleDays.length);
+          bodyGrid.style.setProperty("--cal-cols", visibleDays.length);
+
+          headerRow.innerHTML = `<div class="cal-header-cell">Time</div>` +
+            visibleDays.map((d) => `<div class="cal-header-cell ${d === 0 ? "today" : ""}">${DAYS[d]}</div>`).join("");
+
+          let timesHtml = `<div class="cal-times-col">`;
+          for (let h = 8; h <= 16; h++) {
+            const top = (h - 8) * 64;
+            const label = h === 12 ? "12 PM" : h > 12 ? `${h - 12} PM` : `${h} AM`;
+            timesHtml += `<span class="cal-time-label" style="top:${top + 12}px">${label}</span>`;
+          }
+          timesHtml += `</div>`;
+
+          const colsHtml = visibleDays.map((d) => {
+            const evs = COURSES.filter((c) => c.day === d).map((c) => {
+              const top = ((c.start - 480) / 60) * 64;
+              const height = Math.max(46, ((c.end - c.start) / 60) * 64 - 4);
+              const bg = isDark ? c.darkBg : c.bg;
+              const fg = isDark ? c.darkFg : c.fg;
+              return `<div class="cal-event" style="top:${top}px;height:${height}px;--ev-bg:${bg};--ev-fg:${fg};--ev-accent:${c.accent}">
+                <span class="cal-event-code">${c.code}</span>
+                <span class="cal-event-meta">${c.room} · ${c.inst}</span>
+              </div>`;
+            }).join("");
+            return `<div class="cal-day-col">${evs}</div>`;
+          }).join("");
+
+          bodyGrid.innerHTML = timesHtml + colsHtml;
+        }
+
+        // RFC 5545 .ics export (local Blob, zero network)
+        function exportIcs() {
+          const lines = [
+            "BEGIN:VCALENDAR",
+            "VERSION:2.0",
+            "PRODID:-//Furcoat Demo//Zero-PII Schedule//EN",
+            "CALSCALE:GREGORIAN",
+            "X-WR-CALNAME:Furcoat Demo — Fall 2026"
+          ];
+          COURSES.forEach((c, idx) => {
+            const hh1 = String(Math.floor(c.start / 60)).padStart(2, "0");
+            const mm1 = String(c.start % 60).padStart(2, "0");
+            const hh2 = String(Math.floor(c.end / 60)).padStart(2, "0");
+            const mm2 = String(c.end % 60).padStart(2, "0");
+            lines.push(
+              "BEGIN:VEVENT",
+              `UID:furcoat-demo-${idx}@local.invalid`,
+              `SUMMARY:${c.code} — ${c.title}`,
+              `LOCATION:${c.room}`,
+              `DESCRIPTION:Instructor: ${c.inst} (Demo placeholder)`,
+              `DTSTART:20260907T${hh1}${mm1}00`,
+              `DTEND:20260907T${hh2}${mm2}00`,
+              `RRULE:FREQ=WEEKLY;BYDAY=${DAY_ICS[c.day]};COUNT=13`,
+              "END:VEVENT"
+            );
+          });
+          lines.push("END:VCALENDAR");
+          const blob = new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "furcoat-demo-fall-2026.ics";
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          document.getElementById("ics-status").textContent = "Downloaded furcoat-demo-fall-2026.ics (local)";
+        }
+
+        // Search index
+        const SEARCH_INDEX = [
+          ...TILES.map((t) => ({ title: t.title, sub: t.m3Sub || t.sub, kind: "Tile", action: t.action })),
+          { title: "CMPUT 101 — Intro to Computing", sub: "MWF 9:00 AM · ETLC E1-001 · Dr. A. Rivera", kind: "Course", action: "calendar" },
+          { title: "MATH 114 — Calculus I", sub: "MWF 11:00 AM · CCIS 1-140 · Prof. M. Chen", kind: "Course", action: "calendar" },
+          { title: "STAT 151 — Applied Statistics", sub: "TR 9:30 AM · SAB 1-101 · Dr. S. Patel", kind: "Course", action: "calendar" },
+          { title: "ENGL 102 — Critical Analysis", sub: "TR 1:00 PM · HC 2-15 · Prof. L. Novak", kind: "Course", action: "calendar" },
+          { title: "ASTRO 101 — Black Holes & Stars", sub: "MW 1:00 PM · TORY 1-02 · Dr. K. Brooks", kind: "Course", action: "calendar" },
+          { title: "Export Schedule (.ics)", sub: "RFC 5545 client-side download", kind: "Action", action: "calendar" },
+          { title: "Zero-Telemetry Privacy Controls", sub: "Local storage only · Instant stock fallback", kind: "Safety", action: "privacy" }
+        ];
+
+        function renderSearch(query = "") {
+          const q = query.trim().toLowerCase();
+          const matches = q
+            ? SEARCH_INDEX.filter((item) =>
+                item.title.toLowerCase().includes(q) ||
+                item.sub.toLowerCase().includes(q) ||
+                item.kind.toLowerCase().includes(q)
+              )
+            : SEARCH_INDEX.slice(0, 7);
+
+          searchResults.innerHTML = matches.length
+            ? matches.map((m, i) => `
+                <button type="button" class="search-result-item ${i === 0 ? "active" : ""}" data-jump="${m.action}">
+                  <div>
+                    <span class="search-result-title">${m.title}</span>
+                    <span class="search-result-sub">${m.sub}</span>
+                  </div>
+                  <span class="search-badge">${m.kind}</span>
+                </button>
+              `).join("")
+            : `<div style="padding:20px;text-align:center;color:var(--fc-on-surface-variant);font-size:13px">No matching demo entries</div>`;
+        }
+
+        function setView(viewName) {
+          if (viewName === "search") {
+            openSearch();
+            return;
+          }
+          closeSearch();
+          document.querySelectorAll(".m3-view").forEach((v) => v.classList.toggle("active", v.id === `view-${viewName}`));
+          document.querySelectorAll(".m3-nav-item").forEach((n) => n.classList.toggle("active", n.dataset.nav === viewName));
+          if (viewName === "calendar") renderCalendar();
+        }
+
+        function openSearch() {
+          searchBackdrop.classList.add("open");
+          renderSearch(searchInput.value);
+          setTimeout(() => searchInput.focus(), 40);
+        }
+
+        function closeSearch() {
+          searchBackdrop.classList.remove("open");
+        }
+
+        function setHudActive(beat) {
+          document.querySelectorAll(".hud-btn[data-beat]").forEach((b) => {
+            b.classList.toggle("active", b.dataset.beat === beat);
+          });
+        }
+
+        function resetCamera() {
+          cam.className = "camera-stage";
+        }
+
+        function triggerMorph(targetState = "on", afterBeat = "home") {
+          endSlate.classList.remove("open");
+          closeSearch();
+          globalThis.FurcoatMorph.trigger({
+            originEl: fab,
+            targetState,
+            duration: 920,
+            onMidpoint: () => {
+              if (targetState === "on") {
+                setView(afterBeat);
+                document.getElementById("sw-enable-furcoat").classList.add("on");
+              } else {
+                document.getElementById("sw-enable-furcoat").classList.remove("on");
+              }
+            }
+          });
+        }
+
+        function goBeat(beat) {
+          resetCamera();
+          endSlate.classList.remove("open");
+          closeSearch();
+          root.dataset.fcBeat = beat;
+          setHudActive(beat);
+
+          if (beat === "stock") {
+            if (root.dataset.btModern !== "off") {
+              root.dataset.btModern = "off";
+            }
+            cam.classList.add("cam-push");
+            return;
+          }
+
+          if (beat === "morph") {
+            if (root.dataset.btModern === "on") {
+              root.dataset.btModern = "off";
+              setTimeout(() => triggerMorph("on", "home"), 120);
+            } else {
+              triggerMorph("on", "home");
+            }
+            return;
+          }
+
+          root.dataset.btModern = "on";
+          if (beat === "calendar") {
+            setView("calendar");
+            cam.classList.add("cam-calendar-zoom");
+          } else if (beat === "search") {
+            setView("home");
+            openSearch();
+          } else if (beat === "mobile") {
+            setView("mobile");
+          } else if (beat === "privacy") {
+            setView("privacy");
+          } else if (beat === "end") {
+            endSlate.classList.add("open");
+          }
+        }
+
+        // Auto-choreographed 90-second trailer sequence
+        let trailerTimers = [];
+        let timerInterval = null;
+        let playing = false;
+
+        function stopTrailer() {
+          playing = false;
+          trailerTimers.forEach((id) => clearTimeout(id));
+          trailerTimers = [];
+          clearInterval(timerInterval);
+          document.getElementById("btn-play-90s").textContent = "Play 90s";
+        }
+
+        function playTrailer() {
+          if (playing) {
+            stopTrailer();
+            return;
+          }
+          playing = true;
+          document.getElementById("btn-play-90s").textContent = "Stop";
+          const start = Date.now();
+          timerInterval = setInterval(() => {
+            const secs = Math.min(90, Math.floor((Date.now() - start) / 1000));
+            const mm = String(Math.floor(secs / 60)).padStart(2, "0");
+            const ss = String(secs % 60).padStart(2, "0");
+            hudTimer.textContent = `${mm}:${ss}`;
+            if (secs >= 90) clearInterval(timerInterval);
+          }, 250);
+
+          const at = (sec, fn) => trailerTimers.push(setTimeout(fn, sec * 1000));
+          goBeat("stock");
+          at(10, () => { resetCamera(); cam.classList.add("cam-fab-focus"); });
+          at(15, () => goBeat("morph"));
+          at(25, () => goBeat("calendar"));
+          at(33, () => { selectedDay = "0"; document.querySelector('[data-day="0"]').click(); });
+          at(38, () => { selectedDay = "2"; document.querySelector('[data-day="2"]').click(); });
+          at(42, () => { selectedDay = "all"; document.querySelector('[data-day="all"]').click(); });
+          at(45, () => { goBeat("search"); searchInput.value = ""; renderSearch(""); });
+          at(47, () => { searchInput.value = "C"; renderSearch("C"); });
+          at(48, () => { searchInput.value = "CM"; renderSearch("CM"); });
+          at(49, () => { searchInput.value = "CMPU"; renderSearch("CMPU"); });
+          at(50, () => { searchInput.value = "CMPUT"; renderSearch("CMPUT"); });
+          at(55, () => { searchInput.value = "Privacy"; renderSearch("Privacy"); });
+          at(60, () => goBeat("mobile"));
+          at(75, () => goBeat("privacy"));
+          at(84, () => goBeat("end"));
+          at(90, () => stopTrailer());
+        }
+
+        // Event wiring
+        fab.addEventListener("click", () => {
+          setHudActive("morph");
+          triggerMorph("on", "home");
+        });
+
+        document.getElementById("btn-play-90s").addEventListener("click", playTrailer);
+        document.getElementById("btn-hide-hud").addEventListener("click", () => hud.classList.toggle("hidden"));
+        document.getElementById("btn-export-ics").addEventListener("click", exportIcs);
+        document.getElementById("btn-search-trigger").addEventListener("click", openSearch);
+        document.getElementById("btn-close-search").addEventListener("click", closeSearch);
+        document.getElementById("btn-open-privacy").addEventListener("click", () => goBeat("privacy"));
+        document.getElementById("btn-open-mobile").addEventListener("click", () => goBeat("mobile"));
+        document.getElementById("btn-show-endcard").addEventListener("click", () => goBeat("end"));
+        document.getElementById("btn-replay-trailer").addEventListener("click", () => goBeat("stock"));
+        document.getElementById("btn-revert-stock").addEventListener("click", () => triggerMorph("off"));
+
+        document.getElementById("btn-theme-toggle").addEventListener("click", () => {
+          const next = root.dataset.btTheme === "dark" ? "light" : "dark";
+          root.dataset.btTheme = next;
+          document.getElementById("theme-label").textContent = next === "dark" ? "Light" : "Dark";
+          renderCalendar();
+        });
+
+        document.getElementById("sw-enable-furcoat").addEventListener("click", () => triggerMorph("off"));
+        document.getElementById("sw-profile").addEventListener("click", (e) => e.currentTarget.classList.toggle("on"));
+
+        searchInput.addEventListener("input", () => renderSearch(searchInput.value));
+        searchBackdrop.addEventListener("click", (e) => {
+          if (e.target === searchBackdrop) closeSearch();
+        });
+
+        document.body.addEventListener("click", (e) => {
+          const navBtn = e.target.closest("[data-nav]");
+          if (navBtn) setView(navBtn.dataset.nav);
+
+          const jumpBtn = e.target.closest("[data-jump]");
+          if (jumpBtn) goBeat(jumpBtn.dataset.jump === "home" ? "morph" : jumpBtn.dataset.jump);
+
+          const beatBtn = e.target.closest("[data-beat]");
+          if (beatBtn) {
+            stopTrailer();
+            goBeat(beatBtn.dataset.beat);
+          }
+
+          const dayBtn = e.target.closest("[data-day]");
+          if (dayBtn) {
+            selectedDay = dayBtn.dataset.day;
+            document.querySelectorAll(".day-btn").forEach((b) => b.classList.toggle("active", b === dayBtn));
+            renderCalendar();
+          }
+        });
+
+        document.addEventListener("keydown", (e) => {
+          if (e.target === searchInput) {
+            if (e.key === "Escape") closeSearch();
+            return;
+          }
+          if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+            e.preventDefault();
+            if (root.dataset.btModern === "on") openSearch();
+            return;
+          }
+          if (e.key.toLowerCase() === "h") hud.classList.toggle("hidden");
+          if (e.key.toLowerCase() === "d") document.getElementById("btn-theme-toggle").click();
+          if (e.key.toLowerCase() === "r") { stopTrailer(); goBeat("stock"); }
+          if (e.key === " ") { e.preventDefault(); playTrailer(); }
+          if (["1","2","3","4","5","6","7"].includes(e.key)) {
+            stopTrailer();
+            const map = ["stock","morph","calendar","search","mobile","privacy","end"];
+            goBeat(map[Number(e.key) - 1]);
+          }
+        });
+
+        // Initial render
+        renderCalendar();
+        renderSearch("");
+      })();
+    </script>
+  </body>
+</html>

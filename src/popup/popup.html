@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Furcoat</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="card">
+      <header class="header">
+        <div>
+          <h1 class="title">Furcoat</h1>
+          <p class="subtitle">Bear Tracks Modern · M3</p>
+        </div>
+        <label class="switch" aria-label="Enable Furcoat">
+          <input type="checkbox" id="toggle-enabled" />
+          <span class="slider"></span>
+        </label>
+      </header>
+
+      <section class="section">
+        <span class="label">Theme</span>
+        <div class="segmented" role="radiogroup" aria-label="Theme">
+          <button type="button" class="seg-btn" data-theme="system">System</button>
+          <button type="button" class="seg-btn" data-theme="light">Light</button>
+          <button type="button" class="seg-btn" data-theme="dark">Dark</button>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span id="status-text">Active · 100% local</span>
+      </footer>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>

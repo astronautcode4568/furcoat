@@ -1,0 +1,170 @@
+/*
+ * Furcoat Demo Harness — Radial Material 3 Morph Transition
+ * Reproducible Google/Material-style reveal wave expanding from the floating
+ * "Enable Furcoat" button across the dashboard (green / gold / surface).
+ *
+ * Usage:
+ *   <link rel="stylesheet" href="furcoat-morph.css" />
+ *   <script src="furcoat-morph.js"></script>
+ *   window.FurcoatMorph.trigger({ originEl: buttonEl, targetState: "on" });
+ */
+
+:root {
+  --fc-morph-origin-x: calc(100vw - 96px);
+  --fc-morph-origin-y: calc(100vh - 44px);
+  --fc-morph-radius: 150vmax;
+  --fc-morph-duration: 920ms;
+  --fc-morph-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --fc-morph-green: #007c41;
+  --fc-morph-gold: #ffdb05;
+  --fc-morph-surface: #f8faf9;
+}
+
+:root[data-bt-theme="dark"] {
+  --fc-morph-surface: #131314;
+}
+
+/* Full-viewport isolated transition overlay */
+.fc-morph-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483500;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Layer 1: Expanding U of A Green wave */
+.fc-morph-wave {
+  position: absolute;
+  left: var(--fc-morph-origin-x);
+  top: var(--fc-morph-origin-y);
+  width: 20px;
+  height: 20px;
+  margin-left: -10px;
+  margin-top: -10px;
+  border-radius: 9999px;
+  will-change: transform, opacity;
+  transform: scale(0);
+  opacity: 0;
+}
+
+.fc-morph-wave--green {
+  background: radial-gradient(
+    circle,
+    rgba(0, 124, 65, 0.92) 0%,
+    rgba(0, 124, 65, 0.85) 55%,
+    rgba(111, 219, 160, 0.65) 80%,
+    transparent 100%
+  );
+  animation: fc-wave-expand var(--fc-morph-duration) var(--fc-morph-ease) forwards;
+}
+
+/* Layer 2: Crisp gold specular leading ring */
+.fc-morph-wave--gold {
+  background: transparent;
+  border: 3px solid var(--fc-morph-gold);
+  box-shadow:
+    0 0 28px rgba(255, 219, 5, 0.72),
+    inset 0 0 20px rgba(255, 219, 5, 0.45);
+  animation: fc-ring-expand calc(var(--fc-morph-duration) * 0.92) var(--fc-morph-ease) 40ms forwards;
+}
+
+/* Layer 3: Clean M3 surface veil that settles into the modernized shell */
+.fc-morph-wave--surface {
+  background: var(--fc-morph-surface);
+  animation: fc-surface-expand calc(var(--fc-morph-duration) * 0.88) var(--fc-morph-ease) 110ms forwards;
+}
+
+/* Reverse (fallback to stock Bear Tracks) pulse */
+.fc-morph-stage[data-direction="off"] .fc-morph-wave--green {
+  background: radial-gradient(circle, rgba(231, 239, 228, 0.94) 0%, rgba(193, 201, 193, 0.65) 68%, transparent 100%);
+}
+
+.fc-morph-stage[data-direction="off"] .fc-morph-wave--gold {
+  border-color: rgba(0, 124, 65, 0.55);
+  box-shadow: 0 0 20px rgba(0, 124, 65, 0.25);
+}
+
+.fc-morph-stage[data-direction="off"] .fc-morph-wave--surface {
+  background: #e7efe4;
+}
+
+@keyframes fc-wave-expand {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.96;
+  }
+  58% {
+    opacity: 0.92;
+  }
+  100% {
+    transform: scale(190);
+    opacity: 0;
+  }
+}
+
+@keyframes fc-ring-expand {
+  0% {
+    transform: scale(0.9);
+    opacity: 1;
+    border-width: 4px;
+  }
+  65% {
+    opacity: 0.85;
+    border-width: 1.5px;
+  }
+  100% {
+    transform: scale(205);
+    opacity: 0;
+    border-width: 0.5px;
+  }
+}
+
+@keyframes fc-surface-expand {
+  0% {
+    transform: scale(0.5);
+    opacity: 0.98;
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    transform: scale(190);
+    opacity: 0;
+  }
+}
+
+/* Subtle M3 card snap-in stagger after the wave midpoint */
+@keyframes fc-card-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.fc-reveal-enter {
+  animation: fc-card-pop 560ms cubic-bezier(0.2, 0.9, 0.25, 1.03) backwards;
+}
+
+.fc-reveal-enter:nth-child(1) { animation-delay: 20ms; }
+.fc-reveal-enter:nth-child(2) { animation-delay: 60ms; }
+.fc-reveal-enter:nth-child(3) { animation-delay: 100ms; }
+.fc-reveal-enter:nth-child(4) { animation-delay: 140ms; }
+.fc-reveal-enter:nth-child(5) { animation-delay: 180ms; }
+.fc-reveal-enter:nth-child(6) { animation-delay: 220ms; }
+.fc-reveal-enter:nth-child(7) { animation-delay: 260ms; }
+.fc-reveal-enter:nth-child(8) { animation-delay: 300ms; }
+.fc-reveal-enter:nth-child(9) { animation-delay: 340ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fc-morph-stage {
+    display: none !important;
+  }
+  .fc-reveal-enter {
+    animation: none !important;
+  }
+}
