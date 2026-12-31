@@ -31,8 +31,6 @@ const header = `// ==UserScript==
 // @description  ${manifest.description}
 // @match        https://beartracks.ualberta.ca/*
 // @match        https://*.beartracks.ualberta.ca/*
-// @match        https://astronautcode4568.github.io/furcoat/*
-// @noframes
 // @run-at       document-start
 // @grant        none
 // @updateURL    https://astronautcode4568.github.io/furcoat/downloads/furcoat.user.js
@@ -48,23 +46,6 @@ const header = `// ==UserScript==
 const shim = `(() => {
   if (globalThis.__FURCOAT_USERSCRIPT_LOADED__) return;
   globalThis.__FURCOAT_USERSCRIPT_LOADED__ = true;
-
-  // Read-only install-detection probe for the Furcoat docs site only.
-  // Never injects Bear Tracks CSS, storage shim, or UI on GitHub Pages.
-  if (location.hostname === "astronautcode4568.github.io") {
-    globalThis.__FURCOAT_SKIP_MODULES__ = true;
-    const VERSION = ${JSON.stringify(manifest.version)};
-    const markInstalled = () => {
-      document.documentElement?.setAttribute("data-furcoat-userscript", VERSION);
-      window.dispatchEvent(new CustomEvent("furcoat-userscript-ready", { detail: { version: VERSION } }));
-    };
-    markInstalled();
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", markInstalled, { once: true });
-    }
-    return;
-  }
-
   globalThis.__FURCOAT_USERSCRIPT__ = true;
 
   // Lightweight browser.storage.local shim backed by localStorage (origin-scoped)
@@ -208,17 +189,15 @@ const shim = `(() => {
     });
   }
 
-  // Inject Furcoat theme CSS immediately (matching 99cb487 behavior)
+  // Inject Furcoat theme CSS immediately at document-start
   const FURCOAT_CSS = ${JSON.stringify(cssPayload)};
   const STYLE_ID = "furcoat-userscript-theme";
   function injectThemeStyle() {
     if (document.getElementById(STYLE_ID)) return;
-    const target = document.head || document.documentElement;
-    if (!target) return;
     const style = document.createElement("style");
     style.id = STYLE_ID;
     style.textContent = FURCOAT_CSS;
-    target.appendChild(style);
+    (document.head || document.documentElement).appendChild(style);
   }
   injectThemeStyle();
   if (document.readyState === "loading") {
@@ -230,7 +209,7 @@ const shim = `(() => {
 const body = jsModules
   .map(
     ({ rel, code }) =>
-      `\n/* ==================== ${rel} ==================== */\nif (!globalThis.__FURCOAT_SKIP_MODULES__) {\ntry {\n${code}\n} catch (e) { console.warn("[Furcoat]", ${JSON.stringify(rel)}, e); }\n}\n`
+      `\n/* ==================== ${rel} ==================== */\n${code}\n`
   )
   .join("\n");
 
