@@ -1588,15 +1588,24 @@
     heroApp.appendChild(document.createTextNode("My Schedule"));
     heroApp.addEventListener("click", () => {
       appsWrap.classList.remove("open");
-      const tabs = readSideTabs();
-      const schedTab = tabs.find((t) => {
-        const low = t.title.toLowerCase();
-        return low.includes("my schedule - calendar") || low.includes("schedule - calendar");
+      const tabs = readSideTabs().filter((t) => {
+        const low = (t.title || "").toLowerCase();
+        const href = (t.target?.getAttribute?.("href") || "").toLowerCase();
+        return !low.includes("builder") && !href.includes("register.beartracks");
       });
+      const schedTab =
+        tabs.find((t) => {
+          const low = t.title.toLowerCase();
+          return low.includes("my schedule - calendar") || low.includes("schedule - calendar");
+        }) ||
+        tabs.find((t) => {
+          const low = t.title.toLowerCase();
+          return low.includes("class schedule") || low === "my schedule";
+        });
       showNavLoading();
       if (schedTab) {
         const href = schedTab.target.getAttribute?.("href");
-        if (href && /^https?:/i.test(href)) {
+        if (href && /^https?:/i.test(href) && !/register\.beartracks\.ualberta\.ca/i.test(href)) {
           location.href = href;
         } else {
           schedTab.target.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, view: window }));
@@ -1605,8 +1614,12 @@
       }
       if (api?.storage?.local) {
         api.storage.local.get({ scheduleCalendarUrl: "" }).then((res) => {
-          if (res.scheduleCalendarUrl && /^https:\/\/[^/]*beartracks\.ualberta\.ca\//i.test(res.scheduleCalendarUrl)) {
-            location.href = res.scheduleCalendarUrl;
+          const url = res.scheduleCalendarUrl || "";
+          if (
+            /^https:\/\/[^/]*beartracks\.ualberta\.ca\//i.test(url) &&
+            !/register\.beartracks\.ualberta\.ca/i.test(url)
+          ) {
+            location.href = url;
           } else {
             navigateHome();
           }

@@ -5,8 +5,11 @@
  * Toggling Furcoat off immediately restores the native Bear Tracks schedule.
  */
 (() => {
+  const api = globalThis.browser ?? globalThis.chrome;
   const root = document.documentElement;
   const HOST_ID = "furcoat-schedule-host";
+  let lastSavedScheduleUrl = "";
+  let lastScheduleSignature = "";
 
   // Accessible M3 course color palette (light & dark variants with left accent bar)
   const COURSE_COLORS = [
@@ -89,33 +92,43 @@
     return null;
   }
 
+  function isWeeklyGridTable(t) {
+    if (!t || t.querySelector("table")) return false;
+    const txt = t.innerText || "";
+    const hasDays =
+      (txt.includes("Monday") && txt.includes("Tuesday")) ||
+      (/\bMon\b/.test(txt) && /\bTue\b/.test(txt) && /\bWed\b/.test(txt));
+    const hasTime = /\b\d{1,2}:\d{2}\s*(?:AM|PM)\b/i.test(txt);
+    return hasDays && hasTime;
+  }
+
+  function isDetailCourseTable(t, gridTable) {
+    if (!t || t === gridTable || t.querySelector("table")) return false;
+    const txt = t.innerText || "";
+    const hasSectionOrClass = txt.includes("Section") || txt.includes("Class");
+    const hasDaysOrTime = txt.includes("Days") || txt.includes("Time");
+    const hasLocOrInst =
+      txt.includes("Location") || txt.includes("Room") || txt.includes("Instructor");
+    return hasSectionOrClass && hasDaysOrTime && hasLocOrInst;
+  }
+
   function isSchedulePage() {
     if (root.dataset.btModern !== "on" || root.dataset.btEngine !== "peoplesoft") return false;
+    if (/register\.beartracks\.ualberta\.ca/i.test(location.hostname || "")) return false;
     if (document.getElementById("furcoat-home-host")) return false;
     if (document.getElementById("zssclasssched")) return true;
     const tables = Array.from(document.querySelectorAll("table"));
-    return tables.some((t) => {
-      if (t.querySelector("table")) return false;
-      const txt = t.innerText || "";
-      return txt.includes("Monday") && txt.includes("Tuesday") && txt.includes("8:00 AM");
-    });
+    return tables.some(isWeeklyGridTable);
   }
 
   function findScheduleElements() {
+    const allTables = Array.from(document.querySelectorAll("table"));
     const gridTable =
       document.getElementById("zssclasssched") ||
-      Array.from(document.querySelectorAll("table")).find((t) => {
-        if (t.querySelector("table")) return false;
-        const txt = t.innerText || "";
-        return txt.includes("Monday") && txt.includes("Tuesday") && txt.includes("8:00 AM");
-      });
+      allTables.find(isWeeklyGridTable);
 
-    // Only match leaf course detail tables (never outer PeopleSoft layout wrappers!)
-    const detailTables = Array.from(document.querySelectorAll("table")).filter((t) => {
-      if (t === gridTable || t.querySelector("table")) return false;
-      const txt = t.innerText || "";
-      return txt.includes("Section") && txt.includes("Days") && txt.includes("Location") && txt.includes("Instructor");
-    });
+    // Match leaf course detail tables across both Manage Classes & My Schedule pages
+    const detailTables = allTables.filter((t) => isDetailCourseTable(t, gridTable));
 
     const icsLink = Array.from(document.querySelectorAll("a")).find((a) =>
       (a.textContent || "").toLowerCase().includes("download your class schedule")
@@ -123,6 +136,28 @@
     const icsBox = icsLink?.closest("div, fieldset") || icsLink?.parentElement;
 
     return { gridTable, detailTables, icsBox };
+  }
+
+  function getScheduleSignature() {
+    const { gridTable, detailTables } = findScheduleElements();
+    if (!gridTable) return "";
+    const gridLen = (gridTable.innerText || "").length;
+    const detLen = detailTables.reduce((acc, t) => acc + (t.innerText || "").length, 0);
+    return `${location.pathname}|${gridLen}|${detailTables.length}|${detLen}`;
+  }
+
+  function cacheScheduleUrlIfValid() {
+    const href = location.href || "";
+    if (
+      !href ||
+      href === lastSavedScheduleUrl ||
+      !/^https:\/\/[^/]*beartracks\.ualberta\.ca\//i.test(href) ||
+      /register\.beartracks\.ualberta\.ca/i.test(href)
+    ) {
+      return;
+    }
+    lastSavedScheduleUrl = href;
+    api?.storage?.local?.set({ scheduleCalendarUrl: href }).catch(() => {});
   }
 
   function parseCoursesFromDOM() {
@@ -171,7 +206,9 @@
 
       const colHeaderIdx = rows.findIndex((r) => {
         const t = r.innerText || "";
-        return t.includes("Section") && t.includes("Days") && t.includes("Time");
+        const hasSec = t.includes("Section") || t.includes("Class");
+        const hasDayTime = t.includes("Days") || t.includes("Time");
+        return hasSec && hasDayTime;
       });
       if (colHeaderIdx === -1) continue;
 
@@ -193,36 +230,55 @@
       const idxSec = colHeaders.findIndex((h) => h.includes("section"));
       const idxDays = colHeaders.findIndex((h) => h.includes("day"));
       const idxTime = colHeaders.findIndex((h) => h.includes("time"));
-      const idxLoc = colHeaders.findIndex((h) => h.includes("loc"));
+      const idxLoc = colHeaders.findIndex((h) => h.includes("loc") || h.includes("room"));
       const idxInst = colHeaders.findIndex((h) => h.includes("inst"));
       const idxStart = colHeaders.findIndex((h) => h.includes("start"));
       const idxEnd = colHeaders.findIndex((h) => h.includes("end"));
+      const idxDates = colHeaders.findIndex((h) => h.includes("date") && !h.includes("start") && !h.includes("end"));
 
       const components = [];
       for (let i = colHeaderIdx + 1; i < rows.length; i++) {
         const cells = Array.from(rows[i].querySelectorAll("td"));
-        if (cells.length < 4) continue;
+        if (cells.length < 3) continue;
         const get = (idx) => (idx >= 0 && cells[idx] ? (cells[idx].innerText || "").trim().replace(/\s+/g, " ") : "");
-        const timeStr = get(idxTime);
-        const timeMatch = timeStr.match(/(\d{1,2}:\d{2}\s*[AP]M)\s*-\s*(\d{1,2}:\d{2}\s*[AP]M)/i);
+        const rawTimeCell = get(idxTime);
+        const rawDaysCell = get(idxDays);
+        const timeMatch = (rawTimeCell || rawDaysCell).match(
+          /(\d{1,2}:\d{2}\s*[AP]M)\s*[-–—]\s*(\d{1,2}:\d{2}\s*[AP]M)/i
+        );
+        const timeStr = timeMatch ? `${timeMatch[1]} - ${timeMatch[2]}` : rawTimeCell;
         const startMins = timeMatch ? parseTimeToMins(timeMatch[1]) : null;
         const endMins = timeMatch ? parseTimeToMins(timeMatch[2]) : null;
-        const days = parseDays(get(idxDays));
+        // Strip embedded time range when Bear Tracks combines "Days & Times" into one column
+        const daysOnlyRaw = rawDaysCell
+          .replace(/\d{1,2}:\d{2}\s*[AP]M\s*[-–—]\s*\d{1,2}:\d{2}\s*[AP]M/gi, "")
+          .trim();
+        const days = parseDays(daysOnlyRaw);
+
+        let startDateRaw = get(idxStart);
+        let endDateRaw = get(idxEnd);
+        if (!startDateRaw && !endDateRaw && idxDates >= 0) {
+          const dm = get(idxDates).match(/(\S+)\s*[-–—]\s*(\S+)/);
+          if (dm) {
+            startDateRaw = dm[1];
+            endDateRaw = dm[2];
+          }
+        }
 
         components.push({
           classNbr: get(idxClass),
           section: get(idxSec),
-          daysRaw: get(idxDays),
+          daysRaw: daysOnlyRaw,
           days,
           timeRaw: timeStr,
           startMins,
           endMins,
           location: get(idxLoc),
           instructor: get(idxInst),
-          startDateRaw: get(idxStart),
-          endDateRaw: get(idxEnd),
-          startDate: parseDateStr(get(idxStart)),
-          endDate: parseDateStr(get(idxEnd))
+          startDateRaw,
+          endDateRaw,
+          startDate: parseDateStr(startDateRaw),
+          endDate: parseDateStr(endDateRaw)
         });
       }
 
@@ -1365,9 +1421,15 @@
     clearTimeout(timer);
     timer = setTimeout(() => {
       if (document.body && isSchedulePage()) {
-        if (!userChoseClassic) renderSchedule();
+        cacheScheduleUrlIfValid();
+        const sig = getScheduleSignature();
+        if (!userChoseClassic && (!document.getElementById(HOST_ID) || sig !== lastScheduleSignature)) {
+          lastScheduleSignature = sig;
+          renderSchedule();
+        }
       } else {
         userChoseClassic = false;
+        lastScheduleSignature = "";
         removeScheduleHost();
       }
     }, 180);
@@ -1393,7 +1455,12 @@
 
   const bodyObserver = new MutationObserver(() => {
     if (root.dataset.btModern !== "on" || userChoseClassic) return;
-    if (!document.getElementById(HOST_ID) && isSchedulePage()) {
+    if (isSchedulePage()) {
+      const sig = getScheduleSignature();
+      if (!document.getElementById(HOST_ID) || (sig && sig !== lastScheduleSignature)) {
+        scheduleCheck();
+      }
+    } else if (document.getElementById(HOST_ID)) {
       scheduleCheck();
     }
   });

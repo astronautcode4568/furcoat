@@ -1402,8 +1402,236 @@ a {
   border-top: 1px solid #e0e3e7;
 }
 
+/* --- Supported Devices & Live Issues Status Hero --- */
+.status-hero {
+  background: #f4f7f5;
+  color: #111613;
+  padding: 76px 24px;
+  border-top: 1px solid #e2e8e4;
+}
+.status-hero-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+.status-hero-head {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 40px;
+}
+.status-hero-head .eyebrow {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #007c41;
+  background: #e1f4ea;
+  padding: 5px 12px;
+  border-radius: 9999px;
+  margin-bottom: 14px;
+}
+.status-hero-title {
+  margin: 0 0 12px;
+  font-size: clamp(1.75rem, 3.6vw, 2.5rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #0f1512;
+}
+.status-hero-sub {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.6;
+  color: #46524b;
+}
+.device-status-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 24px;
+}
+.device-status-card {
+  background: #ffffff;
+  border: 1px solid #dde5e0;
+  border-radius: 20px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 4px 16px rgba(15, 25, 18, 0.04);
+}
+.device-status-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.device-status-top h3 {
+  margin: 0;
+  font-size: 1.08rem;
+  color: #111613;
+}
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  white-space: nowrap;
+}
+.status-pill.ok {
+  background: #e3f6ec;
+  color: #0a5832;
+}
+.status-pill.testing {
+  background: #fff4d6;
+  color: #704b00;
+}
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.device-status-meta {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #2f3b34;
+}
+.device-status-note {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #505c55;
+  flex: 1;
+}
+.device-status-link {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #007c41;
+  text-decoration: none;
+  margin-top: 4px;
+}
+.device-status-link:hover { text-decoration: underline; }
+
+.gh-issues-panel {
+  background: #ffffff;
+  border: 1px solid #dde5e0;
+  border-radius: 20px;
+  padding: 22px;
+  margin-bottom: 20px;
+}
+.gh-issues-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #eaefec;
+  margin-bottom: 12px;
+}
+.gh-issues-head h3 {
+  margin: 0 0 2px;
+  font-size: 1.08rem;
+  color: #111613;
+}
+.gh-issues-sub {
+  margin: 0;
+  font-size: 0.86rem;
+  color: #5a665f;
+}
+.gh-issues-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.gh-issue-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: #f8faf9;
+  border: 1px solid #e6ece8;
+  color: #161d19;
+  text-decoration: none;
+  transition: border-color 140ms ease, background 140ms ease;
+}
+.gh-issue-row:hover {
+  border-color: #007c41;
+  background: #f0f8f3;
+}
+.gh-issue-main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.gh-issue-num {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #007c41;
+  flex-shrink: 0;
+}
+.gh-issue-title {
+  font-size: 0.92rem;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.gh-issue-labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.gh-issue-label {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  background: #e7eeea;
+  color: #2c3831;
+}
+.gh-issues-empty {
+  margin: 4px 0;
+  font-size: 0.92rem;
+  color: #55615a;
+}
+
+.contribute-banner {
+  background: #0d2117;
+  color: #eef5f1;
+  border-radius: 20px;
+  padding: 24px 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.contribute-banner h3 {
+  margin: 0 0 6px;
+  font-size: 1.12rem;
+  color: #ffffff;
+}
+.contribute-banner p {
+  margin: 0;
+  max-width: 640px;
+  font-size: 0.93rem;
+  line-height: 1.55;
+  color: #c2d4ca;
+}
+
 /* --- Responsive Breakpoints --- */
 @media (max-width: 860px) {
+  .device-status-grid { grid-template-columns: 1fr; }
   .nav-links { display: none; }
   .nav-menu-btn { display: inline-flex; }
   .feature-row,
@@ -1441,6 +1669,10 @@ a {
   .showcase-inner { gap: 48px; }
   .mock-card { padding: 18px; min-height: 260px; border-radius: 22px; }
   .tutorial-hero { padding: 64px 16px; }
+  .status-hero { padding: 52px 16px; }
+  .device-status-card, .gh-issues-panel, .contribute-banner { padding: 18px; }
+  .gh-issue-row { flex-direction: column; align-items: flex-start; }
+  .gh-issue-title { white-space: normal; }
   .sub-hero { padding: 36px 16px 40px; }
   .content-band { padding: 32px 16px 64px; }
   .step-card { padding: 18px; }

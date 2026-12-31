@@ -1527,7 +1527,25 @@
     const appsPop = document.createElement("div");
     appsPop.className = "apps-pop";
 
-    const schedTile = tiles.find((t) => t.title.toLowerCase().includes("schedule & exams") || t.title.toLowerCase().includes("schedule"));
+    const isScheduleBuilderTile = (t) => {
+      const low = (t.title || "").toLowerCase();
+      if (low.includes("builder")) return true;
+      const href = (t.target?.getAttribute?.("href") || t.target?.href || "").toLowerCase();
+      const onclick = (t.target?.getAttribute?.("onclick") || "").toLowerCase();
+      return href.includes("register.beartracks") || onclick.includes("register.beartracks");
+    };
+    const nonBuilderTiles = tiles.filter((t) => !isScheduleBuilderTile(t));
+    const schedTile =
+      nonBuilderTiles.find((t) => {
+        const low = t.title.toLowerCase();
+        return low.includes("schedule & exams") || low.includes("my schedule - calendar");
+      }) ||
+      nonBuilderTiles.find((t) => {
+        const low = t.title.toLowerCase();
+        return low.includes("my schedule") || low.includes("class schedule");
+      }) ||
+      nonBuilderTiles.find((t) => t.title.toLowerCase().includes("schedule"));
+
     const heroApp = document.createElement("button");
     heroApp.type = "button";
     heroApp.className = "apps-hero";
@@ -1535,7 +1553,21 @@
     heroApp.appendChild(document.createTextNode("My Schedule"));
     heroApp.addEventListener("click", () => {
       appsWrap.classList.remove("open");
-      if (schedTile) activateTile(schedTile, "My Schedule");
+      if (schedTile) {
+        activateTile(schedTile, "My Schedule");
+        return;
+      }
+      if (api?.storage?.local) {
+        api.storage.local.get({ scheduleCalendarUrl: "" }).then((res) => {
+          const url = res.scheduleCalendarUrl || "";
+          if (
+            /^https:\/\/[^/]*beartracks\.ualberta\.ca\//i.test(url) &&
+            !/register\.beartracks\.ualberta\.ca/i.test(url)
+          ) {
+            location.href = url;
+          }
+        }).catch(() => {});
+      }
     });
     appsPop.appendChild(heroApp);
 

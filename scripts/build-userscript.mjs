@@ -9,10 +9,9 @@ const MANIFEST_PATH = path.join(ROOT, "manifest.json");
 const OUT_DIR = path.join(ROOT, "docs", "downloads");
 const OUT_FILE = path.join(OUT_DIR, "furcoat.user.js");
 
-// Safari Userscript version — MUST be bumped on EVERY edit, no matter how big or small:
-//   0.1.0-s -> 0.1.0-s2 -> 0.1.0-s3 ...
-// Keep manifest.json version untouched unless explicitly cutting a store release.
-const USERSCRIPT_VERSION = "0.1.0-s";
+// Safari Userscript version — MUST stay synced with manifest.json base version and
+// bump -s<n> on EVERY edit, no matter how big or small: 0.1.1-s2 -> 0.1.1-s3 ...
+const USERSCRIPT_VERSION = "0.1.1-s2";
 
 // Exclude src/landing.js on Safari mobile/userscript: its full-viewport fixed Shadow DOM
 // (backdrop-filter + animated 42px drop-shadow + 10 animated SVG avatars) triggers iOS

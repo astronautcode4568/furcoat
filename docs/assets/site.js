@@ -330,6 +330,77 @@
     }
   }
 
+  // Fetch live open issues from GitHub's public REST API for the homepage Status Hero
+  function initGitHubIssues() {
+    const container = document.querySelector("[data-gh-issues]");
+    if (!container || typeof fetch !== "function") return;
+
+    const apiUrl =
+      "https://api.github.com/repos/astronautcode4568/furcoat/issues?state=open&per_page=8";
+
+    fetch(apiUrl, { headers: { Accept: "application/vnd.github+json" } })
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
+      .then((items) => {
+        const issues = Array.isArray(items)
+          ? items.filter((item) => item && !item.pull_request)
+          : [];
+        container.textContent = "";
+
+        if (!issues.length) {
+          const p = document.createElement("p");
+          p.className = "gh-issues-empty";
+          p.textContent = "All clear — no open issues right now! Found a bug on your device? Report it below.";
+          container.appendChild(p);
+          return;
+        }
+
+        issues.forEach((issue) => {
+          const row = document.createElement("a");
+          row.className = "gh-issue-row";
+          row.href = issue.html_url || "https://github.com/astronautcode4568/furcoat/issues";
+          row.target = "_blank";
+          row.rel = "noopener noreferrer";
+
+          const main = document.createElement("div");
+          main.className = "gh-issue-main";
+          const num = document.createElement("span");
+          num.className = "gh-issue-num";
+          num.textContent = `#${issue.number}`;
+          const title = document.createElement("span");
+          title.className = "gh-issue-title";
+          title.textContent = issue.title || "Untitled issue";
+          main.appendChild(num);
+          main.appendChild(title);
+          row.appendChild(main);
+
+          const labels = Array.isArray(issue.labels) ? issue.labels.slice(0, 2) : [];
+          if (labels.length) {
+            const labelWrap = document.createElement("div");
+            labelWrap.className = "gh-issue-labels";
+            labels.forEach((lbl) => {
+              const tag = document.createElement("span");
+              tag.className = "gh-issue-label";
+              tag.textContent = typeof lbl === "string" ? lbl : lbl.name || "";
+              if (tag.textContent) labelWrap.appendChild(tag);
+            });
+            row.appendChild(labelWrap);
+          }
+
+          container.appendChild(row);
+        });
+      })
+      .catch(() => {
+        container.textContent = "";
+        const p = document.createElement("p");
+        p.className = "gh-issues-empty";
+        p.textContent = "Couldn't load live issues right now — view them directly on GitHub above.";
+        container.appendChild(p);
+      });
+  }
+
   // Update footer year dynamically
   function initYear() {
     document.querySelectorAll("[data-year]").forEach((el) => {
@@ -345,6 +416,7 @@
     initOsTabs();
     initDownloadDetection();
     initAvatars();
+    initGitHubIssues();
     initYear();
   });
 })();

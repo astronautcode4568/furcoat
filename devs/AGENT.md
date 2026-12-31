@@ -20,9 +20,22 @@ Cross-browser Manifest V3 extension (Chrome + Firefox / Zen Browser) that visual
 
 ## Git, Versioning & Release Rules
 1. **Never push to GitHub without explicit instruction.** Keep changes local until the user explicitly asks to push.
-2. **Never create or push a new release/version tag (e.g., `v0.1.1`) without explicit instruction.** Do not bump `version` in `manifest.json` or push `v*` tags on your own.
+2. **Never create or push a new release/version tag (e.g., `v0.1.1`) without explicit instruction.** Do not push `v*` tags on your own.
 3. **Pushing to `main` ≠ cutting a release.** Features and fixes are added incrementally on `main`; only tag a new release when the user explicitly says so.
 4. **Release automation:** Pushing a `v*` tag triggers `.github/workflows/firefox-release.yml` to lint, package `furcoat.zip`, and submit the update to Firefox Add-ons (AMO). In the future, Chrome Web Store and Edge Add-ons submission workflows should follow the same tag-triggered release pattern so every store updates together from one release tag.
+
+## Issue Tracking, Cross-Platform & Quality Rules (Mandatory)
+1. **GitHub Issue for every bug, issue, or feature:**
+   - Before implementing any bug fix, issue, or new feature, create a GitHub Issue in `astronautcode4568/furcoat`.
+   - Post concise progress comments on that issue at every meaningful step of the work.
+   - Close the issue once the change is implemented, verified, and ready.
+2. **Cross-platform / multi-version parity:**
+   - Every feature change or bug fix MUST be applied consistently across **all** supported targets: Chrome, Edge, Firefox/Zen (MV3 extension) **and** Safari iOS/iPadOS/macOS (`docs/downloads/furcoat.user.js`).
+   - Always keep the Safari userscript base version synced with `manifest.json` (`<manifest.version>-s<n>`, e.g. `0.1.1-s2`).
+3. **Mobile-friendly & responsive:**
+   - Every UI change MUST be mobile-friendly and responsive across phone (`≤ 680px`), tablet (`681–1024px`), and desktop viewports with touch-friendly controls (`≥ 44px` tap targets where practical).
+4. **Zero regressions:**
+   - Changes MUST NOT break any previous functionality, authentication/SSO/MFA, PeopleSoft form controls, or the instant stock-view fallback.
 
 ## Directory Layout & Responsibilities
 ```text
@@ -63,16 +76,15 @@ To support **iOS, iPadOS, and macOS Safari** at **$0 cost** (no Xcode, no $99/yr
    - PeopleSoft modules (`src/home.js`, `src/header.js`, `src/schedule.js`) and `src/theme.css` are also gated to `/psc/` and `/psp/` routes (`globalThis.__FURCOAT_IS_PEOPLESOFT__`) so the public landing & SSO pages remain untouched and lightweight.
    - Never add `backdrop-filter` to fixed Shadow DOM overlays in userscript mode (`src/content.js` pill/panel uses opaque dark surfaces).
 3. **Mandatory Userscript Version Rule (Update After EVERY Edit):**
-   - `USERSCRIPT_VERSION` in `scripts/build-userscript.mjs` starts at `0.1.0-s` (displayed as `v0.1.0-s` in the header comment and `@version 0.1.0-s` in the userscript metadata).
+   - `USERSCRIPT_VERSION` in `scripts/build-userscript.mjs` tracks `manifest.json`'s base version with a `-s<n>` suffix (e.g., `0.1.1-s2`, displayed as `v0.1.1-s2` in the header comment and `@version 0.1.1-s2` in the userscript metadata).
    - **After EVERY edit** that affects `furcoat.user.js` (no matter how big or small — any change to `scripts/build-userscript.mjs`, `src/theme.css`, or any bundled `src/*.js`), you **MUST**:
-     1. Increment `USERSCRIPT_VERSION` in `scripts/build-userscript.mjs` (`0.1.0-s` → `0.1.0-s2` → `0.1.0-s3` ...).
+     1. Increment the `-s<n>` counter (and keep the base version synced with `manifest.json`, e.g. `0.1.1-s2` → `0.1.1-s3`).
      2. Update the `?v=<USERSCRIPT_VERSION>` cache-busting query param and label on `docs/install/ios.html` so iOS Safari never serves a stale cached script.
      3. Rebuild and syntax-check:
         ```bash
         node scripts/build-userscript.mjs
         node --check docs/downloads/furcoat.user.js
         ```
-   - Do **not** bump `manifest.json` `version` for Safari userscript-only edits (keep store release versioning strictly separate).
 4. **Hard Rule for the GitHub Pages Probe:** On `astronautcode4568.github.io`, the userscript may **only** set `document.documentElement.setAttribute("data-furcoat-userscript", VERSION)` and dispatch `furcoat-userscript-ready`, then set `globalThis.__FURCOAT_SKIP_MODULES__ = true` and **immediately `return`**. Never inject Bear Tracks CSS, storage shims, or UI modules on non-Bear-Tracks hosts.
 5. **iOS Safari UX Rules (`docs/install/ios.html`):**
    - Detect real iOS/iPadOS Safari vs. Chrome (`CriOS`), Firefox (`FxiOS`), Edge (`EdgiOS`), and in-app WebViews; prompt non-Safari visitors to open the page in Safari first.
