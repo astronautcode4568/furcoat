@@ -36,11 +36,13 @@ jobs:
 
       - name: Stage extension files
         run: |
-          rm -rf dist web-ext-artifacts furcoat.zip
+          rm -rf dist web-ext-artifacts furcoat.zip SHA256SUMS.txt
           mkdir -p dist
           cp manifest.json dist/
           cp -r src dist/
           (cd dist && zip -r ../furcoat.zip manifest.json src)
+          sha256sum furcoat.zip > SHA256SUMS.txt
+          cat SHA256SUMS.txt
 
       - name: Lint extension with web-ext
         run: npx --yes web-ext lint --source-dir dist
@@ -72,5 +74,6 @@ jobs:
           name: furcoat-firefox
           path: |
             furcoat.zip
+            SHA256SUMS.txt
             web-ext-artifacts/*
           if-no-files-found: warn

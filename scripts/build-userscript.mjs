@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import fs from "node:fs";
 import path from "node:path";
+import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -267,15 +268,34 @@ const output = `${header}\n${shim}\n${body}`;
 fs.mkdirSync(OUT_DIR, { recursive: true });
 fs.writeFileSync(OUT_FILE, output, "utf8");
 
-// Emit read-only version.json used by MV3 extension & Safari userscript update checks
+// Emit read-only version.json & SHA256SUMS.txt used by extension & download page verification
+const userscriptSha = crypto.createHash("sha256").update(output, "utf8").digest("hex");
+const zipPath = path.join(ROOT, "furcoat.zip");
+let zipSha = null;
+if (fs.existsSync(zipPath)) {
+  zipSha = crypto.createHash("sha256").update(fs.readFileSync(zipPath)).digest("hex");
+}
+
 const versionJson = {
   extension: manifest.version,
   safari: USERSCRIPT_VERSION,
-  updateUrl: "https://astronautcode4568.github.io/furcoat/update.html"
+  updateUrl: "https://astronautcode4568.github.io/furcoat/update.html",
+  sha256: {
+    userscript: userscriptSha,
+    ...(zipSha ? { zip: zipSha } : {})
+  }
 };
 fs.writeFileSync(
   path.join(OUT_DIR, "version.json"),
   JSON.stringify(versionJson, null, 2) + "\n",
+  "utf8"
+);
+
+const sumsLines = [`${userscriptSha}  furcoat.user.js`];
+if (zipSha) sumsLines.push(`${zipSha}  furcoat.zip`);
+fs.writeFileSync(
+  path.join(OUT_DIR, "SHA256SUMS.txt"),
+  sumsLines.join("\n") + "\n",
   "utf8"
 );
 

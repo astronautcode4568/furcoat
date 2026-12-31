@@ -12,14 +12,14 @@ Fast, privacy-first, mobile-friendly, and 100% client-side.
 
 <p>
   <a href="https://github.com/astronautcode4568/furcoat/releases/latest">
-    <img src="https://img.shields.io/badge/release-v0.1.0-005229?style=for-the-badge" alt="Release v0.1.0" />
+    <img src="https://img.shields.io/github/v/release/astronautcode4568/furcoat?include_prereleases&style=for-the-badge&color=005229&label=release" alt="Latest Release" />
   </a>
   <img src="https://img.shields.io/badge/Manifest-V3-1a73e8?style=for-the-badge" alt="Manifest V3" />
   <img src="https://img.shields.io/badge/Browsers-Chrome%20%7C%20Firefox%20%7C%20Zen-4285F4?style=for-the-badge" alt="Browsers" />
   <img src="https://img.shields.io/badge/Telemetry-Zero-0f9d58?style=for-the-badge" alt="Zero Telemetry" />
 </p>
 
-[Website](https://astronautcode4568.github.io/furcoat/) · [Download v0.1.0](https://github.com/astronautcode4568/furcoat/releases/latest) · [Features](#whats-inside) · [Install](#install-furcoat) · [Tutorials](#tutorials) · [Privacy](#privacy--safety) · [FAQ](#faq)
+[Website](https://astronautcode4568.github.io/furcoat/) · [Download Latest](https://github.com/astronautcode4568/furcoat/releases/latest) · [SHA-256 Checksums](docs/downloads/SHA256SUMS.txt) · [Features](#whats-inside) · [Install](#install-furcoat) · [Tutorials](#tutorials) · [Privacy](#privacy--safety) · [FAQ](#faq)
 
 </div>
 

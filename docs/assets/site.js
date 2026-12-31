@@ -4,6 +4,7 @@
 (() => {
   const RELEASE_URL = "https://github.com/astronautcode4568/furcoat/releases/latest";
   const FIREFOX_AMO_URL = "https://addons.mozilla.org/en-US/firefox/addon/furcoat/";
+  const FIREFOX_AMO_APPROVED = false; // Flip to true once Mozilla AMO approves listing
 
   function detectEnvironment() {
     const ua = navigator.userAgent || "";
@@ -120,11 +121,14 @@
     });
   }
 
-  // Copy buttons
+  // Copy buttons (supports data-copy="literal" or data-copy-target="css-selector")
   function initCopyButtons() {
-    document.querySelectorAll("[data-copy]").forEach((btn) => {
+    document.querySelectorAll("[data-copy], [data-copy-target]").forEach((btn) => {
       btn.addEventListener("click", async () => {
-        const text = btn.getAttribute("data-copy") || "";
+        const targetSel = btn.getAttribute("data-copy-target");
+        const targetEl = targetSel ? document.querySelector(targetSel) : null;
+        const text = targetEl ? (targetEl.textContent || "").trim() : btn.getAttribute("data-copy") || "";
+        if (!text) return;
         const orig = btn.textContent;
         try {
           await navigator.clipboard.writeText(text);
@@ -201,9 +205,19 @@
     if (osChip) osChip.textContent = env.osLabel;
     if (brChip) brChip.textContent = env.browserLabel;
 
+    const pendingNote = banner.querySelector("[data-pending-note]");
     if (isGecko && downloadBtn) {
-      downloadBtn.href = FIREFOX_AMO_URL;
-      downloadBtn.textContent = "Install from Firefox Add-ons";
+      downloadBtn.textContent = "Install Firefox from Add-ons";
+      if (FIREFOX_AMO_APPROVED) {
+        downloadBtn.href = FIREFOX_AMO_URL;
+      } else {
+        downloadBtn.href = FIREFOX_AMO_URL;
+        downloadBtn.classList.add("is-pending");
+        downloadBtn.setAttribute("aria-disabled", "true");
+        downloadBtn.setAttribute("data-pending-tip", "Still being approved by Mozilla");
+        downloadBtn.addEventListener("click", (e) => e.preventDefault());
+        if (pendingNote) pendingNote.hidden = false;
+      }
     }
 
     if (env.isMobile) {
@@ -248,8 +262,8 @@
             "Install Furcoat directly from Firefox Add-ons (AMO) with automatic updates.";
         }
         if (guideBtn) {
-          guideBtn.href = "https://github.com/astronautcode4568/furcoat/releases/latest";
-          guideBtn.textContent = "GitHub Releases →";
+          guideBtn.href = env.recommendedGuide;
+          guideBtn.textContent = "Firefox Install Guide (manual) →";
         }
       } else {
         if (heading) heading.textContent = "Mobile browser detected";
@@ -278,8 +292,8 @@
       }
       if (guideBtn) {
         if (isGecko) {
-          guideBtn.href = "https://github.com/astronautcode4568/furcoat/releases/latest";
-          guideBtn.textContent = "Download furcoat.zip (manual) →";
+          guideBtn.href = env.recommendedGuide;
+          guideBtn.textContent = `Open Firefox (${env.osParam === "debian" ? "Debian 11" : "Windows"}) Guide →`;
         } else {
           guideBtn.href = env.recommendedGuide;
           guideBtn.textContent = `Open ${env.browserLabel} (${env.osParam === "debian" ? "Debian 11" : "Windows"}) Guide →`;
@@ -425,13 +439,179 @@
     });
   }
 
+  // Supported Devices 3-tab filter (Desktop / Mobile / Tablet)
+  function initDeviceTabs() {
+    const tabBtns = Array.from(document.querySelectorAll("[data-device-tab]"));
+    const cards = Array.from(document.querySelectorAll("[data-device-category]"));
+    if (!tabBtns.length || !cards.length) return;
+
+    function selectCategory(cat) {
+      const target = ["desktop", "mobile", "tablet"].includes(cat) ? cat : "desktop";
+      tabBtns.forEach((b) => {
+        b.setAttribute("aria-selected", String(b.getAttribute("data-device-tab") === target));
+      });
+      cards.forEach((c) => {
+        c.hidden = c.getAttribute("data-device-category") !== target;
+      });
+      try {
+        localStorage.setItem("fc_device_tab", target);
+      } catch {}
+    }
+
+    let initial = null;
+    try {
+      initial = localStorage.getItem("fc_device_tab");
+    } catch {}
+    if (!initial) {
+      const env = detectEnvironment();
+      if (env.os === "ios" && /ipad/i.test(env.osLabel)) initial = "tablet";
+      else if (env.isMobile) initial = "mobile";
+      else initial = "desktop";
+    }
+    selectCategory(initial);
+
+    tabBtns.forEach((b) => {
+      b.addEventListener("click", () => selectCategory(b.getAttribute("data-device-tab")));
+    });
+  }
+
+  // Hydrate latest version labels & SHA-256 checksums from downloads/version.json
+  function initChecksumsAndVersion() {
+    const needsData =
+      document.querySelector("[data-latest-version], [data-latest-userscript], [data-sha-zip], [data-sha-userscript]");
+    if (!needsData || typeof fetch !== "function") return;
+
+    const isNested = /\/(install|tutorials)\//.test(location.pathname || "");
+    const url = `${isNested ? "../" : ""}downloads/version.json`;
+
+    fetch(url, { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!data) return;
+        if (data.extension) {
+          document.querySelectorAll("[data-latest-version]").forEach((el) => {
+            el.textContent = `v${data.extension}`;
+          });
+        }
+        if (data.safari) {
+          document.querySelectorAll("[data-latest-userscript]").forEach((el) => {
+            el.textContent = `v${data.safari}`;
+          });
+        }
+        if (data.sha256?.zip) {
+          document.querySelectorAll("[data-sha-zip]").forEach((el) => {
+            el.textContent = data.sha256.zip;
+          });
+        }
+        if (data.sha256?.userscript) {
+          document.querySelectorAll("[data-sha-userscript]").forEach((el) => {
+            el.textContent = data.sha256.userscript;
+          });
+        }
+      })
+      .catch(() => {});
+  }
+
+  // Dismissible latest-release announcement banner below the header
+  function initReleaseBanner() {
+    const banner = document.querySelector("[data-release-banner]");
+    if (!banner || typeof fetch !== "function") return;
+
+    function summarizeNotes(raw) {
+      if (!raw || typeof raw !== "string") return "New release available — see what changed.";
+      const cleaned = raw
+        .split(/\r?\n/)
+        .map((line) => line.replace(/^#+\s*/, "").replace(/^[-*]\s*/, "").replace(/\*\*/g, "").trim())
+        .filter((line) => line.length > 0 && !line.startsWith(">"))
+        .slice(0, 2)
+        .join(" · ");
+      if (!cleaned) return "New release available — see what changed.";
+      return cleaned.length > 140 ? `${cleaned.slice(0, 137)}…` : cleaned;
+    }
+
+    function render(tag, notes, href) {
+      if (!tag) return;
+      try {
+        if (localStorage.getItem("fc_dismissed_release") === tag) return;
+      } catch {}
+
+      banner.textContent = "";
+      const inner = document.createElement("div");
+      inner.className = "release-banner-inner";
+
+      const main = document.createElement("div");
+      main.className = "release-banner-main";
+
+      const badge = document.createElement("span");
+      badge.className = "release-badge";
+      badge.textContent = `New · ${tag}`;
+
+      const text = document.createElement("span");
+      text.className = "release-notes-text";
+      text.textContent = notes;
+
+      const link = document.createElement("a");
+      link.className = "release-banner-link";
+      link.href = href || RELEASE_URL;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = "Release notes →";
+
+      main.appendChild(badge);
+      main.appendChild(text);
+      main.appendChild(link);
+
+      const closeBtn = document.createElement("button");
+      closeBtn.type = "button";
+      closeBtn.className = "release-banner-close";
+      closeBtn.setAttribute("aria-label", `Dismiss ${tag} notice`);
+      closeBtn.textContent = "×";
+      closeBtn.addEventListener("click", () => {
+        banner.hidden = true;
+        try {
+          localStorage.setItem("fc_dismissed_release", tag);
+        } catch {}
+      });
+
+      inner.appendChild(main);
+      inner.appendChild(closeBtn);
+      banner.appendChild(inner);
+      banner.hidden = false;
+    }
+
+    fetch("https://api.github.com/repos/astronautcode4568/furcoat/releases/latest", {
+      headers: { Accept: "application/vnd.github+json" }
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((rel) => {
+        if (rel && rel.tag_name) {
+          render(rel.tag_name, summarizeNotes(rel.body), rel.html_url || RELEASE_URL);
+          return;
+        }
+        throw new Error("no release");
+      })
+      .catch(() => {
+        fetch("downloads/version.json", { cache: "no-store" })
+          .then((r) => (r.ok ? r.json() : null))
+          .then((v) => {
+            if (v && v.extension) {
+              render(`v${v.extension}`, "Latest Furcoat update is ready.", RELEASE_URL);
+            }
+          })
+          .catch(() => {});
+      });
+  }
+
   globalThis.FURCOAT_SITE = { detectEnvironment };
 
   document.addEventListener("DOMContentLoaded", () => {
     initMobileNav();
     initCopyButtons();
     initOsTabs();
+    initDeviceTabs();
     initDownloadDetection();
+    initChecksumsAndVersion();
+    initReleaseBanner();
     initAvatars();
     initGitHubIssues();
     initYear();

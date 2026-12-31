@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Furcoat — Bear Tracks, reimagined.</title>
+  <title>Furcoat — Bear Tracks, but like ACTUALLY good.</title>
   <meta name="description" content="A lightweight, read-only Material 3 modernization for University of Alberta Bear Tracks. 100% local, privacy-first, and open source." />
   <link rel="stylesheet" href="assets/site.css" />
   <link rel="icon" type="image/svg+xml" href="assets/furcoat-logo.svg" />
@@ -74,6 +74,9 @@
     </nav>
   </div>
 
+  <!-- Dismissible What's New / Latest Release Banner -->
+  <div class="release-banner" data-release-banner hidden role="region" aria-label="Latest release announcement"></div>
+
   <!-- Pure Black Hero -->
   <main class="hero">
     <svg class="hero-emblem" viewBox="0 0 128 128" aria-hidden="true">
@@ -109,12 +112,12 @@
       <path d="M55.5 72.5 C55.5 69 72.5 69 72.5 72.5 C72.5 76.5 67.8 80.5 64 80.5 C60.2 80.5 55.5 76.5 55.5 72.5 Z" fill="#14241b"/>
       <path d="M55 86.5 Q64 93 73 86.5" fill="none" stroke="#14241b" stroke-width="4" stroke-linecap="round"/>
     </svg>
-    <h1 class="hero-title">Bear Tracks, reimagined.</h1>
+    <h1 class="hero-title">Bear Tracks, but like ACTUALLY good.</h1>
     <p class="hero-sub">
       University sites are terrible. Here's a skin to make it bearable (no pun intended).
     </p>
     <div class="hero-cta-row">
-      <a class="hero-cta" href="download.html">Download v0.1.0</a>
+      <a class="hero-cta" href="download.html" data-latest-cta>Download Latest</a>
       <a class="hero-cta-secondary" href="install/index.html">Install Guides →</a>
     </div>
   </main>
@@ -318,8 +321,14 @@
         </p>
       </div>
 
+      <div class="device-tabs" role="tablist" aria-label="Filter devices by category">
+        <button type="button" class="device-tab" role="tab" data-device-tab="desktop" aria-selected="true">Desktop</button>
+        <button type="button" class="device-tab" role="tab" data-device-tab="mobile" aria-selected="false">Mobile</button>
+        <button type="button" class="device-tab" role="tab" data-device-tab="tablet" aria-selected="false">Tablet</button>
+      </div>
+
       <div class="device-status-grid">
-        <a class="device-status-card" data-platform-issue="5" href="https://github.com/astronautcode4568/furcoat/issues/5" target="_blank" rel="noopener" style="text-decoration:none;">
+        <a class="device-status-card" data-platform-issue="5" data-device-category="mobile" href="https://github.com/astronautcode4568/furcoat/issues/5" target="_blank" rel="noopener" style="text-decoration:none;">
           <div class="device-status-top">
             <h3>iOS 17</h3>
             <span class="status-pill testing" data-issue-badge><span class="status-dot"></span>Open (#5)</span>
@@ -329,7 +338,7 @@
           <span class="device-status-link">View issue #5 →</span>
         </a>
 
-        <a class="device-status-card" data-platform-issue="6" href="https://github.com/astronautcode4568/furcoat/issues/6" target="_blank" rel="noopener" style="text-decoration:none;">
+        <a class="device-status-card" data-platform-issue="6" data-device-category="mobile" href="https://github.com/astronautcode4568/furcoat/issues/6" target="_blank" rel="noopener" style="text-decoration:none;">
           <div class="device-status-top">
             <h3>iOS 18</h3>
             <span class="status-pill testing" data-issue-badge><span class="status-dot"></span>Open (#6)</span>
@@ -339,7 +348,7 @@
           <span class="device-status-link">View issue #6 →</span>
         </a>
 
-        <a class="device-status-card" data-platform-issue="7" href="https://github.com/astronautcode4568/furcoat/issues/7" target="_blank" rel="noopener" style="text-decoration:none;">
+        <a class="device-status-card" data-platform-issue="7" data-device-category="mobile" href="https://github.com/astronautcode4568/furcoat/issues/7" target="_blank" rel="noopener" style="text-decoration:none;">
           <div class="device-status-top">
             <h3>iOS 26</h3>
             <span class="status-pill testing" data-issue-badge><span class="status-dot"></span>Open (#7)</span>
@@ -349,7 +358,7 @@
           <span class="device-status-link">View issue #7 →</span>
         </a>
 
-        <a class="device-status-card" data-platform-issue="8" href="https://github.com/astronautcode4568/furcoat/issues/8" target="_blank" rel="noopener" style="text-decoration:none;">
+        <a class="device-status-card" data-platform-issue="8" data-device-category="tablet" href="https://github.com/astronautcode4568/furcoat/issues/8" target="_blank" rel="noopener" style="text-decoration:none;">
           <div class="device-status-top">
             <h3>iPadOS</h3>
             <span class="status-pill testing" data-issue-badge><span class="status-dot"></span>Open (#8)</span>
@@ -359,7 +368,7 @@
           <span class="device-status-link">View issue #8 →</span>
         </a>
 
-        <a class="device-status-card" data-platform-issue="9" href="https://github.com/astronautcode4568/furcoat/issues/9" target="_blank" rel="noopener" style="text-decoration:none;">
+        <a class="device-status-card" data-platform-issue="9" data-device-category="desktop" href="https://github.com/astronautcode4568/furcoat/issues/9" target="_blank" rel="noopener" style="text-decoration:none;">
           <div class="device-status-top">
             <h3>macOS (Latest)</h3>
             <span class="status-pill testing" data-issue-badge><span class="status-dot"></span>Open (#9)</span>
@@ -369,7 +378,7 @@
           <span class="device-status-link">View issue #9 →</span>
         </a>
 
-        <a class="device-status-card" data-platform-issue="10" href="https://github.com/astronautcode4568/furcoat/issues/10" target="_blank" rel="noopener" style="text-decoration:none;">
+        <a class="device-status-card" data-platform-issue="10" data-device-category="desktop" href="https://github.com/astronautcode4568/furcoat/issues/10" target="_blank" rel="noopener" style="text-decoration:none;">
           <div class="device-status-top">
             <h3>macOS (Older)</h3>
             <span class="status-pill testing" data-issue-badge><span class="status-dot"></span>Open (#10)</span>
@@ -379,7 +388,7 @@
           <span class="device-status-link">View issue #10 →</span>
         </a>
 
-        <a class="device-status-card" data-platform-issue="11" href="https://github.com/astronautcode4568/furcoat/issues/11" target="_blank" rel="noopener" style="text-decoration:none;">
+        <a class="device-status-card" data-platform-issue="11" data-device-category="desktop" href="https://github.com/astronautcode4568/furcoat/issues/11" target="_blank" rel="noopener" style="text-decoration:none;">
           <div class="device-status-top">
             <h3>Windows</h3>
             <span class="status-pill testing" data-issue-badge><span class="status-dot"></span>Open (#11)</span>
@@ -389,7 +398,7 @@
           <span class="device-status-link">View issue #11 →</span>
         </a>
 
-        <a class="device-status-card" data-platform-issue="12" href="https://github.com/astronautcode4568/furcoat/issues/12" target="_blank" rel="noopener" style="text-decoration:none;">
+        <a class="device-status-card" data-platform-issue="12" data-device-category="desktop" href="https://github.com/astronautcode4568/furcoat/issues/12" target="_blank" rel="noopener" style="text-decoration:none;">
           <div class="device-status-top">
             <h3>Debian</h3>
             <span class="status-pill testing" data-issue-badge><span class="status-dot"></span>Open (#12)</span>
@@ -399,7 +408,7 @@
           <span class="device-status-link">View issue #12 →</span>
         </a>
 
-        <a class="device-status-card" data-platform-issue="13" href="https://github.com/astronautcode4568/furcoat/issues/13" target="_blank" rel="noopener" style="text-decoration:none;">
+        <a class="device-status-card" data-platform-issue="13" data-device-category="mobile" href="https://github.com/astronautcode4568/furcoat/issues/13" target="_blank" rel="noopener" style="text-decoration:none;">
           <div class="device-status-top">
             <h3>Android</h3>
             <span class="status-pill testing" data-issue-badge><span class="status-dot"></span>Open (#13)</span>
@@ -409,7 +418,7 @@
           <span class="device-status-link">View issue #13 →</span>
         </a>
 
-        <a class="device-status-card" data-platform-issue="14" href="https://github.com/astronautcode4568/furcoat/issues/14" target="_blank" rel="noopener" style="text-decoration:none;">
+        <a class="device-status-card" data-platform-issue="14" data-device-category="tablet" href="https://github.com/astronautcode4568/furcoat/issues/14" target="_blank" rel="noopener" style="text-decoration:none;">
           <div class="device-status-top">
             <h3>Android Tablet</h3>
             <span class="status-pill testing" data-issue-badge><span class="status-dot"></span>Open (#14)</span>
@@ -521,7 +530,7 @@
           <h3 class="footer-heading">Furcoat</h3>
           <div class="footer-links">
             <a class="footer-link" href="index.html">Home</a>
-            <a class="footer-link" href="download.html">Download v0.1.0</a>
+            <a class="footer-link" href="download.html">Download Latest</a>
             <a class="footer-link" href="privacy.html">Privacy &amp; Safety</a>
             <a class="footer-link" href="https://github.com/astronautcode4568/furcoat" target="_blank" rel="noopener">GitHub Repository</a>
           </div>

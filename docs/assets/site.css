@@ -1681,3 +1681,268 @@ a {
   .os-tab { justify-content: center; padding: 10px 12px; font-size: 13.5px; }
   .footer { padding: 28px 16px 24px; }
 }
+
+/* =========================================================================
+   Release Announcement Banner, Device Category Tabs, Disabled CTA & SHA-256
+   ========================================================================= */
+.release-banner {
+  background: linear-gradient(90deg, #003d1f 0%, #0a1f16 55%, #002916 100%);
+  border-bottom: 1px solid rgba(111, 219, 160, 0.28);
+  color: #e6f4ec;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.release-banner[hidden] {
+  display: none !important;
+}
+
+.release-banner-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.release-banner-main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.release-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 9999px;
+  background: rgba(111, 219, 160, 0.18);
+  border: 1px solid rgba(111, 219, 160, 0.45);
+  color: #8bf0b8;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.release-notes-text {
+  color: #d7e5dd;
+}
+
+.release-banner-link {
+  color: #ffdb05;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.release-banner-link:hover {
+  text-decoration: underline;
+}
+
+.release-banner-close {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.06);
+  color: #d7e5dd;
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 140ms ease, color 140ms ease;
+}
+
+.release-banner-close:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+.status-hero-inner {
+  display: flex;
+  flex-direction: column;
+}
+
+.device-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  margin: 0 auto 24px;
+  border-radius: 9999px;
+  background: #e6ede9;
+  border: 1px solid #cbd7d0;
+  max-width: 100%;
+}
+
+.device-tab {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: #314038;
+  padding: 10px 22px;
+  min-height: 42px;
+  border-radius: 9999px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 160ms ease, color 160ms ease, box-shadow 160ms ease;
+}
+
+.device-tab:hover {
+  color: #0f1512;
+  background: rgba(0, 124, 65, 0.08);
+}
+
+.device-tab[aria-selected="true"] {
+  background: #007c41;
+  color: #ffffff;
+  box-shadow: 0 2px 10px rgba(0, 124, 65, 0.28);
+}
+
+.device-status-grid {
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+.device-status-card[hidden] {
+  display: none !important;
+}
+
+/* Grayed-out pending AMO approval state for Firefox button */
+.btn-primary.is-pending,
+.btn-primary[aria-disabled="true"] {
+  position: relative;
+  background: #3d4440 !important;
+  color: #c2cbc5 !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  cursor: not-allowed !important;
+  box-shadow: none !important;
+  filter: none !important;
+  transform: none !important;
+  opacity: 0.8;
+}
+
+.btn-pending-note {
+  display: block;
+  font-size: 11.5px;
+  color: #b7c2bc;
+  margin-top: 4px;
+}
+
+.btn-primary.is-pending:hover::after {
+  content: attr(data-pending-tip);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #141816;
+  color: #f1f5f2;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+  z-index: 30;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
+
+.sha-box {
+  margin-top: 28px;
+  padding: 22px;
+  border-radius: 16px;
+  background: #f4f7f5;
+  border: 1px solid #d4ddd7;
+}
+
+.sha-box h3 {
+  margin: 0 0 8px;
+  font-size: 17px;
+  color: #14241b;
+}
+
+.sha-box p {
+  margin: 0 0 14px;
+  font-size: 14px;
+  color: #414942;
+}
+
+.sha-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.sha-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #2f3a33;
+}
+
+.sha-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid #cbd5ce;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  color: #191c1a;
+  overflow-x: auto;
+}
+
+.sha-pill code {
+  background: transparent;
+  padding: 0;
+  word-break: break-all;
+}
+
+@media (max-width: 1024px) and (min-width: 681px) {
+  .device-status-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .release-banner-inner {
+    padding: 9px 14px;
+    align-items: flex-start;
+  }
+  .release-banner-main {
+    gap: 6px 8px;
+  }
+  .device-tabs {
+    width: 100%;
+    max-width: 420px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .device-tab {
+    padding: 10px 8px;
+    font-size: 13px;
+    min-height: 44px;
+    text-align: center;
+  }
+  .device-status-grid {
+    grid-template-columns: 1fr;
+  }
+  .sha-pill {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

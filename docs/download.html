@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Download Furcoat v0.1.0</title>
+  <title>Download Furcoat (Latest)</title>
   <meta name="description" content="Download Furcoat for U of A Bear Tracks with automatic OS, device, and browser detection for Windows and Debian 11." />
   <link rel="stylesheet" href="assets/site.css" />
   <link rel="icon" type="image/svg+xml" href="assets/furcoat-logo.svg" />
@@ -75,7 +75,7 @@
   <section class="sub-hero">
     <div class="sub-hero-inner">
       <div class="breadcrumbs"><a href="index.html">Home</a> <span>/</span> <span>Download</span></div>
-      <h1 class="sub-title">Download Furcoat v0.1.0</h1>
+      <h1 class="sub-title">Download Furcoat <span data-latest-version>v0.1.1.1</span></h1>
       <p class="sub-lead">
         One tiny Manifest V3 package works across Chrome, Microsoft Edge, Firefox, Brave, Opera, Vivaldi, and Zen Browser on Windows and Debian 11.
       </p>
@@ -99,8 +99,9 @@
         </div>
         <div class="detect-actions">
           <a class="btn-primary" data-detect-download href="https://github.com/astronautcode4568/furcoat/releases/latest" target="_blank" rel="noopener">
-            ↓ Download furcoat.zip (v0.1.0)
+            ↓ Download furcoat.zip (Latest)
           </a>
+          <span class="btn-pending-note" data-pending-note hidden>Still being approved by Mozilla — use the manual guide below.</span>
           <a class="btn-outline-light" href="install/index.html" data-detect-guide>
             Open Install Guide →
           </a>
@@ -146,13 +147,52 @@
           <tr><th>Field</th><th>Value</th></tr>
         </thead>
         <tbody>
-          <tr><td>Latest version</td><td><strong>v0.1.0</strong> (Manifest V3)</td></tr>
-          <tr><td>Firefox Add-ons (AMO)</td><td><a href="https://addons.mozilla.org/en-US/firefox/addon/furcoat/" target="_blank" rel="noopener">addons.mozilla.org/firefox/addon/furcoat</a></td></tr>
+          <tr><td>Latest version</td><td><strong data-latest-version>v0.1.1.1</strong> (Manifest V3)</td></tr>
+          <tr><td>Safari Userscript</td><td><strong data-latest-userscript>v0.1.1.1-s1</strong> (iOS / iPadOS / macOS)</td></tr>
+          <tr><td>Firefox Add-ons (AMO)</td><td><a href="https://addons.mozilla.org/en-US/firefox/addon/furcoat/" target="_blank" rel="noopener">addons.mozilla.org/firefox/addon/furcoat</a> <em>(pending approval)</em></td></tr>
+          <tr><td>GitHub Latest Release</td><td><a href="https://github.com/astronautcode4568/furcoat/releases/latest" target="_blank" rel="noopener">github.com/astronautcode4568/furcoat/releases/latest</a></td></tr>
           <tr><td>Permissions requested</td><td><code>storage</code> and <code>https://*.beartracks.ualberta.ca/*</code> only</td></tr>
-          <tr><td>Network / telemetry</td><td>Zero — 100% client-side</td></tr>
+          <tr><td>Network / telemetry</td><td>Zero — 100% client-side (only checks <code>version.json</code>)</td></tr>
           <tr><td>Source repository</td><td><a href="https://github.com/astronautcode4568/furcoat" target="_blank" rel="noopener">github.com/astronautcode4568/furcoat</a></td></tr>
         </tbody>
       </table>
+
+      <section class="sha-box" aria-label="SHA-256 Checksum Verification">
+        <h3>Verify your download (SHA-256)</h3>
+        <p>Compare the SHA-256 checksum of your downloaded file against the official hashes below (or view <a href="downloads/SHA256SUMS.txt" target="_blank" rel="noopener">downloads/SHA256SUMS.txt</a>).</p>
+
+        <div class="sha-row">
+          <span class="sha-label">furcoat.zip (MV3 Extension)</span>
+          <div class="sha-pill">
+            <code data-sha-zip>Loading from version.json…</code>
+            <button type="button" class="copy-btn" data-copy-target="[data-sha-zip]">Copy</button>
+          </div>
+        </div>
+
+        <div class="sha-row">
+          <span class="sha-label">furcoat.user.js (Safari Userscript)</span>
+          <div class="sha-pill">
+            <code data-sha-userscript>Loading from version.json…</code>
+            <button type="button" class="copy-btn" data-copy-target="[data-sha-userscript]">Copy</button>
+          </div>
+        </div>
+
+        <div class="sha-row">
+          <span class="sha-label">Verify on Windows (PowerShell)</span>
+          <div class="sha-pill">
+            <code>Get-FileHash .\furcoat.zip -Algorithm SHA256</code>
+            <button type="button" class="copy-btn" data-copy="Get-FileHash .\furcoat.zip -Algorithm SHA256">Copy</button>
+          </div>
+        </div>
+
+        <div class="sha-row" style="margin-bottom:0;">
+          <span class="sha-label">Verify on macOS / Linux</span>
+          <div class="sha-pill">
+            <code>sha256sum furcoat.zip || shasum -a 256 furcoat.zip</code>
+            <button type="button" class="copy-btn" data-copy="sha256sum furcoat.zip || shasum -a 256 furcoat.zip">Copy</button>
+          </div>
+        </div>
+      </section>
     </div>
   </main>
 
