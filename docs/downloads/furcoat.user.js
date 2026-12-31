@@ -1,8 +1,9 @@
 // ==UserScript==
 // @name         Furcoat
 // @namespace    https://github.com/astronautcode4568/furcoat
-// @version      0.1.1-s4
+// @version      0.1.1-s5
 // @description  Clean, read-only Material 3 visual modernization for U of A Bear Tracks.
+// @icon         https://astronautcode4568.github.io/furcoat/assets/furcoat-logo.svg
 // @match        https://beartracks.ualberta.ca/*
 // @match        https://*.beartracks.ualberta.ca/*
 // @match        https://astronautcode4568.github.io/furcoat/*
@@ -14,7 +15,7 @@
 // ==/UserScript==
 
 /*
- * Furcoat v0.1.1-s4 (Safari Userscript — iOS / iPadOS / macOS)
+ * Furcoat v0.1.1-s5 (Safari Userscript — iOS / iPadOS / macOS)
  * Generated from src/ by scripts/build-userscript.mjs — do not edit directly.
  * Excludes src/landing.js for iOS WebKit stability; 100% client-side, zero telemetry.
  */
@@ -27,7 +28,7 @@
   // Never injects Bear Tracks CSS, storage shim, or UI on GitHub Pages.
   if (location.hostname === "astronautcode4568.github.io") {
     globalThis.__FURCOAT_SKIP_MODULES__ = true;
-    const VERSION = "0.1.1-s4";
+    const VERSION = "0.1.1-s5";
     const markInstalled = () => {
       document.documentElement?.setAttribute("data-furcoat-userscript", VERSION);
       window.dispatchEvent(new CustomEvent("furcoat-userscript-ready", { detail: { version: VERSION } }));
@@ -40,7 +41,7 @@
   }
 
   globalThis.__FURCOAT_USERSCRIPT__ = true;
-  globalThis.__FURCOAT_USERSCRIPT_VERSION__ = "0.1.1-s4";
+  globalThis.__FURCOAT_USERSCRIPT_VERSION__ = "0.1.1-s5";
   globalThis.__FURCOAT_IS_PEOPLESOFT__ = /\/(psc|psp)\//i.test(location.pathname || "");
 
   // Lightweight browser.storage.local shim backed by localStorage (origin-scoped)
@@ -842,22 +843,17 @@ try {
         }
         button:hover { filter: brightness(1.1); transform: translateY(-1px); }
         button:active { transform: scale(0.97); }
-        svg { width: 16px; height: 16px; flex-shrink: 0; }
+        svg { width: 18px; height: 18px; flex-shrink: 0; display: block; }
     `;
     const btn = document.createElement("button");
     btn.type = "button";
     btn.title = "Switch back to Furcoat";
-    const svgNS = "http://www.w3.org/2000/svg";
-    const svg = document.createElementNS(svgNS, "svg");
-    svg.setAttribute("viewBox", "0 0 24 24");
-    svg.setAttribute("aria-hidden", "true");
-    const path = document.createElementNS(svgNS, "path");
-    path.setAttribute("d", "M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z");
-    path.setAttribute("fill", "#ffdb05");
-    svg.appendChild(path);
+    const svgWrap = document.createElement("span");
+    svgWrap.style.cssText = "display:inline-flex;align-items:center;flex-shrink:0;";
+    svgWrap.innerHTML = `<svg viewBox="0 0 128 128" width="18" height="18" aria-hidden="true"><defs><linearGradient id="fc-fab-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#008a4a"/><stop offset="100%" stop-color="#005229"/></linearGradient><linearGradient id="fc-fab-fur" x1="0.2" y1="0" x2="0.8" y2="1"><stop offset="0%" stop-color="#ffd966"/><stop offset="100%" stop-color="#e5aa2b"/></linearGradient><linearGradient id="fc-fab-ear" x1="0.2" y1="0" x2="0.8" y2="1"><stop offset="0%" stop-color="#f7c848"/><stop offset="100%" stop-color="#d99a1f"/></linearGradient><clipPath id="fc-fab-sq"><rect width="128" height="128" rx="30"/></clipPath></defs><g clip-path="url(#fc-fab-sq)"><rect width="128" height="128" fill="url(#fc-fab-bg)"/><circle cx="40" cy="28" r="56" fill="#6fdba0" opacity="0.10"/></g><circle cx="34" cy="40" r="18" fill="url(#fc-fab-ear)"/><circle cx="34" cy="40" r="10.5" fill="#ffdb05"/><circle cx="94" cy="40" r="18" fill="url(#fc-fab-ear)"/><circle cx="94" cy="40" r="10.5" fill="#ffdb05"/><path d="M64 31 C90 31 104 49 104 71 C104 92 87 104 64 104 C41 104 24 92 24 71 C24 49 38 31 64 31 Z" fill="url(#fc-fab-fur)"/><ellipse cx="64" cy="80" rx="22" ry="16" fill="#fff4d1"/><circle cx="48" cy="64" r="5.5" fill="#14241b"/><circle cx="46.2" cy="62.2" r="1.8" fill="#ffffff"/><circle cx="80" cy="64" r="5.5" fill="#14241b"/><circle cx="78.2" cy="62.2" r="1.8" fill="#ffffff"/><path d="M55.5 72.5 C55.5 69 72.5 69 72.5 72.5 C72.5 76.5 67.8 80.5 64 80.5 C60.2 80.5 55.5 76.5 55.5 72.5 Z" fill="#14241b"/><path d="M55 86.5 Q64 93 73 86.5" fill="none" stroke="#14241b" stroke-width="4" stroke-linecap="round"/></svg>`;
     const label = document.createElement("span");
     label.textContent = "Enable Furcoat";
-    btn.appendChild(svg);
+    btn.appendChild(svgWrap);
     btn.appendChild(label);
     btn.addEventListener("click", () => {
       root.dataset.btModern = "on";
@@ -1502,11 +1498,11 @@ try {
         letter-spacing: -0.01em;
       }
 
-      .brand-dot {
-        width: 10px;
-        height: 10px;
-        border-radius: 50%;
-        background: var(--primary);
+      .brand-mark {
+        width: 24px;
+        height: 24px;
+        flex-shrink: 0;
+        display: block;
       }
 
       .brand-sub {
@@ -2705,7 +2701,7 @@ try {
     topbar.className = "topbar";
     const brand = document.createElement("div");
     brand.className = "brand";
-    brand.innerHTML = `<span class="brand-dot"></span><span>Bear Tracks</span><span class="brand-sub">Furcoat</span>`;
+    brand.innerHTML = `<svg class="brand-mark" viewBox="0 0 128 128" aria-hidden="true"><defs><linearGradient id="fc-home-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#008a4a"/><stop offset="100%" stop-color="#005229"/></linearGradient><linearGradient id="fc-home-fur" x1="0.2" y1="0" x2="0.8" y2="1"><stop offset="0%" stop-color="#ffd966"/><stop offset="100%" stop-color="#e5aa2b"/></linearGradient><linearGradient id="fc-home-ear" x1="0.2" y1="0" x2="0.8" y2="1"><stop offset="0%" stop-color="#f7c848"/><stop offset="100%" stop-color="#d99a1f"/></linearGradient><clipPath id="fc-home-sq"><rect width="128" height="128" rx="30"/></clipPath></defs><g clip-path="url(#fc-home-sq)"><rect width="128" height="128" fill="url(#fc-home-bg)"/><circle cx="40" cy="28" r="56" fill="#6fdba0" opacity="0.10"/></g><circle cx="34" cy="40" r="18" fill="url(#fc-home-ear)"/><circle cx="34" cy="40" r="10.5" fill="#ffdb05"/><circle cx="94" cy="40" r="18" fill="url(#fc-home-ear)"/><circle cx="94" cy="40" r="10.5" fill="#ffdb05"/><path d="M64 31 C90 31 104 49 104 71 C104 92 87 104 64 104 C41 104 24 92 24 71 C24 49 38 31 64 31 Z" fill="url(#fc-home-fur)"/><ellipse cx="64" cy="80" rx="22" ry="16" fill="#fff4d1"/><circle cx="48" cy="64" r="5.5" fill="#14241b"/><circle cx="46.2" cy="62.2" r="1.8" fill="#ffffff"/><circle cx="80" cy="64" r="5.5" fill="#14241b"/><circle cx="78.2" cy="62.2" r="1.8" fill="#ffffff"/><path d="M55.5 72.5 C55.5 69 72.5 69 72.5 72.5 C72.5 76.5 67.8 80.5 64 80.5 C60.2 80.5 55.5 76.5 55.5 72.5 Z" fill="#14241b"/><path d="M55 86.5 Q64 93 73 86.5" fill="none" stroke="#14241b" stroke-width="4" stroke-linecap="round"/></svg><span>Bear Tracks</span><span class="brand-sub">Furcoat</span>`;
     topbar.appendChild(brand);
 
     const actions = document.createElement("div");
@@ -4046,12 +4042,11 @@ try {
         white-space: nowrap;
       }
 
-      .brand-dot {
-        width: 9px;
-        height: 9px;
-        border-radius: 50%;
-        background: var(--primary);
+      .brand-mark {
+        width: 22px;
+        height: 22px;
         flex-shrink: 0;
+        display: block;
       }
 
       .section-sep {
@@ -4940,7 +4935,7 @@ try {
 
     const brand = document.createElement("div");
     brand.className = "brand";
-    brand.innerHTML = `<span class="brand-dot"></span><span>Bear Tracks</span>`;
+    brand.innerHTML = `<svg class="brand-mark" viewBox="0 0 128 128" aria-hidden="true"><defs><linearGradient id="fc-hdr-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#008a4a"/><stop offset="100%" stop-color="#005229"/></linearGradient><linearGradient id="fc-hdr-fur" x1="0.2" y1="0" x2="0.8" y2="1"><stop offset="0%" stop-color="#ffd966"/><stop offset="100%" stop-color="#e5aa2b"/></linearGradient><linearGradient id="fc-hdr-ear" x1="0.2" y1="0" x2="0.8" y2="1"><stop offset="0%" stop-color="#f7c848"/><stop offset="100%" stop-color="#d99a1f"/></linearGradient><clipPath id="fc-hdr-sq"><rect width="128" height="128" rx="30"/></clipPath></defs><g clip-path="url(#fc-hdr-sq)"><rect width="128" height="128" fill="url(#fc-hdr-bg)"/><circle cx="40" cy="28" r="56" fill="#6fdba0" opacity="0.10"/></g><circle cx="34" cy="40" r="18" fill="url(#fc-hdr-ear)"/><circle cx="34" cy="40" r="10.5" fill="#ffdb05"/><circle cx="94" cy="40" r="18" fill="url(#fc-hdr-ear)"/><circle cx="94" cy="40" r="10.5" fill="#ffdb05"/><path d="M64 31 C90 31 104 49 104 71 C104 92 87 104 64 104 C41 104 24 92 24 71 C24 49 38 31 64 31 Z" fill="url(#fc-hdr-fur)"/><ellipse cx="64" cy="80" rx="22" ry="16" fill="#fff4d1"/><circle cx="48" cy="64" r="5.5" fill="#14241b"/><circle cx="46.2" cy="62.2" r="1.8" fill="#ffffff"/><circle cx="80" cy="64" r="5.5" fill="#14241b"/><circle cx="78.2" cy="62.2" r="1.8" fill="#ffffff"/><path d="M55.5 72.5 C55.5 69 72.5 69 72.5 72.5 C72.5 76.5 67.8 80.5 64 80.5 C60.2 80.5 55.5 76.5 55.5 72.5 Z" fill="#14241b"/><path d="M55 86.5 Q64 93 73 86.5" fill="none" stroke="#14241b" stroke-width="4" stroke-linecap="round"/></svg><span>Bear Tracks</span>`;
     if (sectionTitle && sectionTitle.toLowerCase() !== "bear tracks") {
       const sep = document.createElement("span");
       sep.className = "section-sep";

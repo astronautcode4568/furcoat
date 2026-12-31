@@ -6,14 +6,45 @@
   <title>Local Greeting Opt-In — Furcoat</title>
   <meta name="description" content="Optionally display your name and @ualberta.ca email on the Furcoat Home screen using browser-only local storage." />
   <link rel="stylesheet" href="../assets/site.css" />
+  <link rel="icon" type="image/svg+xml" href="../assets/furcoat-logo.svg" />
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
 </head>
 <body>
   <div class="nav-wrap">
     <header class="nav">
       <a class="brand" href="../index.html">
-        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
-          <defs><linearGradient id="fc-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#6fdba0"/><stop offset="100%" stop-color="#ffdb05"/></linearGradient></defs>
-          <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" fill="url(#fc-g)"/>
+        <svg class="brand-mark" viewBox="0 0 128 128" aria-hidden="true">
+          <defs>
+            <linearGradient id="fc-nav-bg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#008a4a"/>
+              <stop offset="100%" stop-color="#005229"/>
+            </linearGradient>
+            <linearGradient id="fc-nav-fur" x1="0.2" y1="0" x2="0.8" y2="1">
+              <stop offset="0%" stop-color="#ffd966"/>
+              <stop offset="100%" stop-color="#e5aa2b"/>
+            </linearGradient>
+            <linearGradient id="fc-nav-ear" x1="0.2" y1="0" x2="0.8" y2="1">
+              <stop offset="0%" stop-color="#f7c848"/>
+              <stop offset="100%" stop-color="#d99a1f"/>
+            </linearGradient>
+            <clipPath id="fc-nav-sq"><rect width="128" height="128" rx="30"/></clipPath>
+          </defs>
+          <g clip-path="url(#fc-nav-sq)">
+            <rect width="128" height="128" fill="url(#fc-nav-bg)"/>
+            <circle cx="40" cy="28" r="56" fill="#6fdba0" opacity="0.10"/>
+          </g>
+          <circle cx="34" cy="40" r="18" fill="url(#fc-nav-ear)"/>
+          <circle cx="34" cy="40" r="10.5" fill="#ffdb05"/>
+          <circle cx="94" cy="40" r="18" fill="url(#fc-nav-ear)"/>
+          <circle cx="94" cy="40" r="10.5" fill="#ffdb05"/>
+          <path d="M64 31 C90 31 104 49 104 71 C104 92 87 104 64 104 C41 104 24 92 24 71 C24 49 38 31 64 31 Z" fill="url(#fc-nav-fur)"/>
+          <ellipse cx="64" cy="80" rx="22" ry="16" fill="#fff4d1"/>
+          <circle cx="48" cy="64" r="5.5" fill="#14241b"/>
+          <circle cx="46.2" cy="62.2" r="1.8" fill="#ffffff"/>
+          <circle cx="80" cy="64" r="5.5" fill="#14241b"/>
+          <circle cx="78.2" cy="62.2" r="1.8" fill="#ffffff"/>
+          <path d="M55.5 72.5 C55.5 69 72.5 69 72.5 72.5 C72.5 76.5 67.8 80.5 64 80.5 C60.2 80.5 55.5 76.5 55.5 72.5 Z" fill="#14241b"/>
+          <path d="M55 86.5 Q64 93 73 86.5" fill="none" stroke="#14241b" stroke-width="4" stroke-linecap="round"/>
         </svg>
         <span>Bear Tracks</span><span class="brand-tag">Furcoat</span>
       </a>

@@ -10,8 +10,8 @@ const OUT_DIR = path.join(ROOT, "docs", "downloads");
 const OUT_FILE = path.join(OUT_DIR, "furcoat.user.js");
 
 // Safari Userscript version — MUST stay synced with manifest.json base version and
-// bump -s<n> on EVERY edit, no matter how big or small: 0.1.1-s4 -> 0.1.1-s5 ...
-const USERSCRIPT_VERSION = "0.1.1-s4";
+// bump -s<n> on EVERY edit, no matter how big or small: 0.1.1-s5 -> 0.1.1-s6 ...
+const USERSCRIPT_VERSION = "0.1.1-s5";
 
 // Exclude src/landing.js on Safari mobile/userscript: its full-viewport fixed Shadow DOM
 // (backdrop-filter + animated 42px drop-shadow + 10 animated SVG avatars) triggers iOS
@@ -49,6 +49,7 @@ const header = `// ==UserScript==
 // @namespace    https://github.com/astronautcode4568/furcoat
 // @version      ${USERSCRIPT_VERSION}
 // @description  ${manifest.description}
+// @icon         https://astronautcode4568.github.io/furcoat/assets/furcoat-logo.svg
 // @match        https://beartracks.ualberta.ca/*
 // @match        https://*.beartracks.ualberta.ca/*
 // @match        https://astronautcode4568.github.io/furcoat/*

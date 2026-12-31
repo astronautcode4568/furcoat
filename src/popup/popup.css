@@ -49,6 +49,20 @@ body {
   gap: 12px;
 }
 
+.brand-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.brand-logo {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 8px;
+}
+
 .title {
   font-size: 16px;
   font-weight: 600;

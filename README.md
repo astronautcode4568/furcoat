@@ -1,10 +1,12 @@
 <div align="center">
 
-<img src="demo/flow-frames/07-end-card.png" alt="Furcoat — Material 3 modernization for U of A Bear Tracks" width="100%" />
+<img src="docs/assets/furcoat-logo.svg" alt="Furcoat logo" width="96" height="96" />
 
 # Furcoat
 
 **UAlberta BearTracks Wrapper** — a clean, read-only Material 3 modernization for University of Alberta Bear Tracks.
+
+<img src="demo/flow-frames/07-end-card.png" alt="Furcoat — Material 3 modernization for U of A Bear Tracks" width="100%" />
 
 Fast, privacy-first, mobile-friendly, and 100% client-side.
 
