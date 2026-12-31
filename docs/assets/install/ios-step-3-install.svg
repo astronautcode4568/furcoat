@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" width="720" height="440" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', Roboto, sans-serif">
+  <rect width="720" height="440" rx="20" fill="#f3f6f4"/>
+
+  <!-- Left Phone: Raw .user.js page open in Safari -->
+  <g transform="translate(56, 28)">
+    <rect x="0" y="0" width="268" height="384" rx="34" fill="#181c1a"/>
+    <rect x="8" y="8" width="252" height="368" rx="28" fill="#fbfcfb"/>
+    <rect x="96" y="16" width="76" height="20" rx="10" fill="#111412"/>
+
+    <!-- Raw JS text -->
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#3a453f">
+      <text x="20" y="64">// ==UserScript==</text>
+      <text x="20" y="79">// @name         Furcoat</text>
+      <text x="20" y="94">// @version      0.1.0</text>
+      <text x="20" y="109">// @match        https://beartracks...</text>
+      <text x="20" y="124">// @run-at       document-start</text>
+      <text x="20" y="139">// ==/UserScript==</text>
+      <text x="20" y="162" fill="#6b736f">(() =&gt; {</text>
+      <text x="20" y="177" fill="#6b736f">  if (globalThis.__FURCOAT...</text>
+      <text x="20" y="192" fill="#6b736f">  const PREFIX = "fc_us_";</text>
+    </g>
+
+    <!-- Callout pill -->
+    <rect x="20" y="218" width="228" height="60" rx="12" fill="#fff7e0" stroke="#e2b94e" stroke-width="1.5"/>
+    <text x="134" y="241" text-anchor="middle" font-size="12" fill="#5e4300" font-weight="700">Seeing raw code? That's normal!</text>
+    <text x="134" y="260" text-anchor="middle" font-size="11" fill="#6f530b">Don't scroll — tap the menu icon below</text>
+
+    <!-- Bottom Safari Address Bar -->
+    <rect x="18" y="318" width="232" height="42" rx="21" fill="#f1f3f2" stroke="#dce1de" stroke-width="1"/>
+    <rect x="26" y="325" width="32" height="28" rx="14" fill="#e7f5ee" stroke="#007c41" stroke-width="2"/>
+    <rect x="35" y="333" width="14" height="3" rx="1.5" fill="#005229"/>
+    <rect x="35" y="338" width="14" height="2" rx="1" fill="#005229"/>
+    <rect x="35" y="342" width="10" height="2" rx="1" fill="#005229"/>
+    <text x="68" y="344" font-size="11.5" fill="#2c332f" font-weight="600">.../furcoat.user.js</text>
+    <circle cx="22" cy="322" r="12" fill="#007c41"/>
+    <text x="18" y="326" font-size="12" fill="#fff" font-weight="700">1</text>
+  </g>
+
+  <!-- Arrow -->
+  <g transform="translate(338, 212)">
+    <path d="M0 8 L36 8 M28 0 L38 8 L28 16" fill="none" stroke="#007c41" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Right Phone: Userscripts popup -> Tap to Install -->
+  <g transform="translate(396, 28)">
+    <rect x="0" y="0" width="268" height="384" rx="34" fill="#181c1a"/>
+    <rect x="8" y="8" width="252" height="368" rx="28" fill="#1e2220"/>
+    <rect x="96" y="16" width="76" height="20" rx="10" fill="#111412"/>
+
+    <!-- Popup card -->
+    <rect x="20" y="92" width="228" height="222" rx="18" fill="#252927" stroke="#3c4340" stroke-width="1"/>
+    <text x="134" y="122" text-anchor="middle" font-size="14" fill="#ffffff" font-weight="700">Userscripts</text>
+    <line x1="20" y1="136" x2="248" y2="136" stroke="#383e3b"/>
+
+    <!-- Tap to Install highlighted banner -->
+    <rect x="34" y="154" width="200" height="58" rx="12" fill="#0d4a2b" stroke="#6fdba0" stroke-width="2"/>
+    <text x="134" y="179" text-anchor="middle" font-size="13" fill="#ffffff" font-weight="700">Userscript Detected</text>
+    <text x="134" y="198" text-anchor="middle" font-size="12" fill="#8be7b4" font-weight="600">Tap to Install</text>
+    <circle cx="232" cy="154" r="12" fill="#007c41" stroke="#252927" stroke-width="2"/>
+    <text x="228" y="158" font-size="12" fill="#fff" font-weight="700">2</text>
+
+    <rect x="34" y="228" width="200" height="40" rx="10" fill="#1d201e"/>
+    <text x="50" y="252" font-size="12" fill="#cbd3ce">Furcoat v0.1.0</text>
+    <text x="220" y="252" text-anchor="end" font-size="11" fill="#6fdba0">Install</text>
+
+    <text x="134" y="294" text-anchor="middle" font-size="10.5" fill="#9aa39e">Saved directly to your Userscripts folder</text>
+
+    <rect x="92" y="362" width="84" height="5" rx="2.5" fill="#616965"/>
+  </g>
+</svg>

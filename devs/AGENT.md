@@ -32,16 +32,54 @@ beartracks-skin/
 │   ├── ARCHITECTURE.md   # MV3 blueprint, CSS strategy, Shadow DOM, PeopleSoft guardrails
 │   ├── PHASES.md         # Phased roadmap (Phase 1–4)
 │   └── CHANGELOG.md      # Concise session-to-session change log
-├── manifest.json         # (Phase 2) Cross-browser MV3 manifest
+├── manifest.json         # Cross-browser MV3 manifest
+├── scripts/
+│   └── build-userscript.mjs  # Builds standalone docs/downloads/furcoat.user.js for Safari
 ├── src/
-│   ├── content.js        # (Phase 2) Early toggle applicator + storage listener
-│   ├── theme.css         # (Phase 2) Scoped design tokens & overrides (:root[data-bt-modern="on"])
+│   ├── content.js        # Early toggle applicator, storage listener, restore FAB, userscript pill
+│   ├── theme.css         # Scoped design tokens & overrides (:root[data-bt-modern="on"])
 │   └── popup/
-│       ├── popup.html    # (Phase 2) Extension popup UI
-│       ├── popup.js      # (Phase 2) Toggle read/write via browser/chrome.storage.local
-│       └── popup.css     # (Phase 2) Popup styling
+│       ├── popup.html    # Extension popup UI
+│       ├── popup.js      # Toggle read/write via browser/chrome.storage.local
+│       └── popup.css     # Popup styling
+├── docs/
+│   ├── downloads/furcoat.user.js      # Generated Safari userscript (iOS / iPadOS / macOS)
+│   ├── install/ios.html               # Safari-gated 5-step install guide + live detection
+│   └── assets/install/ios-step-*.svg  # Mobile-friendly step illustrations
 └── icons/                # (Phase 2/3) Extension icons (16/48/128px)
 ```
+
+## Safari Support (iOS, iPadOS & macOS — Userscript Mode)
+To support **iOS, iPadOS, and macOS Safari** at **$0 cost** (no Xcode, no $99/yr Apple Developer Program fee, and **no reverse proxy**), Furcoat ships a generated single-file userscript for the free, open-source **Userscripts** Safari extension:
+
+1. **Architecture:** `scripts/build-userscript.mjs` bundles `src/theme.css` + the PeopleSoft `src/*.js` content scripts into `docs/downloads/furcoat.user.js` with:
+   - `@match https://beartracks.ualberta.ca/*` and `https://*.beartracks.ualberta.ca/*`
+   - `@match https://astronautcode4568.github.io/furcoat/*` (**install-detection probe only**)
+   - `@noframes`, `@run-at document-start`, and `@grant none`
+   - A lightweight `browser.storage.local` + `storage.onChanged` shim backed by origin-scoped `localStorage` (`fc_us_` prefix).
+   - `globalThis.__FURCOAT_USERSCRIPT__ = true`, which enables the compact bottom-right **Furcoat** in-page pill (`syncUserscriptToggle()` in `src/content.js`) for ON/OFF and System/Light/Dark theme switching without a toolbar popup.
+2. **Homepage (`src/landing.js`) excluded on Safari Userscript (Hard Stability Rule):**
+   - `src/landing.js` is **intentionally excluded** from `furcoat.user.js` because its full-viewport `position: fixed; height: 100dvh` Shadow DOM (`backdrop-filter`, animated double `42px` `drop-shadow`, and 10+ animated SVG avatars) triggers iOS Safari WebKit tab crashes (*"A problem repeatedly occurred"*) on the public Bear Tracks landing page.
+   - PeopleSoft modules (`src/home.js`, `src/header.js`, `src/schedule.js`) and `src/theme.css` are also gated to `/psc/` and `/psp/` routes (`globalThis.__FURCOAT_IS_PEOPLESOFT__`) so the public landing & SSO pages remain untouched and lightweight.
+   - Never add `backdrop-filter` to fixed Shadow DOM overlays in userscript mode (`src/content.js` pill/panel uses opaque dark surfaces).
+3. **Mandatory Userscript Version Rule (Update After EVERY Edit):**
+   - `USERSCRIPT_VERSION` in `scripts/build-userscript.mjs` starts at `0.1.0-s` (displayed as `v0.1.0-s` in the header comment and `@version 0.1.0-s` in the userscript metadata).
+   - **After EVERY edit** that affects `furcoat.user.js` (no matter how big or small — any change to `scripts/build-userscript.mjs`, `src/theme.css`, or any bundled `src/*.js`), you **MUST**:
+     1. Increment `USERSCRIPT_VERSION` in `scripts/build-userscript.mjs` (`0.1.0-s` → `0.1.0-s2` → `0.1.0-s3` ...).
+     2. Update the `?v=<USERSCRIPT_VERSION>` cache-busting query param and label on `docs/install/ios.html` so iOS Safari never serves a stale cached script.
+     3. Rebuild and syntax-check:
+        ```bash
+        node scripts/build-userscript.mjs
+        node --check docs/downloads/furcoat.user.js
+        ```
+   - Do **not** bump `manifest.json` `version` for Safari userscript-only edits (keep store release versioning strictly separate).
+4. **Hard Rule for the GitHub Pages Probe:** On `astronautcode4568.github.io`, the userscript may **only** set `document.documentElement.setAttribute("data-furcoat-userscript", VERSION)` and dispatch `furcoat-userscript-ready`, then set `globalThis.__FURCOAT_SKIP_MODULES__ = true` and **immediately `return`**. Never inject Bear Tracks CSS, storage shims, or UI modules on non-Bear-Tracks hosts.
+5. **iOS Safari UX Rules (`docs/install/ios.html`):**
+   - Detect real iOS/iPadOS Safari vs. Chrome (`CriOS`), Firefox (`FxiOS`), Edge (`EdgiOS`), and in-app WebViews; prompt non-Safari visitors to open the page in Safari first.
+   - Keep the top hero/gate CTA pointing to `#ios-steps` (not directly to the raw `.user.js` file).
+   - Explicitly tell users that seeing raw `.js` code in Step 4 is **normal** on iOS Userscripts — they must tap **Page Menu / Extensions icon → Userscripts → Tap to Install** (with a `download="furcoat.user.js"` Files-app fallback).
+   - Step 5 uses the `data-furcoat-userscript` attribute / `furcoat-userscript-ready` event to display live installation status.
+6. **macOS Note:** The exact same `furcoat.user.js` + Userscripts extension works on macOS Safari at $0 cost (no App Store extension fee needed).
 
 ## Current Status
 - **Phase:** Phase 3/4 — Mobile Section-Menu Flow & Persistent Stock-View Restore FAB (**v0.1.0 built & packaged**)

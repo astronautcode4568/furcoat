@@ -9,6 +9,24 @@ const MANIFEST_PATH = path.join(ROOT, "manifest.json");
 const OUT_DIR = path.join(ROOT, "docs", "downloads");
 const OUT_FILE = path.join(OUT_DIR, "furcoat.user.js");
 
+// Safari Userscript version — MUST be bumped on EVERY edit, no matter how big or small:
+//   0.1.0-s -> 0.1.0-s2 -> 0.1.0-s3 ...
+// Keep manifest.json version untouched unless explicitly cutting a store release.
+const USERSCRIPT_VERSION = "0.1.0-s";
+
+// Exclude src/landing.js on Safari mobile/userscript: its full-viewport fixed Shadow DOM
+// (backdrop-filter + animated 42px drop-shadow + 10 animated SVG avatars) triggers iOS
+// WebKit tab crashes ("A problem repeatedly occurred") on the public Bear Tracks landing page.
+const EXCLUDED_MODULES = new Set(["src/landing.js"]);
+
+// PeopleSoft-only modules only need to initialize on /psc/ or /psp/ routes, keeping
+// the public landing/SSO pages completely free of idle MutationObservers.
+const PEOPLESOFT_ONLY_MODULES = new Set([
+  "src/home.js",
+  "src/header.js",
+  "src/schedule.js"
+]);
+
 const manifest = JSON.parse(fs.readFileSync(MANIFEST_PATH, "utf8"));
 const contentScript = manifest.content_scripts?.[0];
 if (!contentScript) {
@@ -19,18 +37,23 @@ const cssPayload = (contentScript.css || [])
   .map((rel) => fs.readFileSync(path.join(ROOT, rel), "utf8"))
   .join("\n\n");
 
-const jsModules = (contentScript.js || []).map((rel) => ({
-  rel,
-  code: fs.readFileSync(path.join(ROOT, rel), "utf8")
-}));
+const jsModules = (contentScript.js || [])
+  .filter((rel) => !EXCLUDED_MODULES.has(rel))
+  .map((rel) => ({
+    rel,
+    peoplesoftOnly: PEOPLESOFT_ONLY_MODULES.has(rel),
+    code: fs.readFileSync(path.join(ROOT, rel), "utf8")
+  }));
 
 const header = `// ==UserScript==
 // @name         ${manifest.name}
 // @namespace    https://github.com/astronautcode4568/furcoat
-// @version      ${manifest.version}
+// @version      ${USERSCRIPT_VERSION}
 // @description  ${manifest.description}
 // @match        https://beartracks.ualberta.ca/*
 // @match        https://*.beartracks.ualberta.ca/*
+// @match        https://astronautcode4568.github.io/furcoat/*
+// @noframes
 // @run-at       document-start
 // @grant        none
 // @updateURL    https://astronautcode4568.github.io/furcoat/downloads/furcoat.user.js
@@ -38,15 +61,34 @@ const header = `// ==UserScript==
 // ==/UserScript==
 
 /*
+ * Furcoat v${USERSCRIPT_VERSION} (Safari Userscript — iOS / iPadOS / macOS)
  * Generated from src/ by scripts/build-userscript.mjs — do not edit directly.
- * 100% client-side, zero network requests, zero telemetry.
+ * Excludes src/landing.js for iOS WebKit stability; 100% client-side, zero telemetry.
  */
 `;
 
 const shim = `(() => {
   if (globalThis.__FURCOAT_USERSCRIPT_LOADED__) return;
   globalThis.__FURCOAT_USERSCRIPT_LOADED__ = true;
+
+  // Read-only install-detection probe for the Furcoat docs site only.
+  // Never injects Bear Tracks CSS, storage shim, or UI on GitHub Pages.
+  if (location.hostname === "astronautcode4568.github.io") {
+    globalThis.__FURCOAT_SKIP_MODULES__ = true;
+    const VERSION = ${JSON.stringify(USERSCRIPT_VERSION)};
+    const markInstalled = () => {
+      document.documentElement?.setAttribute("data-furcoat-userscript", VERSION);
+      window.dispatchEvent(new CustomEvent("furcoat-userscript-ready", { detail: { version: VERSION } }));
+    };
+    markInstalled();
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", markInstalled, { once: true });
+    }
+    return;
+  }
+
   globalThis.__FURCOAT_USERSCRIPT__ = true;
+  globalThis.__FURCOAT_IS_PEOPLESOFT__ = /\\/(psc|psp)\\//i.test(location.pathname || "");
 
   // Lightweight browser.storage.local shim backed by localStorage (origin-scoped)
   const PREFIX = "fc_us_";
@@ -177,7 +219,7 @@ const shim = `(() => {
       globalThis.chrome = Object.assign({}, globalThis.chrome, { storage: storageShim });
     }
 
-    // Sync changes across iframes / tabs in the same origin
+    // Sync changes across tabs in the same origin
     window.addEventListener("storage", (event) => {
       if (!event.key || !event.key.startsWith(PREFIX)) return;
       const k = event.key.slice(PREFIX.length);
@@ -189,28 +231,34 @@ const shim = `(() => {
     });
   }
 
-  // Inject Furcoat theme CSS immediately at document-start
-  const FURCOAT_CSS = ${JSON.stringify(cssPayload)};
-  const STYLE_ID = "furcoat-userscript-theme";
-  function injectThemeStyle() {
-    if (document.getElementById(STYLE_ID)) return;
-    const style = document.createElement("style");
-    style.id = STYLE_ID;
-    style.textContent = FURCOAT_CSS;
-    (document.head || document.documentElement).appendChild(style);
-  }
-  injectThemeStyle();
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", injectThemeStyle, { once: true });
+  // Only inject Bear Tracks theme CSS on PeopleSoft routes (keeps public landing/SSO light)
+  if (globalThis.__FURCOAT_IS_PEOPLESOFT__) {
+    const FURCOAT_CSS = ${JSON.stringify(cssPayload)};
+    const STYLE_ID = "furcoat-userscript-theme";
+    function injectThemeStyle() {
+      if (document.getElementById(STYLE_ID)) return;
+      const target = document.head || document.documentElement;
+      if (!target) return;
+      const style = document.createElement("style");
+      style.id = STYLE_ID;
+      style.textContent = FURCOAT_CSS;
+      target.appendChild(style);
+    }
+    injectThemeStyle();
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", injectThemeStyle, { once: true });
+    }
   }
 })();
 `;
 
 const body = jsModules
-  .map(
-    ({ rel, code }) =>
-      `\n/* ==================== ${rel} ==================== */\n${code}\n`
-  )
+  .map(({ rel, peoplesoftOnly, code }) => {
+    const guard = peoplesoftOnly
+      ? "!globalThis.__FURCOAT_SKIP_MODULES__ && globalThis.__FURCOAT_IS_PEOPLESOFT__"
+      : "!globalThis.__FURCOAT_SKIP_MODULES__";
+    return `\n/* ==================== ${rel} ==================== */\nif (${guard}) {\ntry {\n${code}\n} catch (e) { console.warn("[Furcoat]", ${JSON.stringify(rel)}, e); }\n}\n`;
+  })
   .join("\n");
 
 const output = `${header}\n${shim}\n${body}`;
@@ -219,4 +267,6 @@ fs.mkdirSync(OUT_DIR, { recursive: true });
 fs.writeFileSync(OUT_FILE, output, "utf8");
 
 const sizeKb = (Buffer.byteLength(output, "utf8") / 1024).toFixed(1);
-console.log(`Built ${path.relative(ROOT, OUT_FILE)} (${sizeKb} KB, ${jsModules.length} modules)`);
+console.log(
+  `Built ${path.relative(ROOT, OUT_FILE)} (v${USERSCRIPT_VERSION}, ${sizeKb} KB, ${jsModules.length} modules, excluded: ${Array.from(EXCLUDED_MODULES).join(", ")})`
+);
