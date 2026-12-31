@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Furcoat",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Clean, read-only Material 3 visual modernization for U of A Bear Tracks.",
   "permissions": ["storage"],
   "host_permissions": [
@@ -40,7 +40,7 @@
         "https://beartracks.ualberta.ca/*",
         "https://*.beartracks.ualberta.ca/*"
       ],
-      "js": ["src/content.js", "src/avatars.js", "src/search-index.js", "src/landing.js", "src/home.js", "src/header.js", "src/schedule.js"],
+      "js": ["src/content.js", "src/avatars.js", "src/seasonal.js", "src/search-index.js", "src/landing.js", "src/home.js", "src/header.js", "src/schedule.js"],
       "css": ["src/theme.css"],
       "run_at": "document_start",
       "all_frames": true

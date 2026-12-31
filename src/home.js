@@ -1272,7 +1272,8 @@
     profileSyncConsent: null,
     programSyncConsent: null,
     theme: "system",
-    avatarId: null
+    avatarId: null,
+    seasonalThemes: true
   };
   let storageLoaded = false;
 
@@ -1294,7 +1295,8 @@
           profileSyncConsent: res.profileSyncConsent ?? null,
           programSyncConsent: res.programSyncConsent ?? null,
           theme: res.theme || "system",
-          avatarId: Number.isInteger(avatarId) ? avatarId : 0
+          avatarId: Number.isInteger(avatarId) ? avatarId : 0,
+          seasonalThemes: res.seasonalThemes !== false
         };
         if (document.getElementById(HOST_ID)) scheduleRender();
       })
@@ -1302,7 +1304,7 @@
 
     api.storage.onChanged.addListener((changes, areaName) => {
       if (areaName !== "local") return;
-      const keys = ["profileName", "profileEmail", "profileProgram", "profilePlan", "profileSyncConsent", "programSyncConsent", "theme", "avatarId"];
+      const keys = ["profileName", "profileEmail", "profileProgram", "profilePlan", "profileSyncConsent", "programSyncConsent", "theme", "avatarId", "seasonalThemes"];
       if (!keys.some((k) => changes[k])) return;
       keys.forEach((k) => {
         if (!changes[k]) return;
@@ -1361,6 +1363,18 @@
     const style = document.createElement("style");
     style.textContent = buildStyles();
     shadow.appendChild(style);
+
+    // Optional homepage-only seasonal & U of A cosmetic theme layer
+    let seasonalLayerEl = null;
+    let seasonalMsgEl = null;
+    if (cachedProfile.seasonalThemes !== false && globalThis.FURCOAT_SEASONAL?.createLayer) {
+      const seasonal = globalThis.FURCOAT_SEASONAL.createLayer(new Date());
+      if (seasonal) {
+        shadow.appendChild(seasonal.styleEl);
+        seasonalLayerEl = seasonal.layerEl || null;
+        seasonalMsgEl = seasonal.msgEl || null;
+      }
+    }
 
     const shell = document.createElement("div");
     shell.className = "shell";
@@ -1727,6 +1741,13 @@
       if (!globalThis.FURCOAT_AVATARS) return;
       const nextId = globalThis.FURCOAT_AVATARS.randomId(cachedProfile.avatarId ?? 0);
       api?.storage?.local?.set({ avatarId: nextId });
+    });
+
+    const seasonalOn = cachedProfile.seasonalThemes !== false;
+    addMenuItem(ICON_PATHS.notifications, `Seasonal themes: ${seasonalOn ? "ON" : "OFF"}`, () => {
+      cachedProfile.seasonalThemes = !seasonalOn;
+      api?.storage?.local?.set({ seasonalThemes: !seasonalOn }).catch(() => {});
+      scheduleRender();
     });
 
     addMenuItem(ICON_PATHS.restore, "Stock Bear Tracks view", () => {
@@ -2375,6 +2396,8 @@
     }
 
     shadow.appendChild(shell);
+    if (seasonalLayerEl) shadow.appendChild(seasonalLayerEl);
+    if (seasonalMsgEl) shadow.appendChild(seasonalMsgEl);
   }
 
   let debounceTimer = null;
