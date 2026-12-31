@@ -1,0 +1,76 @@
+name: Firefox AMO Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: "AMO distribution channel"
+        required: true
+        default: "listed"
+        type: choice
+        options:
+          - listed
+          - unlisted
+
+permissions:
+  contents: write
+
+jobs:
+  submit-amo:
+    runs-on: ubuntu-latest
+    env:
+      AMO_JWT_ISSUER: ${{ secrets.AMO_JWT_ISSUER }}
+      AMO_JWT_SECRET: ${{ secrets.AMO_JWT_SECRET }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Stage extension files
+        run: |
+          rm -rf dist web-ext-artifacts furcoat.zip
+          mkdir -p dist
+          cp manifest.json dist/
+          cp -r src dist/
+          (cd dist && zip -r ../furcoat.zip manifest.json src)
+
+      - name: Lint extension with web-ext
+        run: npx --yes web-ext lint --source-dir dist
+
+      - name: Submit to Firefox Add-ons (AMO)
+        run: |
+          CHANNEL="${{ github.event.inputs.channel || 'listed' }}"
+          if [ "$CHANNEL" = "listed" ]; then
+            npx --yes web-ext sign \
+              --source-dir dist \
+              --artifacts-dir web-ext-artifacts \
+              --channel listed \
+              --approval-timeout 0 \
+              --api-key "$AMO_JWT_ISSUER" \
+              --api-secret "$AMO_JWT_SECRET"
+          else
+            npx --yes web-ext sign \
+              --source-dir dist \
+              --artifacts-dir web-ext-artifacts \
+              --channel unlisted \
+              --api-key "$AMO_JWT_ISSUER" \
+              --api-secret "$AMO_JWT_SECRET"
+          fi
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: furcoat-firefox
+          path: |
+            furcoat.zip
+            web-ext-artifacts/*
+          if-no-files-found: warn
