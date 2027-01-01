@@ -439,6 +439,109 @@
     });
   }
 
+  // Local-only visit & download click cache (zero external tracking/requests)
+  function initSiteStats() {
+    const VISITS_KEY = "fc_site_visits";
+    const DOWNLOADS_KEY = "fc_site_downloads";
+    const SESSION_KEY = "fc_visit_counted";
+
+    function readCount(key) {
+      try {
+        const val = parseInt(localStorage.getItem(key) || "0", 10);
+        return Number.isFinite(val) && val >= 0 ? val : 0;
+      } catch {
+        return 0;
+      }
+    }
+
+    function writeCount(key, val) {
+      try {
+        localStorage.setItem(key, String(val));
+      } catch {}
+    }
+
+    let visits = readCount(VISITS_KEY);
+    let downloads = readCount(DOWNLOADS_KEY);
+
+    let countedThisSession = false;
+    try {
+      countedThisSession = sessionStorage.getItem(SESSION_KEY) === "1";
+    } catch {}
+
+    if (!countedThisSession) {
+      visits += 1;
+      writeCount(VISITS_KEY, visits);
+      try {
+        sessionStorage.setItem(SESSION_KEY, "1");
+      } catch {}
+    }
+
+    function renderStats() {
+      document.querySelectorAll(".footer-bottom").forEach((footerBottom) => {
+        let wrap = footerBottom.querySelector("[data-site-stats]");
+        if (!wrap) {
+          wrap = document.createElement("span");
+          wrap.className = "footer-stats";
+          wrap.setAttribute("data-site-stats", "");
+          wrap.title = "Cached locally in your browser — no tracking or external requests.";
+
+          const vPill = document.createElement("span");
+          vPill.className = "footer-stat-pill";
+          vPill.appendChild(document.createTextNode("Visits "));
+          const vNum = document.createElement("strong");
+          vNum.setAttribute("data-stat-visits", "");
+          vPill.appendChild(vNum);
+
+          const dPill = document.createElement("span");
+          dPill.className = "footer-stat-pill";
+          dPill.appendChild(document.createTextNode("Downloads "));
+          const dNum = document.createElement("strong");
+          dNum.setAttribute("data-stat-downloads", "");
+          dPill.appendChild(dNum);
+
+          wrap.appendChild(vPill);
+          wrap.appendChild(dPill);
+          footerBottom.appendChild(wrap);
+        }
+        const vEl = wrap.querySelector("[data-stat-visits]");
+        const dEl = wrap.querySelector("[data-stat-downloads]");
+        if (vEl) vEl.textContent = visits.toLocaleString();
+        if (dEl) dEl.textContent = downloads.toLocaleString();
+      });
+    }
+
+    function isDownloadTrigger(el) {
+      const link = el?.closest?.("a, button");
+      if (!link) return false;
+      if (link.getAttribute("aria-disabled") === "true" || link.classList.contains("is-pending")) {
+        return false;
+      }
+      if (link.hasAttribute("data-detect-download") || link.hasAttribute("data-latest-cta")) {
+        return true;
+      }
+      const href = (link.getAttribute("href") || "").toLowerCase();
+      if (!href) return false;
+      if (
+        href.includes("download.html") ||
+        href.includes("releases/latest") ||
+        href.endsWith("furcoat.zip") ||
+        href.endsWith("furcoat.user.js")
+      ) {
+        return true;
+      }
+      return false;
+    }
+
+    document.addEventListener("click", (e) => {
+      if (!isDownloadTrigger(e.target)) return;
+      downloads += 1;
+      writeCount(DOWNLOADS_KEY, downloads);
+      renderStats();
+    });
+
+    renderStats();
+  }
+
   // Supported Devices 3-tab filter (Desktop / Mobile / Tablet)
   function initDeviceTabs() {
     const tabBtns = Array.from(document.querySelectorAll("[data-device-tab]"));
@@ -637,5 +740,6 @@
     initAvatars();
     initGitHubIssues();
     initYear();
+    initSiteStats();
   });
 })();
