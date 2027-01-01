@@ -439,6 +439,73 @@
     });
   }
 
+  // Real global download count from GitHub Releases API (cached 10m in sessionStorage)
+  function initDownloadCount() {
+    const footers = document.querySelectorAll(".footer-bottom");
+    if (!footers.length || typeof fetch !== "function") return;
+
+    const CACHE_KEY = "fc_gh_downloads_cache";
+    const CACHE_TTL_MS = 10 * 60 * 1000;
+    const API_URL = "https://api.github.com/repos/astronautcode4568/furcoat/releases?per_page=100";
+
+    function renderCount(total) {
+      if (!Number.isFinite(total) || total < 0) return;
+      footers.forEach((footerBottom) => {
+        let wrap = footerBottom.querySelector("[data-site-stats]");
+        if (!wrap) {
+          wrap = document.createElement("span");
+          wrap.className = "footer-stats";
+          wrap.setAttribute("data-site-stats", "");
+
+          const pill = document.createElement("a");
+          pill.className = "footer-stat-pill";
+          pill.href = "https://github.com/astronautcode4568/furcoat/releases";
+          pill.target = "_blank";
+          pill.rel = "noopener noreferrer";
+          pill.title = "Total downloads across all GitHub Releases (public API).";
+          pill.appendChild(document.createTextNode("Downloads "));
+          const num = document.createElement("strong");
+          num.setAttribute("data-stat-downloads", "");
+          pill.appendChild(num);
+
+          wrap.appendChild(pill);
+          footerBottom.appendChild(wrap);
+        }
+        const el = wrap.querySelector("[data-stat-downloads]");
+        if (el) el.textContent = total.toLocaleString();
+      });
+    }
+
+    try {
+      const raw = sessionStorage.getItem(CACHE_KEY);
+      if (raw) {
+        const cached = JSON.parse(raw);
+        if (cached && Number.isFinite(cached.total) && Date.now() - (cached.ts || 0) < CACHE_TTL_MS) {
+          renderCount(cached.total);
+          return;
+        }
+      }
+    } catch {}
+
+    fetch(API_URL, { headers: { Accept: "application/vnd.github+json" } })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((releases) => {
+        if (!Array.isArray(releases)) return;
+        let total = 0;
+        for (const rel of releases) {
+          if (!Array.isArray(rel?.assets)) continue;
+          for (const asset of rel.assets) {
+            total += Number(asset?.download_count) || 0;
+          }
+        }
+        try {
+          sessionStorage.setItem(CACHE_KEY, JSON.stringify({ total, ts: Date.now() }));
+        } catch {}
+        renderCount(total);
+      })
+      .catch(() => {});
+  }
+
   // Supported Devices 3-tab filter (Desktop / Mobile / Tablet)
   function initDeviceTabs() {
     const tabBtns = Array.from(document.querySelectorAll("[data-device-tab]"));
@@ -637,5 +704,6 @@
     initAvatars();
     initGitHubIssues();
     initYear();
+    initDownloadCount();
   });
 })();
